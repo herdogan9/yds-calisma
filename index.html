@@ -2784,6 +2784,96 @@
     
     .pa-import-file-hint span { font-weight: 400 !important; }
     /* END SHARED PARAGRAPH IMPORT CSS */
+    /* BEGIN SHARED IPAD PENCIL CSS */
+/* Strictly opt-in: the Pencil controller sets data-ipad only on iPadOS. */
+html[data-ipad="true"] .ipad-pencil-contact,
+html[data-ipad="true"] .ipad-pencil-contact * {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+html[data-ipad="true"] .ipad-pencil-trail {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9999;
+  pointer-events: none; overflow: visible;
+}
+html[data-ipad="true"] .ipad-pencil-help {
+  position: fixed; right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom)); z-index: 90;
+  color: var(--text-primary); font-size: 14px;
+}
+html[data-ipad="true"] .ipad-pencil-help summary {
+  margin-left: auto; width: fit-content; padding: 10px 14px;
+  border: 1px solid var(--border-color, var(--border)); border-radius: 24px;
+  background: var(--bg-surface, var(--surface)); box-shadow: 0 2px 12px #0002;
+  cursor: pointer; list-style: none; min-height: 44px;
+}
+html[data-ipad="true"] .ipad-pencil-help summary::-webkit-details-marker { display: none; }
+html[data-ipad="true"] .ipad-pencil-help > div {
+  position: absolute; right: 0; bottom: 54px; width: min(310px, calc(100vw - 24px));
+  padding: 18px; border: 1px solid var(--border-color, var(--border)); border-radius: 16px;
+  background: var(--bg-surface, var(--surface)); box-shadow: 0 4px 20px #0002;
+}
+html[data-ipad="true"] .ipad-pencil-help p { margin: 10px 0 0; line-height: 1.6; }
+html[data-ipad="true"] .note-menu-toggle { min-width: 44px; min-height: 44px; }
+/* Tailwind's OS-dark variants must not override the app's selected theme. */
+html[data-ipad="true"][data-theme] .note-card {
+  background: var(--bg-surface-secondary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+  color-scheme: light;
+}
+html[data-ipad="true"][data-theme="dark"] .note-card { color-scheme: dark; }
+html[data-ipad="true"][data-theme] .note-card-preview { color: var(--text-primary) !important; }
+html[data-ipad="true"][data-theme] .note-card .text-slate-500 { color: var(--text-secondary) !important; }
+html[data-ipad="true"][data-theme] .note-card .border-t,
+html[data-ipad="true"][data-theme] .note-card .rounded-full { border-color: var(--border-color) !important; }
+html[data-ipad="true"][data-theme] .note-menu-toggle,
+html[data-ipad="true"][data-theme] .note-action-menu {
+  background: var(--bg-surface) !important; border-color: var(--border-color) !important;
+}
+html[data-ipad="true"][data-theme="dark"] .note-card-title,
+html[data-ipad="true"][data-theme="dark"] .note-source-link { color: #93c5fd !important; }
+html[data-ipad="true"] .question-user-highlight,
+html[data-ipad="true"] .article-user-highlight { background: #fde047 !important; color: #172033 !important; }
+
+/* On iPad, keep the question map in the toolbar at every screen width. */
+html[data-ipad="true"] .question-solving-layout {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+html[data-ipad="true"] .question-solving-layout > .question-palette,
+html[data-ipad="true"] body.question-focus-mode .question-solving-layout > .question-palette { display: none !important; }
+html[data-ipad="true"] .question-solving-layout .question-group-map { display: block !important; }
+html[data-ipad="true"] .question-group-map > summary {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 10px 14px; font-size: 14px;
+}
+html[data-ipad="true"] .question-group-map[open] > summary {
+  outline: 2px solid #2563eb; outline-offset: 2px;
+}
+html[data-ipad="true"] .question-group-map .question-palette {
+  position: fixed; right: auto; z-index: 120;
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(600px, calc(100dvh - 24px));
+  padding: 16px; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg-surface); color: var(--text-primary);
+  border-color: var(--border-color); box-shadow: 0 12px 36px #0003;
+  -webkit-overflow-scrolling: touch;
+}
+html[data-ipad="true"] .question-group-map .question-palette > .grid {
+  grid-template-columns: repeat(5, minmax(44px, 1fr)); gap: 8px;
+}
+html[data-ipad="true"] .question-group-map .question-palette-item {
+  min-width: 44px; height: 44px; min-height: 44px; font-size: 14px;
+  touch-action: manipulation;
+}
+html[data-ipad="true"] .question-group-map .question-palette-item[aria-current] {
+  outline: 3px solid #2563eb; outline-offset: 2px;
+}
+html[data-ipad="true"] .question-group-map .question-palette > .mt-3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 12px;
+}
+    /* END SHARED IPAD PENCIL CSS */
   </style>
 </head>
 <body class="light-theme min-h-screen bg-slate-100 text-slate-900">
@@ -5721,7 +5811,7 @@
       document.addEventListener("click", event => {
         const token = event.target instanceof Element ? event.target.closest("#rfsBody .word-token") : null;
         if (!token) return;
-        if (Date.now() < readForSpeedHighlightGestureUntil) {
+        if (Date.now() < readForSpeedHighlightGestureUntil && !event.ipadPencilTap && !event.ipadPencil) {
           event.preventDefault();
           event.stopPropagation();
           return;
@@ -5850,7 +5940,7 @@
         languageControl.querySelector("[data-rfs-translation-edit]")?.addEventListener("click", () => openReadForSpeedTranslationEditor(article));
         enableReadForSpeedWordTokens(isBilingual ? document.querySelector("#rfsBody [data-rfs-language-copy=en]") : document.getElementById("rfsBody"));
         document.querySelectorAll("#rfsBody .word-token").forEach(button => button.addEventListener("click", event => {
-          if (Date.now() < readForSpeedHighlightGestureUntil) { event.preventDefault(); event.stopPropagation(); return; }
+          if (Date.now() < readForSpeedHighlightGestureUntil && !event.ipadPencilTap && !event.ipadPencil) { event.preventDefault(); event.stopPropagation(); return; }
           const selectedText = window.getSelection?.().toString().replace(/\s+/g, " ").trim() || "";
           if (selectedText && selectedText !== button.textContent.trim()) { event.preventDefault(); event.stopPropagation(); return; }
           event.stopPropagation();
@@ -5885,6 +5975,7 @@
           }
         });
         const readingBody = document.getElementById("rfsBody");
+        readingBody?.addEventListener("ipad-pencil-highlight", event => { if (importantContext.onTextSelection()) { window.getSelection()?.removeAllRanges(); event.preventDefault(); } });
         if (readingBody) {
           readingBody.dataset.structureParagraph = "0";
           const layout = document.createElement("div"); layout.className = "important-structures-layout";
@@ -6452,7 +6543,7 @@
           event.preventDefault(); event.stopPropagation();
           const structure = event.target.closest(".important-structure-highlight");
           if (structure) { const note = notes.find(item => item.id === structure.dataset.importantStructureId); if (note) openImportantStructureForm(paragraphContext(entry, region), note); return; }
-          if (Date.now() < paragraphSelectionUntil || window.getSelection()?.toString().trim()) return;
+          if ((Date.now() < paragraphSelectionUntil && !event.ipadPencilTap && !event.ipadPencil) || window.getSelection()?.toString().trim()) return;
           const word = normalizeWord(token.dataset.word), existing = findDictionaryWord(word);
           const locator = { ...makeArticleSourceLocator(article, token.dataset.selectedText || token.textContent, Number(token.dataset.start), Number(token.dataset.end), article.text), region };
           if (existing) {
@@ -6461,7 +6552,7 @@
             openWordModal(word, null, null, { pending: { paragraphSource: locator } });
           }
         }));
-        container.addEventListener("click", event => { if (Date.now() < paragraphSelectionUntil) { event.preventDefault(); event.stopPropagation(); } }, true);
+        container.addEventListener("click", event => { if (Date.now() < paragraphSelectionUntil && !event.ipadPencilTap && !event.ipadPencil) { event.preventDefault(); event.stopPropagation(); } }, true);
 
         const commit = event => {
           const selection = window.getSelection();
@@ -7275,8 +7366,8 @@
         updateDailyWrongReviewRecord({ currentIndex: 0, showSummary: false });
         renderHomePage();
       });
-      document.querySelectorAll("[data-daily-wrong-option]").forEach(button => button.addEventListener("click", () => {
-        if (Date.now() < questionHighlightGestureUntil || button.classList.contains("is-eliminated")) return;
+      document.querySelectorAll("[data-daily-wrong-option]").forEach(button => button.addEventListener("click", event => {
+        if ((Date.now() < questionHighlightGestureUntil && !event.ipadPencilTap && !event.ipadPencil) || button.classList.contains("is-eliminated")) return;
         const record = ensureDailyWrongReviewRecord();
         const questionId = record.questionIds[record.currentIndex];
         if (!questionId || record.results?.[questionId] || !isAnswerKey(button.dataset.dailyWrongOption)) return;
@@ -7376,7 +7467,7 @@
       surface.addEventListener("touchend", () => window.setTimeout(commitSelection, 0), { passive: true });
       surface.querySelectorAll("[data-question-highlight-region]").forEach(container => {
         container.addEventListener("click", event => {
-          if (Date.now() < questionHighlightGestureUntil) {
+          if (Date.now() < questionHighlightGestureUntil && !event.ipadPencilTap && !event.ipadPencil) {
             event.preventDefault();
             event.stopPropagation();
             return;
@@ -9444,7 +9535,7 @@
       surface.addEventListener("touchend", () => window.setTimeout(commitSelection, 0), { passive: true });
       surface.querySelectorAll("[data-question-highlight-region]").forEach(container => {
         container.addEventListener("click", event => {
-          if (Date.now() < questionHighlightGestureUntil) {
+          if (Date.now() < questionHighlightGestureUntil && !event.ipadPencilTap && !event.ipadPencil) {
             event.preventDefault();
             event.stopPropagation();
             return;
@@ -10095,6 +10186,7 @@
       if (previousPanel) questionGroupScrollPositions.set(previousPanel.dataset.groupKey, previousPanel.scrollTop);
       const fontSize = studyContentFontSize;
       const questionDocDisplay = documentInfo ? friendlyDocumentDisplay(documentInfo, questions.length) : { title: "Soru" };
+      const isIPad = document.documentElement?.dataset?.ipad === "true";
 
       appArea.innerHTML =
         '<div class="question-solving-layout ' + (focusGroup ? 'is-shared-layout ' : '') + 'grid gap-4 xl:grid-cols-[220px_minmax(0,1fr)]">' +
@@ -10106,7 +10198,7 @@
               '<h3 class="mt-1 text-lg font-semibold" style="color: var(--text-primary)">Soru ' + (currentIndex + 1) + ' / ' + questions.length + '</h3>' +
             '</div>' +
             '<div class="flex flex-wrap items-center justify-end gap-2">' +
-              (focusGroup ? '<details class="question-group-map"><summary class="article-toolbar-btn">Soru Haritası</summary>' + questionPaletteHtml(questions) + '</details>' : '') +
+              (focusGroup || isIPad ? '<details class="question-group-map"><summary class="article-toolbar-btn">Soru Haritası</summary>' + questionPaletteHtml(questions) + '</details>' : '') +
               TextSizeControls("question") +
               '<button id="questionFocusBtn" class="article-toolbar-btn flex h-10 w-10 items-center justify-center rounded-xl text-lg font-black ' + (questionFocusMode ? 'ring-2 ring-blue-300' : '') + '" title="' + (questionFocusMode ? 'Odaktan çık' : 'Odak moduna geç') + '" aria-label="' + (questionFocusMode ? 'Odaktan çık' : 'Odak moduna geç') + '">' + (questionFocusMode ? '↔' : '◎') + '</button>' +
               '<button id="questionQuickNoteBtn" class="article-toolbar-btn flex h-10 items-center justify-center rounded-xl px-3 text-xs font-black" title="Bu soru için not ekle" aria-label="Not Ekle">Not Ekle</button>' +
@@ -10120,6 +10212,7 @@
         '</article></div>';
 
       bindQuestionTextHighlighting(question);
+      if (isIPad) iPadPencilTools.bindQuestionMapMenu(document.querySelector(".question-group-map"), window);
 
       document.querySelectorAll(".question-group-tab").forEach(button => button.addEventListener("click", () => {
         const index = questions.findIndex(item => item.id === button.dataset.questionId);
@@ -10127,13 +10220,15 @@
       }));
       document.querySelectorAll(".question-palette-item").forEach(button => {
         button.addEventListener("click", () => {
+          const fromIPadMap = isIPad && button.closest(".question-group-map");
           moveToQuestion(Number(button.dataset.index || 0));
+          if (fromIPadMap) document.querySelector(".question-group-map > summary")?.focus({ preventScroll: true });
         });
       });
 
       document.querySelectorAll(".option-btn").forEach(button => {
         button.addEventListener("click", event => {
-          if (Date.now() < questionHighlightGestureUntil) return;
+          if (Date.now() < questionHighlightGestureUntil && !event.ipadPencilTap && !event.ipadPencil) return;
           if (event.target.closest(".word-token")) return;
           if (button.classList.contains("is-eliminated")) return;
           const targetQuestion = questionForReaderElement(button, question);
@@ -10146,7 +10241,7 @@
           if (!targetQuestion) return;
           if (
             selectedAnswerForQuestion(targetQuestion) === button.dataset.key
-            || !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+            || (!window.matchMedia("(hover: hover) and (pointer: fine)").matches && !event.ipadPencil)
           ) return;
           event.preventDefault();
           if (toggleEliminatedOptionForQuestion(targetQuestion, button.dataset.key)) renderQuestion();
@@ -10154,7 +10249,7 @@
       });
       document.querySelectorAll(".word-token").forEach(button => {
         button.addEventListener("click", event => {
-          if (Date.now() < questionHighlightGestureUntil) {
+          if (Date.now() < questionHighlightGestureUntil && !event.ipadPencilTap && !event.ipadPencil) {
             event.preventDefault();
             event.stopPropagation();
             return;
@@ -12969,7 +13064,7 @@
 
       reader.querySelectorAll(".word-token").forEach(button => {
         button.addEventListener("click", event => {
-          if (Date.now() < articleHighlightGestureUntil) {
+          if (Date.now() < articleHighlightGestureUntil && !event.ipadPencilTap && !event.ipadPencil) {
             event.preventDefault();
             event.stopPropagation();
             return;
@@ -13076,8 +13171,8 @@
       });
       bindReadingQuestionTextHighlighting(article);
       document.querySelectorAll(".reading-question-option").forEach(button => {
-        button.addEventListener("click", () => {
-          if (Date.now() < readingQuestionHighlightGestureUntil) return;
+        button.addEventListener("click", event => {
+          if (Date.now() < readingQuestionHighlightGestureUntil && !event.ipadPencilTap && !event.ipadPencil) return;
           if (button.classList.contains("is-eliminated")) return;
           article.userAnswers = article.userAnswers || {};
           article.userAnswers[button.dataset.question] = button.dataset.key;
@@ -13089,7 +13184,7 @@
         });
         button.addEventListener("contextmenu", event => {
           event.preventDefault();
-          if (Date.now() < readingQuestionHighlightGestureUntil) return;
+          if (Date.now() < readingQuestionHighlightGestureUntil && !event.ipadPencilTap && !event.ipadPencil) return;
           if (toggleReadingEliminatedOption(article, button.dataset.question, button.dataset.key)) {
             renderArticleReader(article);
           }
@@ -13236,6 +13331,7 @@
         showToast("Metin vurgusu güncellendi.");
         return true;
       };
+      body.addEventListener("ipad-pencil-highlight", event => { if (commitSelection()) event.preventDefault(); });
       body.addEventListener("touchend", () => window.setTimeout(commitSelection, 0), { passive: true });
       body.addEventListener("keyup", event => {
         if (event.key === "Shift" || event.key.startsWith("Arrow")) window.setTimeout(commitSelection, 0);
@@ -14573,6 +14669,232 @@
     }
 
     void bootstrapApp();
+    // BEGIN SHARED IPAD PENCIL
+function createIPadPencilTools() {
+  const textSelector = ".highlightable-question-text, [data-question-highlight-region], [data-reading-highlight-region], [data-paragraph-region], #articleReadingBody, #rfsBody";
+  const optionSelector = ".question-option, .paragraph-options label, .option-btn, .daily-wrong-option, .reading-question-option, .pa-option";
+
+  function isIPad(navigator) {
+    return /iPad/.test(navigator?.userAgent || "") ||
+      (/Mac/.test(navigator?.platform || "") && navigator?.maxTouchPoints > 1);
+  }
+
+  function classifyStroke(points, hasOption = false) {
+    if (!points.length) return "cancel";
+    const first = points[0], last = points[points.length - 1];
+    const dx = Math.abs(last.x - first.x), dy = Math.abs(last.y - first.y);
+    const travel = points.reduce((sum, point, index) => index ? sum + Math.hypot(point.x - points[index - 1].x, point.y - points[index - 1].y) : 0, 0);
+    const extent = Math.max(...points.map(point => Math.hypot(point.x - first.x, point.y - first.y)));
+    if (extent < 8) return "tap";
+    if (hasOption && dx >= 14 && dy >= 14 && dy / dx >= .28 && dy / dx <= 3.6 && Math.hypot(dx, dy) >= travel * .7) return "eliminate";
+    if (dx >= 8 && dy <= Math.max(18, dx * .4) && Math.hypot(dx, dy) >= travel * .65) return "highlight";
+    return "cancel";
+  }
+
+  function wordAtPoint(doc, container, x, y) {
+    const hit = doc.elementFromPoint(x, y);
+    if (!hit || !(hit === container || container.contains(hit))) return null;
+    const caret = doc.caretRangeFromPoint?.(x, y) || (() => {
+      const position = doc.caretPositionFromPoint?.(x, y);
+      if (!position) return null;
+      const range = doc.createRange();
+      range.setStart(position.offsetNode, position.offset);
+      return range;
+    })();
+    if (!caret || !container.contains(caret.startContainer)) return null;
+    const before = doc.createRange();
+    before.selectNodeContents(container);
+    before.setEnd(caret.startContainer, caret.startOffset);
+    const offset = before.toString().length;
+    const text = container.textContent || "";
+    for (const match of text.matchAll(/\p{L}[\p{L}\p{M}]*(?:['’\-\u2011]\p{L}[\p{L}\p{M}]*)*/gu)) {
+      if (offset >= match.index && offset <= match.index + match[0].length) return { start: match.index, end: match.index + match[0].length };
+    }
+    return null;
+  }
+
+  function selectWords(doc, container, start, end) {
+    const walker = doc.createTreeWalker(container, 4); // SHOW_TEXT
+    const range = doc.createRange();
+    let offset = 0, node, foundStart = false;
+    while ((node = walker.nextNode())) {
+      const next = offset + node.textContent.length;
+      if (!foundStart && start < next) {
+        range.setStart(node, Math.max(0, start - offset));
+        foundStart = true;
+      }
+      if (foundStart && end <= next) {
+        range.setEnd(node, end - offset);
+        const selection = doc.defaultView.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        return true;
+      }
+      offset = next;
+    }
+    return false;
+  }
+
+  function bindQuestionMapMenu(menu, win) {
+    if (!isIPad(win.navigator) || !menu) return;
+    menu.addEventListener("toggle", () => {
+      if (!menu.open) return;
+      const panel = menu.querySelector(".question-palette");
+      const summary = menu.querySelector("summary");
+      if (!panel || !summary) return;
+      const viewport = win.visualViewport;
+      const left = viewport?.offsetLeft || 0, top = viewport?.offsetTop || 0;
+      const width = viewport?.width || win.innerWidth, height = viewport?.height || win.innerHeight;
+      const anchor = summary.getBoundingClientRect();
+      const panelWidth = Math.min(360, width - 24);
+      const below = top + height - anchor.bottom - 20;
+      const above = anchor.top - top - 20;
+      const useAbove = below < 180 && above > below;
+      const available = Math.max(44, Math.min(600, height - 24, useAbove ? above : below));
+      panel.style.width = panelWidth + "px";
+      panel.style.maxHeight = available + "px";
+      panel.style.left = Math.max(left + 12, Math.min(anchor.right - panelWidth, left + width - panelWidth - 12)) + "px";
+      panel.style.top = Math.max(top + 12, useAbove ? anchor.top - 8 - Math.min(panel.scrollHeight, available) : Math.min(anchor.bottom + 8, top + height - available - 12)) + "px";
+      const active = panel.querySelector("[aria-current=step]");
+      if (active) panel.scrollTop = Math.max(0, active.offsetTop - panel.clientHeight / 2 + active.offsetHeight / 2);
+    });
+  }
+
+  function install(win) {
+    // No DOM changes or event listeners at all on desktops, phones or other tablets.
+    if (!isIPad(win.navigator)) return () => {};
+    const doc = win.document;
+    doc.documentElement.dataset.ipad = "true";
+    let stroke = null, armed = null, trail = null, block = null;
+    const listeners = [];
+    const listen = (type, handler, options = true) => {
+      doc.addEventListener(type, handler, options);
+      listeners.push(() => doc.removeEventListener(type, handler, options));
+    };
+    const closeQuestionMap = event => {
+      const menu = doc.querySelector(".question-group-map[open]");
+      if (!menu || event?.target?.nodeType && menu.contains(event.target)) return;
+      menu.open = false;
+    };
+    listen("pointerdown", closeQuestionMap);
+    listen("wheel", closeQuestionMap, { capture: true, passive: true });
+    listen("keydown", event => {
+      const menu = doc.querySelector(".question-group-map[open]");
+      if (event.key !== "Escape" || !menu) return;
+      event.preventDefault(); event.stopImmediatePropagation();
+      menu.open = false;
+      menu.querySelector("summary")?.focus({ preventScroll: true });
+    });
+    win.addEventListener("resize", closeQuestionMap);
+    win.visualViewport?.addEventListener("resize", closeQuestionMap);
+    listeners.push(() => {
+      win.removeEventListener("resize", closeQuestionMap);
+      win.visualViewport?.removeEventListener("resize", closeQuestionMap);
+    });
+    const arm = target => {
+      if (target === armed) return;
+      armed?.classList.remove("ipad-pencil-contact");
+      armed = target;
+      armed?.classList.add("ipad-pencil-contact");
+    };
+    const targets = target => ({ region: target?.closest?.(textSelector), option: target?.closest?.(optionSelector) });
+    const clear = () => {
+      const previous = stroke;
+      stroke = null;
+      trail?.remove(); trail = null;
+      if (previous?.capture.hasPointerCapture?.(previous.id)) previous.capture.releasePointerCapture(previous.id);
+      arm(null);
+    };
+    const blockClick = current => { block = { until: Date.now() + 800, target: current.option || current.region }; };
+    listen("pointerover", event => {
+      if (stroke) return;
+      const { option, region } = targets(event.target);
+      arm(event.pointerType === "pen" ? option || region : null);
+    });
+    // Safari also emits Touch Events for Pencil. Cancel stylus panning only;
+    // finger scrolling and pinch zoom keep their browser defaults.
+    listen("touchstart", event => {
+      if (Array.from(event.changedTouches).some(touch => touch.touchType === "stylus") && (targets(event.target).region || targets(event.target).option)) event.preventDefault();
+    }, { capture: true, passive: false });
+    listen("pointerdown", event => {
+      if (stroke) {
+        if (event.pointerType === "touch") { event.preventDefault(); event.stopPropagation(); }
+        return;
+      }
+      if (event.pointerType !== "pen" || event.button !== 0 || event.isPrimary === false) return;
+      const { option, region } = targets(event.target);
+      if (!option && !region) return;
+      // Leave writing fields and action buttons to iPadOS Scribble/native controls.
+      if (event.target.closest("input, textarea, select, [contenteditable=true], .rfs-answer")) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const capture = option || region;
+      arm(capture);
+      stroke = { id: event.pointerId, region, option, target: event.target, capture,
+        points: [{ x: event.clientX, y: event.clientY }],
+        firstWord: region && wordAtPoint(doc, region, event.clientX, event.clientY), lastWord: null };
+      capture.setPointerCapture?.(event.pointerId);
+    }, { capture: true, passive: false });
+    listen("pointermove", event => {
+      if (!stroke || event.pointerId !== stroke.id) return;
+      event.preventDefault(); event.stopPropagation();
+      const samples = event.getCoalescedEvents?.() || [];
+      for (const sample of samples.length ? samples : [event]) stroke.points.push({ x: sample.clientX, y: sample.clientY });
+      if (stroke.region) stroke.lastWord = wordAtPoint(doc, stroke.region, event.clientX, event.clientY) || stroke.lastWord;
+      if (stroke.points.length < 2) return;
+      if (!trail) {
+        trail = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+        trail.setAttribute("class", "ipad-pencil-trail"); trail.setAttribute("aria-hidden", "true");
+        trail.innerHTML = '<polyline fill="none" stroke="#facc15" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".5" />';
+        doc.body.append(trail);
+      }
+      trail.firstChild.setAttribute("points", stroke.points.map(point => `${point.x},${point.y}`).join(" "));
+    }, { capture: true, passive: false });
+    listen("pointerup", event => {
+      if (!stroke || event.pointerId !== stroke.id) return;
+      event.preventDefault(); event.stopPropagation();
+      const current = stroke;
+      current.points.push({ x: event.clientX, y: event.clientY });
+      const gesture = classifyStroke(current.points, !!current.option);
+      blockClick(current);
+      clear();
+      if (!current.target.isConnected) return;
+      if (gesture === "tap") {
+        const click = new win.MouseEvent("click", { bubbles: true, cancelable: true, clientX: event.clientX, clientY: event.clientY });
+        Object.defineProperty(click, "ipadPencilTap", { value: true });
+        current.target.dispatchEvent(click);
+      } else if (gesture === "eliminate") {
+        const context = new win.MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: event.clientX, clientY: event.clientY });
+        Object.defineProperty(context, "ipadPencil", { value: true });
+        current.option.dispatchEvent(context);
+      } else if (gesture === "highlight" && current.region && current.firstWord) {
+        const last = wordAtPoint(doc, current.region, event.clientX, event.clientY) || current.lastWord;
+        if (!last || !selectWords(doc, current.region, Math.min(current.firstWord.start, last.start), Math.max(current.firstWord.end, last.end))) return;
+        const handled = !current.region.dispatchEvent(new win.Event("ipad-pencil-highlight", { bubbles: true, cancelable: true }));
+        if (!handled) current.region.dispatchEvent(new win.MouseEvent("mouseup", { bubbles: true, clientX: event.clientX, clientY: event.clientY }));
+      }
+    }, { capture: true, passive: false });
+    const cancel = event => {
+      if (stroke && (!event || event.pointerId === stroke.id)) { blockClick(stroke); clear(); }
+    };
+    listen("pointercancel", cancel);
+    listen("lostpointercapture", cancel);
+    listen("click", event => {
+      if (event.ipadPencilTap || !block || Date.now() > block.until || event.pointerType === "mouse" || event.pointerType === "touch") return;
+      const target = block.target;
+      if (target === event.target || target.contains(event.target) || !target.isConnected) { event.preventDefault(); event.stopImmediatePropagation(); }
+    });
+    const help = doc.createElement("details");
+    help.className = "ipad-pencil-help";
+    help.innerHTML = '<summary aria-label="Apple Pencil kullanım ipuçları">✎ Kalem</summary><div><strong>Apple Pencil</strong><p>Şıkka çapraz çizgi: ele / geri al.</p><p>Kelimenin üzerinden yatay geç: sarıya boya. Tekrar geç: vurguyu kaldır.</p><p>Kelimeye dokun: sözlüğü aç.</p><p>Parmağınla kaydır, kaleminle çalış.</p></div>';
+    doc.body.append(help);
+    return () => { clear(); listeners.forEach(remove => remove()); help.remove(); delete doc.documentElement.dataset.ipad; };
+  }
+  return { isIPad, classifyStroke, bindQuestionMapMenu, install };
+}
+    const iPadPencilTools = createIPadPencilTools();
+    iPadPencilTools.install(window);
+    // END SHARED IPAD PENCIL
   </script>
 </body>
 </html>
