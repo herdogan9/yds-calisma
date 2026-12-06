@@ -2712,11 +2712,9 @@ dialog.uf-reader {
 .uf-scroll { height:100%; overflow:auto; overscroll-behavior:contain; overflow-anchor:none; scrollbar-gutter:stable; color:inherit; padding-inline:max(var(--uf-margin),env(safe-area-inset-left)) max(var(--uf-margin),env(safe-area-inset-right)); }
 .uf-page { position:relative; width:100%; max-width:var(--uf-width); margin:0 auto; padding-block:max(78px,calc(env(safe-area-inset-top) + 60px)) max(150px,calc(env(safe-area-inset-bottom) + 140px)); overflow-wrap:anywhere }
 .uf-reader .uf-title { font: 500 clamp(1.65rem,4vw,2.85rem)/1.13 Georgia,serif; letter-spacing:-.025em; color:inherit; margin:0 0 1.05em }
-.uf-reader .uf-copy { position:relative; color:inherit; font:normal var(--uf-size)/var(--uf-leading) var(--uf-font); letter-spacing:var(--uf-spacing); text-align:var(--uf-align); user-select:text; -webkit-user-select:text; cursor:text; }
-.uf-reader .uf-copy p { font:inherit; color:inherit; letter-spacing:inherit; text-align:inherit; white-space:pre-wrap; margin:0; padding:0 }
-.uf-reader .uf-copy p ~ p { margin-block-start:var(--uf-gap) }
-.uf-copy [data-muted] { opacity:var(--uf-opacity) }
-.uf-copy [data-active] { background-color:color-mix(in srgb,var(--uf-accent) 16%,transparent) }
+.uf-reader .uf-copy { position:relative; color:inherit; font:normal var(--uf-size)/var(--uf-leading) var(--uf-font); text-align:var(--uf-align); user-select:text; -webkit-user-select:text; cursor:text; }
+.uf-reader .uf-copy p { font:inherit; color:inherit; text-align:inherit; white-space:pre-wrap; margin:0; padding:0 }
+.uf-reader .uf-copy p ~ p { margin-block-start:0.8em }
 .uf-copy [data-color] { color:#191919; border-radius:.15em; background:var(--uf-mark) }
 .uf-reader [data-color=yellow] { --uf-mark:#f2da83 }
 .uf-reader [data-color=green] { --uf-mark:#a7d5ae }
@@ -2724,7 +2722,6 @@ dialog.uf-reader {
 .uf-reader [data-color=purple] { --uf-mark:#cfb4e6 }
 .uf-reader [data-color=red] { --uf-mark:#f3aba3 }
 .uf-reader .uf-ink { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible }
-.uf-reader[data-drawing] .uf-copy { touch-action:none; user-select:none; -webkit-user-select:none; cursor:crosshair }
 .uf-reader .uf-top { position:absolute; top:max(8px,env(safe-area-inset-top)); right:max(12px,env(safe-area-inset-right)); display:flex; gap:2px; align-items:center; color:var(--uf-accent); background:var(--uf-bg); border-radius:24px }
 .uf-reader button,.uf-reader select { font:inherit; color:inherit; border:0; background:transparent; min-height:44px; min-width:44px; padding:6px 11px; border-radius:10px; cursor:pointer; }
 .uf-reader button:hover,.uf-reader button[aria-pressed=true] { background:color-mix(in srgb,var(--uf-accent) 14%,transparent) }
@@ -2737,15 +2734,10 @@ dialog.uf-reader {
 .uf-reader .uf-panel { width:min(430px,100%); margin:0 auto 6px; max-height: min(58vh,530px); max-height:min(58dvh,530px); overflow:auto; overscroll-behavior:contain; padding:14px 18px; }
 .uf-panel header,.uf-row { display:flex; align-items:center; justify-content:space-between; gap:12px }
 .uf-reader .uf-panel h2 { font:600 18px/1.3 system-ui,sans-serif; color:inherit; margin:0 }
-.uf-reader .uf-panel h3 { font:600 15px/1.4 system-ui,sans-serif; margin:12px 0 4px; color:inherit }
 .uf-row { min-height:48px; border-bottom:1px solid color-mix(in srgb,var(--uf-fg) 12%,transparent) }
 .uf-row select,.uf-row input[type=range] { max-width:52%; accent-color:var(--uf-accent) }
 .uf-row select { color:var(--uf-fg); background-color:var(--uf-bg); }
 .uf-row input[type=checkbox] { accent-color:var(--uf-accent); width:18px; height:18px }
-.uf-reader .uf-panel ul { list-style:none; padding:0; margin:0 }
-.uf-reader .uf-panel li { white-space:pre-wrap; overflow-wrap:anywhere; margin-block:.5em }
-.uf-reader .uf-meter { position:absolute; bottom:max(6px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); background:var(--uf-bg); color:var(--uf-accent); font-size:12px; padding:2px 8px; border-radius:6px; white-space:nowrap; pointer-events:none }
-.uf-reader:has(.uf-meter:not([hidden])) .uf-deck { bottom:calc(max(8px,env(safe-area-inset-bottom)) + 24px) }
 .uf-reader .uf-alert:not(:empty) { position:absolute; top:max(8px,env(safe-area-inset-top)); left:12px; max-width:65%; background:var(--uf-bg); padding:4px 8px; font-size:13px; }
 @media(max-width:650px) { .uf-reader .uf-deck { width:calc(100% - 20px) } .uf-reader .uf-bar button { flex:1 0 auto; padding:5px 8px } }
 @media(max-height:470px) { .uf-reader .uf-panel { max-height:46dvh } }
@@ -2754,8 +2746,7 @@ dialog.uf-reader {
 dialog.uf-reader, .uf-reader * { font-family:system-ui,sans-serif !important; font-weight:normal !important }
 .uf-reader .uf-title { font-family:Georgia,serif !important; font-weight:500 !important }
 .uf-reader .uf-copy, .uf-reader .uf-copy * { font-family:var(--uf-font) !important }
-.uf-reader .uf-panel h2,.uf-reader .uf-panel h3 { font-weight:600 !important }
-.uf-reader .uf-row input[type=text] { min-width:0; width:65%; min-height:44px; padding:6px; font-size:16px; color:inherit; background:var(--uf-bg); border:1px solid currentColor; border-radius:6px }
+.uf-reader .uf-panel h2 { font-weight:600 !important }
     /* END ULTRA FOCUS CSS */
     /* BEGIN SHARED PARAGRAPH IMPORT CSS */
     .pa-import-page {
@@ -6111,51 +6102,45 @@ html[data-ipad="true"] .question-group-map .question-palette > .mt-3 {
     }
 
     // BEGIN ULTRA FOCUS
-    const openUltraFocus = (() => {
-// Offsets always refer to UTF-16 positions in the original passage.
-function sentenceRanges(text) {
-  const ranges = [];
-  let start = 0;
-  for (const match of text.matchAll(/[.!?]+["'’”)}\]]*(?=\s|$)|(?:\r?\n)[ \t]*(?:\r?\n)/g)) {
-    const end = match.index + match[0].length;
-    if (match[0][0] === "." && end < text.length) {
-      const prefix = text.slice(start, end);
-      const next = text.slice(end).trimStart();
-      if (next && /(?:\b(?:Mr|Mrs|Ms|Dr|Prof|St|No|Fig|vs|e\.g|i\.e)|\b[A-Z]|(?:\b[A-Za-z]\.)+[A-Za-z])\.$/i.test(prefix) && !/\n\s*\n/.test(text.slice(end, end + 3))) continue;
-    }
-    if (text.slice(start, end).trim()) ranges.push({ start, end });
-    start = end;
-  }
-  if (text.slice(start).trim()) ranges.push({ start, end: text.length });
-  return ranges;
-}
-
+    const { isUltraFocusAvailable, openUltraFocus } = (() => {
 const themes = { sepia: "Sepya", light: "Açık", night: "Gece", amoled: "AMOLED" };
 const fonts = { system: "Sistem", Georgia: "Georgia", "Times New Roman": "Times New Roman", Arial: "Arial", Verdana: "Verdana" };
 const widths = { narrow: "Dar", normal: "Normal", wide: "Geniş", full: "Tam genişlik" };
-const focuses = { normal: "Normal Odak", line: "Satır Odak", sentence: "Cümle Odak" };
-const studies = { read: "Saf Okuma", learn: "Öğrenme", exam: "Sınav", review: "Tekrar", speed: "Hızlı Okuma" };
-const colors = { yellow: "Sarı · Bilinmeyen kelime", blue: "Mavi · Gramer", green: "Yeşil · Kalıp", red: "Kırmızı · Kritik ifade", purple: "Mor · Cevap kanıtı" };
-function screenProfile(width, coarse, height = Infinity) {
-  const phone = width < 600 || (coarse && width < 960 && height < 500);
-  return phone ? "compact" : coarse ? "tablet" : "desktop";
+const inkColors = { yellow: "#ad8114", blue: "#3883bd", green: "#49844e", red: "#c2534e", purple: "#9766b6" };
+
+function isUltraFocusAvailable(device = globalThis.navigator) {
+  if (!device) return false;
+  return /Android|iPad|iPhone|iPod|Mobile|Tablet/i.test(device.userAgent ?? "") ||
+    /Android|iOS/i.test(device.userAgentData?.platform ?? "") ||
+    // iPadOS can identify itself as a Mac, even with an attached trackpad.
+    (/Mac/i.test(device.platform ?? "") && device.maxTouchPoints > 1);
 }
+
+function screenProfile(width, height) {
+  return width < 600 || (width < 960 && height < 500) ? "compact" : "tablet";
+}
+
 function preferences(profile, raw = {}) {
-  const defaults = { theme: "sepia", size: profile === "compact" ? 20 : profile === "tablet" ? 24 : 22,
-    font: "Georgia", leading: 1.6, width: "normal", margin: profile === "compact" ? 18 : 32,
-    spacing: 0, gap: 0.8, align: "left", title: true, progress: false, autoHide: true,
-    focus: "normal", opacity: 0.46, activeBg: true, study: "read", timer: false, color: "yellow" };
+  const defaults = {
+    theme: "sepia", size: profile === "compact" ? 20 : 24,
+    font: "Georgia", leading: 1.6, width: "normal", align: "left",
+    title: true, autoHide: true,
+  };
   const result = { ...defaults };
-  for (const [key, values] of Object.entries({ theme: themes, font: fonts, width: widths, focus: focuses, study: studies, color: colors, align: { left: 1, justify: 1 } })) {
+  for (const [key, values] of Object.entries({ theme: themes, font: fonts, width: widths, align: { left: 1, justify: 1 } })) {
     if (Object.hasOwn(values, raw?.[key])) result[key] = raw[key];
   }
-  for (const [key, [min, max]] of Object.entries({ size: [14,40], leading: [1.2,2.4], margin: [0,80], spacing: [0,3], gap: [0,2], opacity: [0.15,1] })) {
+  for (const [key, [min, max]] of Object.entries({ size: [14, 40], leading: [1.2, 2.4] })) {
     if (Number.isFinite(raw?.[key])) result[key] = Math.max(min, Math.min(max, raw[key]));
   }
-  for (const key of ["title", "progress", "autoHide", "activeBg", "timer"]) if (typeof raw?.[key] === "boolean") result[key] = raw[key];
+  for (const key of ["title", "autoHide"]) {
+    if (typeof raw?.[key] === "boolean") result[key] = raw[key];
+  }
   return result;
 }
 function openUltraFocus(source) {
+  if (!isUltraFocusAvailable()) return null;
+
   const { id, title, passage } = source;
   const prefix = "yds.ultraFocus.";
   const progressKey = prefix + "readingProgress.v1." + id;
@@ -6178,9 +6163,9 @@ function openUltraFocus(source) {
     try { localStorage.setItem(key, JSON.stringify(value)); }
     catch { alert.textContent = "Bu cihazda kayıt yapılamadı. Değişiklikler bu oturumda kullanılabilir."; }
   }
-  const profileNow = () => screenProfile(window.innerWidth, matchMedia("(pointer:coarse)").matches, window.innerHeight);
+  const profileNow = () => screenProfile(window.innerWidth, window.innerHeight);
   let profile = profileNow();
-  const layoutKeys = ["size", "margin", "width"];
+  const layoutKeys = ["size", "width"];
   function loadPrefs() {
     return preferences(profile, { ...read(prefsKey + "common"), ...read(prefsKey + profile) });
   }
@@ -6192,19 +6177,25 @@ function openUltraFocus(source) {
   }
   const position = read(progressKey);
   const validOffset = value => Number.isInteger(value) && value >= 0 && value < passage.length;
-  let current = validOffset(position.focus) ? position.focus : 0;
   let anchor = validOffset(position.anchor) ? position.anchor : 0;
   let fraction = (Number.isFinite(position.fraction) ? position.fraction : -1);
-  let stored = read(marksKey);
   function validRange(mark) {
     return mark && validOffset(mark.start) && Number.isInteger(mark.end) && mark.end > mark.start &&
-      mark.end <= passage.length && (!mark.text || passage.slice(mark.start,mark.end) === mark.text);
+      mark.end <= passage.length && (!mark.text || passage.slice(mark.start, mark.end) === mark.text);
   }
   const validPoint = point => point && validOffset(point.at) && Number.isFinite(point.x) && Number.isFinite(point.y);
-  let marks = Array.isArray(stored.marks) ? stored.marks.filter(mark => validRange(mark) && Object.hasOwn(colors,mark.color)) : [];
-  let strokes = Array.isArray(stored.strokes) ? stored.strokes.filter(s => Array.isArray(s.points) && s.points.length && s.points.every(validPoint)) : [];
   const existingMarks = source.highlights().filter(validRange);
-  const sentences = sentenceRanges(passage);
+  let marks = [], strokes = [];
+  // Keep previously saved marks visible without modifying the annotation store.
+  function readMarkings() {
+    const stored = read(marksKey);
+    const saved = Array.isArray(stored.marks)
+      ? stored.marks.filter(mark => validRange(mark) && Object.hasOwn(inkColors, mark.color)) : [];
+    marks = [...existingMarks, ...saved];
+    strokes = Array.isArray(stored.strokes)
+      ? stored.strokes.filter(stroke => stroke && Array.isArray(stroke.points) && stroke.points.length && stroke.points.every(validPoint)) : [];
+  }
+  readMarkings();
   const reader = el("dialog", "uf-reader");
   reader.setAttribute("aria-label","Ultra Odak");
   reader.lang = "tr";
@@ -6226,13 +6217,12 @@ function openUltraFocus(source) {
   const top = el("div","uf-top");
   const deck = el("div","uf-deck");
   const bar = el("nav","uf-bar");
-  bar.setAttribute("aria-label","Okuma araçları");
+  bar.setAttribute("aria-label","Okuma ayarları");
   const panel = el("section","uf-panel");
   panel.setAttribute("aria-label","Okuma seçenekleri");
-  const meter = el("div","uf-meter");
   const alert = el("div","uf-alert");
   alert.setAttribute("role","status");
-  reader.append(scroll,top,deck,meter,alert);
+  reader.append(scroll,top,deck,alert);
   deck.append(panel,bar);
   document.body.append(reader);
   const rootStyle = document.documentElement.style;
@@ -6240,28 +6230,24 @@ function openUltraFocus(source) {
   rootStyle.overflow = "hidden";
   reader.showModal();
 
-  let tokens = [], lines = [], panelName = "", tool = "", pointer = null;
-  let visible = !prefs.autoHide, hiddenTimer, scrollFrame, resizeFrame, saveTimer, inkFrame, closed = false;
-  let fullscreenOwned = false, suspended = false, hostObserver, resumeFrame;
-  let activeMs = 0, activeSince = null, speedStart = anchor, speedEnd = anchor;
-  const aids = () => prefs.study === "learn" || prefs.study === "review";
+  let tokens = [], panelName = "", pointer = null;
+  let visible = !prefs.autoHide, hiddenTimer, scrollFrame, resizeFrame, saveTimer, closed = false;
+  let fullscreenOwned = false;
   const button = (label, action, hint = label) => {
     const btn = el("button","",label);
     btn.type = "button"; btn.title = hint; btn.setAttribute("aria-label",hint);
     btn.addEventListener("click",action);
     return btn;
   };
-  const menuButton = button("☰", () => showControls(!visible), "Okuma araçlarını göster veya gizle");
+  const menuButton = button("☰", () => showControls(!visible), "Okuma ayarlarını göster veya gizle");
   const exitButton = button("×", close, "Ultra Odaktan çık");
   top.append(menuButton,exitButton);
   const tabs = {};
-  for (const [key,label] of Object.entries({ type:"Yazı", theme:"Tema", focus:"Odak", tools:"Araçlar" })) {
+  for (const [key,label] of Object.entries({ type:"Yazı", theme:"Tema" })) {
     tabs[key] = button(label, () => openPanel(panelName === key ? "" : key));
     bar.append(tabs[key]);
   }
-  const prev = button("←", () => step(-1), "Önceki odak");
-  const next = button("→", () => step(1), "Sonraki odak");
-  bar.append(prev,next,button("Tam ekran",toggleFullscreen),button("Çık",close,"Ultra Odaktan çık"));
+  bar.append(button("Tam ekran", toggleFullscreen), button("Çık", close, "Ultra Odaktan çık"));
   function showControls(show) {
     visible = show;
     if (!show) { panelName = ""; panel.hidden = true; scroll.focus({preventScroll:true}); }
@@ -6292,12 +6278,12 @@ function openUltraFocus(source) {
     input.onchange = () => update(key,input.value);
     row.append(input); panel.append(row);
   }
-  function slider(label,key,min,max,increment,suffix="") {
+  function slider(label,key,min,max,increment) {
     const row = el("label","uf-row");
-    const caption = el("span","",label + " · " + prefs[key] + suffix);
+    const caption = el("span","",label + " · " + prefs[key]);
     const input = el("input");
     Object.assign(input,{type:"range",min,max,step:increment,value:prefs[key]});
-    input.oninput = () => { caption.textContent = label + " · " + input.value + suffix; update(key,Number(input.value)); };
+    input.oninput = () => { caption.textContent = label + " · " + input.value; update(key,Number(input.value)); };
     row.append(caption,input); panel.append(row);
   }
   function check(label,key) {
@@ -6305,38 +6291,10 @@ function openUltraFocus(source) {
     input.type = "checkbox"; input.checked = prefs[key]; input.onchange = () => update(key,input.checked);
     row.append(input); panel.append(row);
   }
-  function openWord(word,start) {
-    if (prefs.study !== "learn" || !word || !source.openWord) return;
-    remember(); suspended = true; tickClock();
-    if (document.fullscreenElement === reader) document.exitFullscreen()?.catch(() => {});
-    reader.close();
-    const resume = () => {
-      if (closed || !suspended || source.wordDialogOpen()) return;
-      hostObserver?.disconnect(); suspended = false; reader.showModal(); refreshText(); resize();
-      if (panelName) renderPanel();
-    };
-    source.openWord(word,start);
-    resumeFrame = requestAnimationFrame(() => {
-      if (closed) return;
-      hostObserver = new MutationObserver(resume);
-      hostObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden"]});
-      resume();
-    });
-  }
-  function collection() {
-    const data = source.collection();
-    for (const [label,items] of Object.entries(data)) {
-      panel.append(el("h3","",label));
-      const list = el("ul");
-      for (const item of items) list.append(el("li","",item));
-      if (!items.length) list.append(el("li","","Henüz kayıt yok."));
-      panel.append(list);
-    }
-  }
   function renderPanel() {
     panel.replaceChildren(); panel.hidden = !panelName;
     if (!panelName) return;
-    const titles = {type:"Yazı ayarları",theme:"Okuma teması",focus:"Okuma biçimi",tools:"Çalışma araçları",collection:"Kelime, yapılar ve notlar"};
+    const titles = { type: "Yazı ayarları", theme: "Okuma teması" };
     const header = el("header");
     header.append(el("h2","",titles[panelName]),button("×",() => openPanel(""),"Paneli kapat")); panel.append(header);
     if (panelName === "type") {
@@ -6347,74 +6305,33 @@ function openUltraFocus(source) {
       controls.append(button("A−",()=>adjust(-1),"Yazıyı küçült"),button("A+",()=>adjust(1),"Yazıyı büyüt"));
       row.append(caption,controls); panel.append(row);
       select("Yazı tipi","font",fonts); slider("Satır aralığı","leading",1.2,2.4,0.1);
-      select("Metin genişliği","width",widths); slider("Kenar boşluğu","margin",0,80,2," px");
-      slider("Harf aralığı","spacing",0,3,0.1," px"); slider("Paragraf aralığı","gap",0,2,0.1," em");
+      select("Metin genişliği","width",widths);
       select("Hizalama","align",{left:"Sola",justify:"İki yana"});
-      check("Makale başlığı","title"); check("Okuma ilerlemesi","progress"); check("Araç çubuğunu otomatik gizle","autoHide");
-      panel.append(button("Ultra Odak ayarlarını sıfırla",() => { remember(); prefs = preferences(profile); tool = ""; persistPrefs(); refreshText(); renderPanel(); }));
+      check("Makale başlığı","title"); check("Araç çubuğunu otomatik gizle","autoHide");
+      panel.append(button("Ultra Odak ayarlarını sıfırla",() => { remember(); prefs = preferences(profile); persistPrefs(); refreshText(); renderPanel(); }));
     } else if (panelName === "theme") {
       select("Tema","theme",themes);
-    } else if (panelName === "focus") {
-      select("Odak türü","focus",focuses); select("Çalışma biçimi","study",studies);
-      slider("Odak dışı görünürlük","opacity",0.15,1,0.05); check("Aktif metin arka planı","activeBg");
-      if (prefs.study === "exam") check("Sınavda süreyi göster","timer");
-      if (prefs.study === "speed") panel.append(el("p","","Hız tahmini için okuduğun son kelimeye dokunabilirsin."));
-    } else if (panelName === "collection") collection();
-    else {
-      if (prefs.study === "exam") { panel.append(el("p","","Sınav modunda öğrenme araçları kapalı.")); return; }
-      for (const [key,label] of [["","Oku / kaydır"],["pen","Kalem"],["marker","Fosforlu kalem"]]) {
-        const b = button(label,() => { tool = key; applyLayout(); paint(); drawInk(); openPanel(""); showControls(false); });
-        b.setAttribute("aria-pressed",String(tool===key)); panel.append(b);
-      }
-      select("İşaret rengi","color",colors);
-      if (aids()) panel.append(button("Kelime ve Yapılar · Notlar",() => openPanel("collection")));
-      else panel.append(button("Kelime ve Yapılar",() => { update("study","learn"); openPanel("collection"); }));
-      if (prefs.study === "learn") {
-        const form = el("form","uf-row"), input = el("input");
-        input.type = "text"; input.placeholder = "Metinde kelime ara"; input.setAttribute("aria-label",input.placeholder);
-        const submit = el("button","","Sözlük"); submit.type = "submit";
-        form.append(input,submit); panel.append(form);
-        form.onsubmit = event => {
-          event.preventDefault();
-          const query = input.value.trim().toLocaleLowerCase("en");
-          const match = query && [...passage.matchAll(/[\p{L}\p{M}]+(?:['’‐‑-][\p{L}\p{M}]+)*/gu)].find(m => m[0].toLocaleLowerCase("en")===query);
-          if (match) openWord(match[0],match.index);
-          else { input.setCustomValidity("Metindeki bir kelimeyi girin."); input.reportValidity(); }
-        };
-        input.oninput = () => input.setCustomValidity("");
-      }
-      if (marks.length || strokes.length) panel.append(button("Son Ultra işaretini geri al",undoMark));
     }
   }
-  function update(key,value) {
+  function update(key, value) {
     remember();
-    const oldStudy = prefs.study;
-    prefs = preferences(profile,{...prefs,[key]:value}); persistPrefs();
-    if (key === "study") { tool = ""; if (oldStudy !== prefs.study) resetClock(); }
-    if (key === "focus" && prefs.focus !== "normal" && !inView(tokenAt(current))) current = anchor;
-    if (key === "autoHide" && !prefs.autoHide) showControls(true);
+    prefs = preferences(profile, { ...prefs, [key]: value });
+    persistPrefs();
     refreshText();
-    if (key === "study" && panelName) {
-      renderPanel();
-      panel.querySelector('[aria-label="Çalışma biçimi"]')?.focus({preventScroll:true});
-    }
   }
   function applyLayout() {
     reader.dataset.ufTheme = prefs.theme;
     const style = reader.style;
     const values = { size:prefs.size+"px",font:prefs.font==="system"?"system-ui, sans-serif":'"'+prefs.font+'", '+(["Arial","Verdana"].includes(prefs.font)?"sans-serif":"serif"),
       leading:prefs.leading,width:({narrow:"52ch",normal:"68ch",wide:"88ch",full:"none"})[prefs.width],
-      margin:prefs.margin+"px",spacing:prefs.spacing+"px",gap:prefs.gap+"em",align:prefs.align,opacity:prefs.opacity };
+      margin:profile==="compact" ? "18px" : "32px",align:prefs.align };
     for (const [k,v] of Object.entries(values)) style.setProperty("--uf-"+k,String(v));
     heading.hidden = !prefs.title;
-    reader.toggleAttribute("data-drawing",!!tool);
-    prev.hidden = next.hidden = prefs.focus==="normal";
   }
   // Token elements retain the exact original text and carry its absolute offsets.
   // Only split a token when a saved range boundary falls inside it.
   function buildTokens() {
-    const ranges = [...existingMarks,...marks];
-    const cuts = [...new Set(ranges.flatMap(r=>[r.start,r.end]))].sort((a,b)=>a-b);
+    const cuts = [...new Set(marks.flatMap(r=>[r.start,r.end]))].sort((a,b)=>a-b);
     const fragment = document.createDocumentFragment();
     let p = el("p"), cut = 0;
     tokens = [];
@@ -6445,73 +6362,22 @@ function openUltraFocus(source) {
     return low;
   }
   function tokenAt(at) { return tokens[tokenIndex(at)]; }
-  function inView(token) { if (!token) return false; const r=token.span.getBoundingClientRect(); return r.top>=0 && r.bottom < scroll.clientHeight; }
-  function measureLines() {
-    lines = [];
-    if (prefs.focus !== "line") return;
-    let top = -Infinity;
-    // Extremely long words may wrap within one token. Split those at their actual line breaks.
-    const expanded = [];
-    for (const t of tokens) {
-      if (t.span.getClientRects().length < 2) { expanded.push(t); continue; }
-      const node=t.span.firstChild, range=document.createRange(), bounds=[];
-      let y=-Infinity;
-      for (let n=0;n<node.length;) {
-        const len=String.fromCodePoint(node.textContent.codePointAt(n)).length;
-        range.setStart(node,n); range.setEnd(node,n+len);
-        const row=range.getBoundingClientRect().top;
-        if (Math.abs(row-y)>2) { bounds.push(n); y=row; }
-        n+=len;
-      }
-      bounds.push(node.length);
-      for (let i=1;i<bounds.length;i++) {
-        const start=t.start+bounds[i-1],end=t.start+bounds[i],span=el("span","",passage.slice(start,end));
-        span.dataset.at=String(start); t.span.before(span); expanded.push({span,start,end});
-      }
-      t.span.remove();
-    }
-    tokens=expanded;
-    for (const t of tokens) {
-      const y=t.span.getBoundingClientRect().top;
-      if (Math.abs(top-y)>2) { lines.push({start:t.start,end:t.end}); top=y; }
-      else lines[lines.length-1].end=t.end;
-    }
-  }
-  function units() { return prefs.focus==="line" ? lines : sentences; }
-  function unitIndex() { const all=units(); const n=all.findIndex(r=>r.end>current); return n<0 ? Math.max(0,all.length-1) : n; }
-  function paint() {
-    const ranges = prefs.study === "exam" ? [] : [...(aids()?existingMarks:[]),...marks];
-    const all=units(), index=unitIndex(), active=prefs.focus==="normal"?null:all[index];
-    for (const t of tokens) {
-      const on = active && t.end>active.start && t.start<active.end;
-      t.span.toggleAttribute("data-muted",!!active && !on);
-      t.span.toggleAttribute("data-active",!!on && prefs.activeBg);
-      delete t.span.dataset.color;
-    }
-    for (const range of ranges) {
-      for (let i=tokenIndex(range.start); i<tokens.length && tokens[i].start<range.end; i++) {
-        tokens[i].span.dataset.color=range.color || "yellow";
+  function paintMarks() {
+    for (const t of tokens) delete t.span.dataset.color;
+    for (const range of marks) {
+      for (let i = tokenIndex(range.start); i < tokens.length && tokens[i].start < range.end; i++) {
+        tokens[i].span.dataset.color = range.color || "yellow";
       }
     }
-    prev.disabled=index===0; next.disabled=index>=all.length-1;
-    updateMeter();
-  }
-  function move(offset,reveal) {
-    current=offset; paint();
-    const t=tokenAt(offset);
-    if (reveal && t && !inView(t)) t.span.scrollIntoView({block:"center",behavior:"instant"});
-    remember();
-  }
-  function step(direction) {
-    if (prefs.focus==="normal") return;
-    const range=units()[unitIndex()+direction];
-    if (range) move(tokenAt(range.start)?.start ?? range.start,true);
   }
   function refreshText() {
-    applyLayout(); measureLines(); restoreAnchor(); paint(); drawInk(); tickClock(); scheduleHide();
+    applyLayout();
+    restoreAnchor();
+    drawInk();
+    scheduleHide();
   }
   function remember() {
-    if (closed || suspended || !reader.open || !tokens.length) return;
+    if (closed || !reader.open || !tokens.length) return;
     const top=scroll.getBoundingClientRect().top;
     let lo=0,hi=tokens.length-1;
     while (lo<hi) { const mid=(lo+hi)>>1; if (tokens[mid].span.getBoundingClientRect().bottom<=top) lo=mid+1; else hi=mid; }
@@ -6520,7 +6386,7 @@ function openUltraFocus(source) {
     fraction=scroll.scrollTop < 1 ? -1 : (top-rect.top)/Math.max(1,rect.height);
     clearTimeout(saveTimer); saveTimer=setTimeout(savePosition,220);
   }
-  function savePosition() { save(progressKey,{anchor,focus:current,fraction}); }
+  function savePosition() { save(progressKey,{ ...position, anchor, fraction }); }
   function restoreAnchor() {
     if (!reader.open) return;
     const token = tokenAt(anchor);
@@ -6531,40 +6397,8 @@ function openUltraFocus(source) {
     }
   }
   listen(scroll,"scroll",() => {
-    if (!scrollFrame) scrollFrame=requestAnimationFrame(()=>{scrollFrame=0; remember(); updateMeter();});
+    if (!scrollFrame) scrollFrame=requestAnimationFrame(()=>{scrollFrame=0; remember();});
   },{passive:true});
-  function caretAt(x,y) {
-    const hit=document.elementFromPoint(x,y);
-    if (!copy.contains(hit)) return null;
-    const pos=document.caretPositionFromPoint?.(x,y);
-    const range=pos?null:document.caretRangeFromPoint?.(x,y);
-    const node=pos?.offsetNode || range?.startContainer;
-    const span=node?.parentElement?.closest("[data-at]");
-    if (span && copy.contains(span)) {
-      const n=pos?.offset ?? range.startOffset;
-      return Number(span.dataset.at)+Math.min(Math.max(0,n),span.textContent.length-1);
-    }
-    // A pen can travel through word spaces and the margins of a short line.
-    const p=hit.closest("p");
-    if (!p) return null;
-    let best=null,distance=Infinity;
-    for (const child of p.children) {
-      const rect=child.getBoundingClientRect();
-      const dx=Math.max(0,rect.left-x,x-rect.right),dy=Math.max(0,rect.top-y,y-rect.bottom);
-      const d=dx*dx+dy*dy;
-      if (d<distance) { distance=d; best=Number(child.dataset.at)+(x>rect.right?child.textContent.length-1:0); }
-    }
-    return best;
-  }
-  function wordAt(at) {
-    if (!validOffset(at)) return null;
-    const letter = c=>!!c && /[\p{L}\p{M}\p{N}'’‐‑-]/u.test(c);
-    if (!letter(passage[at])) return null;
-    let start=at,end=at+1;
-    while (start>0 && letter(passage[start-1])) start--;
-    while (end<passage.length && letter(passage[end])) end++;
-    return {start,end,text:passage.slice(start,end)};
-  }
   function charRect(at) {
     const t=tokenAt(at);
     if (!t) return null;
@@ -6572,12 +6406,6 @@ function openUltraFocus(source) {
     const range=document.createRange();
     range.setStart(t.span.firstChild,i); range.setEnd(t.span.firstChild,i+1);
     return range.getBoundingClientRect();
-  }
-  function inkPoint(x,y) {
-    const at=caretAt(x,y);
-    if (at==null) return null;
-    const rect=charRect(at);
-    return {at,x:(x-rect.left)/Math.max(1,rect.width),y:(y-rect.top)/Math.max(1,rect.height)};
   }
   function inkPath(points,color,parent,cache,base) {
     const path=document.createElementNS(ink.namespaceURI,"path");
@@ -6594,144 +6422,49 @@ function openUltraFocus(source) {
     }
     if (points.length===1) d+="l0.1 0";
     path.setAttribute("d",d); path.setAttribute("fill","none");
-    path.setAttribute("stroke",({yellow:"#ad8114",blue:"#3883bd",green:"#49844e",red:"#c2534e",purple:"#9766b6"})[color] || "currentColor");
+    path.setAttribute("stroke",Object.hasOwn(inkColors, color) ? inkColors[color] : "currentColor");
     path.setAttribute("stroke-width","2.4"); path.setAttribute("stroke-linecap","round"); path.setAttribute("stroke-linejoin","round");
     parent.append(path);
   }
   function drawInk() {
-    ink.replaceChildren(); if (prefs.study==="exam") return;
+    ink.replaceChildren();
+    if (!strokes.length) return;
     const base=copy.getBoundingClientRect(),cache=new Map(),frag=document.createDocumentFragment();
     for (const stroke of strokes) inkPath(stroke.points,stroke.color,frag,cache,base);
     ink.append(frag);
   }
-  function preview() {
-    if (inkFrame) return;
-    inkFrame=requestAnimationFrame(()=>{
-      inkFrame=0; ink.querySelector("[data-preview]")?.remove();
-      if (!pointer) return;
-      const layer=document.createElementNS(ink.namespaceURI,"g"); layer.dataset.preview="";
-      if (tool==="pen" && pointer.points.length) inkPath(pointer.points,prefs.color,layer,new Map(),copy.getBoundingClientRect());
-      else if (tool==="marker" && pointer.first!=null && pointer.last!=null) {
-        const a=tokenAt(Math.min(pointer.first,pointer.last)), b=tokenAt(Math.max(pointer.first,pointer.last));
-        const range=document.createRange(); range.setStartBefore(a.span); range.setEndAfter(b.span);
-        const base=copy.getBoundingClientRect();
-        for (const r of range.getClientRects()) {
-          const rect=document.createElementNS(ink.namespaceURI,"rect");
-          for (const [key,v] of Object.entries({x:r.left-base.left,y:r.top-base.top,width:r.width,height:r.height})) rect.setAttribute(key,v);
-          rect.setAttribute("fill","currentColor"); rect.setAttribute("opacity",".13"); layer.append(rect);
-        }
-      }
-      ink.append(layer);
-    });
-  }
-  function reloadMarkings() {
-    const snapshot = read(marksKey);
-    if (JSON.stringify(snapshot) === JSON.stringify(stored)) return;
-    stored = snapshot;
-    marks = Array.isArray(snapshot.marks) ? snapshot.marks.filter(m => validRange(m) && Object.hasOwn(colors,m.color)) : [];
-    strokes = Array.isArray(snapshot.strokes) ? snapshot.strokes.filter(s => Array.isArray(s.points) && s.points.length && s.points.every(validPoint)) : [];
-  }
-  listen(window,"storage",event => {
-    if (event.key !== marksKey || pointer?.drawing) return;
-    reloadMarkings(); remember(); buildTokens(); refreshText();
+  listen(window, "storage", event => {
+    if (event.key !== marksKey) return;
+    remember();
+    readMarkings();
+    buildTokens();
+    paintMarks();
+    refreshText();
   });
-  function storeMarking() {
-    save(marksKey,{marks,strokes});
-    stored = read(marksKey);
-    remember(); buildTokens(); refreshText();
-  }
-  function undoMark() {
-    reloadMarkings();
-    if ((marks.at(-1)?.time ?? -1) > (strokes.at(-1)?.time ?? -1)) marks.pop();
-    else strokes.pop();
-    storeMarking(); renderPanel();
-  }
-  function sample(event) {
-    if (tool==="pen") {
-      const point=inkPoint(event.clientX,event.clientY);
-      if (point) pointer.points.push(point);
-    } else {
-      const at=caretAt(event.clientX,event.clientY);
-      if (at!=null) { pointer.first ??= at; pointer.last=at; }
-    }
-    preview();
-  }
-  listen(scroll,"pointerdown",event=>{
-    if (event.button!==0 || !event.isPrimary || pointer) return;
-    const drawing=!!tool && copy.contains(event.target);
-    pointer={id:event.pointerId,x:event.clientX,y:event.clientY,scrollTop:scroll.scrollTop,target:event.target,
-      selected:!!window.getSelection()?.toString(),moved:false,drawing,first:null,last:null,points:[]};
-    if (drawing) { event.preventDefault(); scroll.setPointerCapture(event.pointerId); sample(event); }
+  listen(scroll, "pointerdown", event => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    pointer = {
+      id: event.pointerId, x: event.clientX, y: event.clientY, target: event.target,
+      scrollTop: scroll.scrollTop, selected: !!window.getSelection()?.toString(), moved: false,
+    };
   });
-  listen(scroll,"pointermove",event=>{
-    if (pointer?.id!==event.pointerId) return;
-    if (Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)>6) pointer.moved=true;
-    if (pointer.drawing) { event.preventDefault(); sample(event); }
+  listen(scroll, "pointermove", event => {
+    if (pointer?.id === event.pointerId && Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) > 6) pointer.moved = true;
   });
-  listen(scroll,"pointerup",event=>{
-    if (pointer?.id!==event.pointerId) return;
-    const state=pointer;
-    if (state.drawing) {
-      sample(event); pointer=null;
-      if (scroll.hasPointerCapture(event.pointerId)) scroll.releasePointerCapture(event.pointerId);
-      reloadMarkings();
-      if (tool==="pen" && state.points.length) strokes.push({points:state.points,color:prefs.color,time:Date.now()});
-      if (tool==="marker" && state.first!=null && state.last!=null) {
-        const low=Math.min(state.first,state.last), high=Math.max(state.first,state.last);
-        const start=wordAt(low)?.start ?? low, end=wordAt(high)?.end ?? high+1;
-        marks.push({start,end,text:passage.slice(start,end),color:prefs.color,time:Date.now()});
-      }
-      storeMarking(); return;
-    }
-    pointer=null;
-    if (state.moved || state.selected || window.getSelection()?.toString() || Math.abs(state.scrollTop-scroll.scrollTop)>3 || state.target!==event.target) return;
-    const span=event.target.closest("[data-at]");
-    if (span && prefs.focus!=="normal") move(Number(span.dataset.at),false);
-    if (span && prefs.study==="speed") { speedEnd=Number(span.dataset.at)+span.textContent.length; updateMeter(); }
-    if (!span && !heading.contains(event.target) && event.pointerType!=="pen") showControls(!visible);
+  listen(scroll, "pointerup", event => {
+    if (pointer?.id !== event.pointerId) return;
+    const state = pointer;
+    pointer = null;
+    if (state.moved || state.selected || window.getSelection()?.toString() ||
+      Math.abs(state.scrollTop - scroll.scrollTop) > 3 || state.target !== event.target) return;
+    if (!event.target.closest("[data-at]") && !heading.contains(event.target) && event.pointerType !== "pen") showControls(!visible);
   });
-  for (const name of ["pointercancel","lostpointercapture"]) listen(scroll,name,()=>{
-    pointer=null; ink.querySelector("[data-preview]")?.remove();
+  listen(scroll, "pointercancel", () => { pointer = null; });
+  listen(document, "visibilitychange", () => {
+    if (document.hidden) { remember(); savePosition(); }
   });
-  // Native word selection stays available in all reading styles.
-  listen(copy,"dblclick",event=>{
-    if (prefs.study!=="learn" || tool) return;
-    const word=wordAt(caretAt(event.clientX,event.clientY));
-    if (word) openWord(word.text,word.start);
-  });
-  listen(copy,"click",event=>{
-    if (prefs.study!=="learn" || prefs.focus!=="normal" || tool || window.getSelection()?.toString() || event.detail>1) return;
-    const word=wordAt(caretAt(event.clientX,event.clientY));
-    if (word) openWord(word.text,word.start);
-  });
-  function resetClock() { activeMs=0; activeSince=null; speedStart=anchor; speedEnd=anchor; tickClock(); }
-  function tickClock() {
-    const track=!suspended && !document.hidden && document.hasFocus() && (prefs.study==="speed" || (prefs.study==="exam" && prefs.timer));
-    const now=performance.now();
-    if (activeSince!=null) activeMs+=now-activeSince;
-    activeSince=track?now:null; updateMeter();
-  }
-  function updateMeter() {
-    const parts=[];
-    const max=scroll.scrollHeight-scroll.clientHeight, ratio=max>0?Math.min(1,scroll.scrollTop/max):1;
-    if (prefs.progress) parts.push("%"+Math.round(ratio*100));
-    if (prefs.study==="speed" || (prefs.study==="exam" && prefs.timer)) {
-      const seconds=Math.floor((activeMs+(activeSince==null?0:performance.now()-activeSince))/1000);
-      parts.push(Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0"));
-      if (prefs.study==="speed") {
-        const end=Math.max(anchor,speedEnd,prefs.focus==="normal" ? 0 : current);
-        const count=passage.slice(speedStart,Math.max(speedStart,end)).match(/\S+/g)?.length || 0;
-        parts.push("≈ "+(seconds?Math.round(count*60/seconds):0)+" kelime/dk");
-      }
-    }
-    meter.textContent=parts.join(" · "); meter.hidden=!parts.length;
-  }
-  const clock=setInterval(()=>{ if (activeSince!=null) updateMeter(); },1000);
-  listen(document,"visibilitychange",()=>{tickClock(); if (document.hidden && !suspended) { remember(); savePosition(); }});
-  listen(window,"focus",tickClock); listen(window,"blur",tickClock);
   async function toggleFullscreen() {
     try {
-      if (document.fullscreenElement===reader) { await document.exitFullscreen(); return; }
       // Fullscreen API disallows dialog elements. Fullscreen the document, keeping
       // the modal in the top layer and preserving a pre-existing fullscreen session.
       if (fullscreenOwned && document.fullscreenElement) { await document.exitFullscreen(); fullscreenOwned=false; }
@@ -6746,7 +6479,7 @@ function openUltraFocus(source) {
   function resize() {
     cancelAnimationFrame(resizeFrame);
     resizeFrame=requestAnimationFrame(()=>{
-      if (closed || suspended) return;
+      if (closed) return;
       const nextProfile=profileNow();
       if (viewWidth===scroll.clientWidth && viewHeight===scroll.clientHeight && nextProfile===profile) return;
       viewWidth=scroll.clientWidth; viewHeight=scroll.clientHeight;
@@ -6759,38 +6492,37 @@ function openUltraFocus(source) {
   function escape() { if (panelName) openPanel(""); else close(); }
   listen(reader,"cancel",event=>{ event.preventDefault(); escape(); });
   listen(window,"keydown",event=>{
-    if (suspended || closed || !reader.open) return;
+    if (closed || !reader.open) return;
     if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
     const key=event.key, field=event.target.closest?.("input,select,textarea,[contenteditable=true]");
     if (field && key!=="Escape") return;
     const shortcuts = {Escape:escape, f:toggleFullscreen, "+":()=>{update("size",prefs.size+1);renderPanel();},
       "-":()=>{update("size",prefs.size-1);renderPanel();},t:()=>{const keys=Object.keys(themes);update("theme",keys[(keys.indexOf(prefs.theme)+1)%keys.length]);renderPanel();},
-      h:()=>showControls(!visible),ArrowRight:()=>step(1),ArrowLeft:()=>step(-1),
+      h:()=>showControls(!visible),
       " ":()=>scroll.scrollBy({top:Math.round(scroll.clientHeight*.82),behavior:"instant"})};
-    if (key===" " && (prefs.focus!=="normal" || event.target.closest?.("button"))) return;
-    if ((key==="ArrowRight" || key==="ArrowLeft") && prefs.focus==="normal") return;
+    if (key===" " && event.target.closest?.("button")) return;
     const name = Object.hasOwn(shortcuts,key) ? key : key.toLowerCase();
     const action = Object.hasOwn(shortcuts,name) && shortcuts[name];
     if (action) { event.preventDefault(); event.stopImmediatePropagation(); action(); }
   },{capture:true});
   function close() {
     if (closed) return;
-    if (!suspended) remember();
-    savePosition(); closed=true; controller.abort(); observer.disconnect(); hostObserver?.disconnect();
-    clearInterval(clock); clearTimeout(hiddenTimer); clearTimeout(saveTimer);
-    for (const frame of [scrollFrame,resizeFrame,inkFrame,resumeFrame]) cancelAnimationFrame(frame);
+    remember();
+    savePosition(); closed=true; controller.abort(); observer.disconnect();
+    clearTimeout(hiddenTimer); clearTimeout(saveTimer);
+    for (const frame of [scrollFrame,resizeFrame]) cancelAnimationFrame(frame);
     if (fullscreenOwned && document.fullscreenElement) document.exitFullscreen()?.catch(()=>{});
     reader.close(); reader.remove(); rootStyle.overflow=oldOverflow;
     window.scrollTo({left:pageScroll[0],top:pageScroll[1],behavior:"instant"});
     if (opener?.isConnected) opener.focus({preventScroll:true});
     source.onClose?.();
   }
-  listen(window,"pagehide",()=>{ if (!suspended) remember(); savePosition(); });
-  buildTokens(); panel.hidden=true; showControls(visible); refreshText();
+  listen(window,"pagehide",()=>{ remember(); savePosition(); });
+  buildTokens(); paintMarks(); panel.hidden=true; showControls(visible); refreshText();
   scroll.focus({preventScroll:true});
   return close;
 }
-return openUltraFocus;
+return { isUltraFocusAvailable, openUltraFocus };
 })();
     // END ULTRA FOCUS
     // BEGIN SHARED PARAGRAPH LOCAL
@@ -7349,22 +7081,6 @@ return openUltraFocus;
             }
             return ranges;
           },
-          collection: () => {
-            const result = paragraphTools.result(entry);
-            return {
-              "Kelimeler": paragraphWords(entry).map(word => [word.word, wordTurkish(word)].filter(Boolean).join(" · ")),
-              "Önemli yapılar": importantStructureNotes(paragraphContext(entry)).map(note => note.content),
-              "Notlar": paragraphNotes(entry).map(note => note.content),
-              ...(result ? { "Soru analizi": result.questions.map(q => [`Soru ${q.number} · ${q.correct_option}`, q.explanation, q.evidence_sentence, ...q.paraphrases, ...q.vocabulary, ...q.grammar].filter(Boolean).join("\n")) } : {}),
-            };
-          },
-          openWord: (word, start) => {
-            const article = paragraphArticle(entry);
-            const locator = { ...makeArticleSourceLocator(article, word, start, start + word.length, article.text), region: "passage" };
-            const existing = findDictionaryWord(word);
-            openWordModal(word, null, null, existing ? { mode: "view", wordId: existing.id } : { pending: { paragraphSource: locator } });
-          },
-          wordDialogOpen: () => !wordModal.classList.contains("hidden"),
           onClose: () => { closeUltraReader = null; },
         });
       });
@@ -7563,7 +7279,7 @@ return openUltraFocus;
         const outcome = paragraphTools.result(entry), analysis = outcome?.questions.find(item => item.number === index);
         const toolButton = (id, text, extra = "") => `<button type="button" id="${id}" class="article-toolbar-btn flex h-10 items-center justify-center rounded-xl px-3 text-xs font-black"${extra}>${text}</button>`;
         const savedCount = paragraphWords(entry).length + importantStructureNotes(paragraphContext(entry)).length;
-        body = `<header id="paragraphReaderToolbar" class="article-reader-toolbar pa-reader-toolbar" aria-label="Paragraf okuma araçları"><div class="article-toolbar-toprow">${toolButton("paBack", "← <span class=\"ml-1\">Listeye dön</span>", busy ? " disabled" : "")}<div class="article-reader-actions">${toolButton("paCollections", "Kelime ve Yapılar" + (savedCount ? " (" + savedCount + ")" : ""))}${TextSizeControls("paragraph")}<details id="paReaderMenu" class="pa-card-menu pa-reader-menu"><summary class="article-icon-btn flex h-10 w-10 items-center justify-center rounded-xl text-xl font-black" aria-label="Diğer işlemler" title="Diğer işlemler">⋯</summary><div class="pa-menu-panel pa-reader-menu-panel" role="menu">${paragraphButton("paAddStructure", "+ Yapı Ekle")}${paragraphButton("paAddNote", "Not Ekle")}${paragraphButton("paNotes", "Notlar (" + paragraphNotes(entry).length + ")")}${paragraphButton("paRestart", "Yeniden çöz", busy)}${paragraphButton("paNew", "Yeni Metin Ekle", busy)}</div></details>${toolButton("paUltra", "Ultra Odak", busy ? " disabled" : "")}${toolButton("paFocus", paragraphFocusMode ? "Odaktan Çık" : "Odak Modu", ' aria-pressed="' + paragraphFocusMode + '"')}</div></div><div class="pa-reader-progress"><span>${answered}/10 yanıtlandı</span><progress class="pa-progress" value="${answered}" max="10" aria-label="${answered}/10 yanıtlandı"></progress></div></header>${paragraphCompletionHtml(entry, outcome)}<div class="pa-workspace"><section class="pa-card pa-passage-card"><h3 class="pa-passage-title" lang="en" title="${escapeHtml(content.topic)}">${escapeHtml(content.topic)}</h3><div class="pa-passage article-body" data-paragraph-region="passage" data-study-content lang="en" style="--study-content-font-size:${studyContentFontSize}px">${paragraphTextHtml(entry)}</div></section><section class="pa-card"><p>${escapeHtml(paragraphTools.formatLabel(content))}</p><nav class="pa-question-nav" aria-label="Paragraf soruları">${content.questions.map(item => `<button type="button" class="pa-btn${progress.answers[item.number] ? " pa-answered" : ""}${outcome ? outcome.questions.find(answer => answer.number === item.number)?.correct ? " pa-q-correct" : " pa-q-wrong" : ""}" data-paragraph-number="${item.number}" aria-label="Soru ${item.number}${progress.answers[item.number] ? ", yanıtlandı" : ""}"${index === item.number ? ' aria-current="step"' : ""}${busy ? " disabled" : ""}>${item.number}</button>`).join("")}</nav><p>Soru ${index}/10 · ${question.type === "true_false" ? "True / False" : "Çoktan seçmeli"}</p><fieldset class="pa-options" lang="en"><legend><span data-paragraph-region="question:${index}:stem">${paragraphTextHtml(entry, "question:" + index + ":stem")}</span></legend>${paragraphTools.optionKeys(question).map(key => `<label data-paragraph-eliminate="${key}" title="${progress.answers[index] === key ? "Seçili şık elenemez" : progress.eliminatedOptions?.[index]?.includes(key) ? "Sağ tık: elemeyi kaldır" : "Sağ tık: şıkkı ele"}" class="pa-option${progress.eliminatedOptions?.[index]?.includes(key) ? " is-eliminated" : ""}${progress.answers[index] === key ? " pa-option-selected" : ""}${analysis?.correct_option === key ? " pa-option-correct" : analysis && progress.answers[index] === key ? " pa-option-wrong" : ""}"><input type="radio" name="paragraph-answer" value="${key}" aria-label="${paragraphTools.optionLabel(key)} seçeneği${progress.eliminatedOptions?.[index]?.includes(key) ? ", elendi" : ""}" data-paragraph-option="${key}"${busy || progress.eliminatedOptions?.[index]?.includes(key) ? " disabled" : ""}${progress.answers[index] === key ? " checked" : ""}><strong>${key}</strong><span><span data-paragraph-region="question:${index}:${key}">${paragraphTextHtml(entry, "question:" + index + ":" + key)}</span>${analysis && (analysis.correct_option === key || progress.answers[index] === key) ? `<small class="pa-option-note">${analysis.correct_option === key ? "Doğru cevap" : "İşaretlediğin cevap"}</small>` : ""}</span></label>`).join("")}</fieldset><div class="pa-actions">${paragraphButton("paPrev", "Önceki", busy || index === 1)}${paragraphButton("paNext", "Sonraki", busy || index === 10)}</div>${!progress.completedAt ? `<p>Yanıtların otomatik kaydedilir.</p>${paragraphButton("paSubmit", "Çalışmayı Tamamla", busy || answered !== 10, true)}` : "<p>Cevaplarını değiştirebilirsin. Değişiklikler otomatik kaydedilir.</p>"}${paragraphQuestionAnalysisHtml(analysis)}</section></div>${importantStructuresPanelHtml(paragraphContext(entry))}`;
+        body = `<header id="paragraphReaderToolbar" class="article-reader-toolbar pa-reader-toolbar" aria-label="Paragraf okuma araçları"><div class="article-toolbar-toprow">${toolButton("paBack", "← <span class=\"ml-1\">Listeye dön</span>", busy ? " disabled" : "")}<div class="article-reader-actions">${toolButton("paCollections", "Kelime ve Yapılar" + (savedCount ? " (" + savedCount + ")" : ""))}${TextSizeControls("paragraph")}<details id="paReaderMenu" class="pa-card-menu pa-reader-menu"><summary class="article-icon-btn flex h-10 w-10 items-center justify-center rounded-xl text-xl font-black" aria-label="Diğer işlemler" title="Diğer işlemler">⋯</summary><div class="pa-menu-panel pa-reader-menu-panel" role="menu">${paragraphButton("paAddStructure", "+ Yapı Ekle")}${paragraphButton("paAddNote", "Not Ekle")}${paragraphButton("paNotes", "Notlar (" + paragraphNotes(entry).length + ")")}${paragraphButton("paRestart", "Yeniden çöz", busy)}${paragraphButton("paNew", "Yeni Metin Ekle", busy)}</div></details>${isUltraFocusAvailable() ? toolButton("paUltra", "Ultra Odak", busy ? " disabled" : "") : ""}${toolButton("paFocus", paragraphFocusMode ? "Odaktan Çık" : "Odak Modu", ' aria-pressed="' + paragraphFocusMode + '"')}</div></div><div class="pa-reader-progress"><span>${answered}/10 yanıtlandı</span><progress class="pa-progress" value="${answered}" max="10" aria-label="${answered}/10 yanıtlandı"></progress></div></header>${paragraphCompletionHtml(entry, outcome)}<div class="pa-workspace"><section class="pa-card pa-passage-card"><h3 class="pa-passage-title" lang="en" title="${escapeHtml(content.topic)}">${escapeHtml(content.topic)}</h3><div class="pa-passage article-body" data-paragraph-region="passage" data-study-content lang="en" style="--study-content-font-size:${studyContentFontSize}px">${paragraphTextHtml(entry)}</div></section><section class="pa-card"><p>${escapeHtml(paragraphTools.formatLabel(content))}</p><nav class="pa-question-nav" aria-label="Paragraf soruları">${content.questions.map(item => `<button type="button" class="pa-btn${progress.answers[item.number] ? " pa-answered" : ""}${outcome ? outcome.questions.find(answer => answer.number === item.number)?.correct ? " pa-q-correct" : " pa-q-wrong" : ""}" data-paragraph-number="${item.number}" aria-label="Soru ${item.number}${progress.answers[item.number] ? ", yanıtlandı" : ""}"${index === item.number ? ' aria-current="step"' : ""}${busy ? " disabled" : ""}>${item.number}</button>`).join("")}</nav><p>Soru ${index}/10 · ${question.type === "true_false" ? "True / False" : "Çoktan seçmeli"}</p><fieldset class="pa-options" lang="en"><legend><span data-paragraph-region="question:${index}:stem">${paragraphTextHtml(entry, "question:" + index + ":stem")}</span></legend>${paragraphTools.optionKeys(question).map(key => `<label data-paragraph-eliminate="${key}" title="${progress.answers[index] === key ? "Seçili şık elenemez" : progress.eliminatedOptions?.[index]?.includes(key) ? "Sağ tık: elemeyi kaldır" : "Sağ tık: şıkkı ele"}" class="pa-option${progress.eliminatedOptions?.[index]?.includes(key) ? " is-eliminated" : ""}${progress.answers[index] === key ? " pa-option-selected" : ""}${analysis?.correct_option === key ? " pa-option-correct" : analysis && progress.answers[index] === key ? " pa-option-wrong" : ""}"><input type="radio" name="paragraph-answer" value="${key}" aria-label="${paragraphTools.optionLabel(key)} seçeneği${progress.eliminatedOptions?.[index]?.includes(key) ? ", elendi" : ""}" data-paragraph-option="${key}"${busy || progress.eliminatedOptions?.[index]?.includes(key) ? " disabled" : ""}${progress.answers[index] === key ? " checked" : ""}><strong>${key}</strong><span><span data-paragraph-region="question:${index}:${key}">${paragraphTextHtml(entry, "question:" + index + ":" + key)}</span>${analysis && (analysis.correct_option === key || progress.answers[index] === key) ? `<small class="pa-option-note">${analysis.correct_option === key ? "Doğru cevap" : "İşaretlediğin cevap"}</small>` : ""}</span></label>`).join("")}</fieldset><div class="pa-actions">${paragraphButton("paPrev", "Önceki", busy || index === 1)}${paragraphButton("paNext", "Sonraki", busy || index === 10)}</div>${!progress.completedAt ? `<p>Yanıtların otomatik kaydedilir.</p>${paragraphButton("paSubmit", "Çalışmayı Tamamla", busy || answered !== 10, true)}` : "<p>Cevaplarını değiştirebilirsin. Değişiklikler otomatik kaydedilir.</p>"}${paragraphQuestionAnalysisHtml(analysis)}</section></div>${importantStructuresPanelHtml(paragraphContext(entry))}`;
       } else {
         body = `<div class="pa-summary" aria-label="Paragraf Analizi özeti"><span class="pa-badge">${state.entries.length} çalışma</span><span class="pa-badge pa-summary-done">● ${state.entries.filter(item => paragraphEntryStatus(item) === "completed").length} tamamlandı</span><span class="pa-badge pa-summary-active">● ${state.entries.filter(item => paragraphEntryStatus(item) === "active").length} devam ediyor</span></div><div class="pa-filters"><input id="paSearch" aria-label="Metin ara" placeholder="Metin ara" value="${escapeHtml(state.query)}"><select id="paStatus" aria-label="Çalışma durumu"><option value="all">Çalışma durumu</option><option value="new">Yeni</option><option value="active">Devam ediyor</option><option value="completed">Tamamlandı</option></select><select id="paSort" aria-label="Sıralama"><option value="recent">Son eklenen</option><option value="az">Başlık A–Z</option><option value="studied">Son çalışılan</option></select></div><div id="paLibraryResults">${paragraphLibraryCardsHtml()}</div>`;
       }
