@@ -2628,7 +2628,8 @@
     .pa-study-card .pa-card-head { margin-bottom: 12px; }
     .pa-study-card :is(h2,h3) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 56px; margin: 0; font-size: 18px; line-height: 28px; }
     .pa-study-card .pa-preview { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 40px; margin: 8px 0 0; font-size: 14px; line-height: 20px; }
-    .pa-study-card .pa-card-meta { margin: 8px 0 0; font-size: 12px; line-height: 20px; }
+    .pa-study-card .pa-card-meta { margin: 8px 0 0; font-size: 12px; line-height: 20px; color: #2563eb; }
+    [data-theme="dark"] .pa-study-card .pa-card-meta { color: #60a5fa; }
     .pa-card-progress { margin-top: 12px; }
     .pa-study-card .pa-card-actions { margin-top: 16px; }
     .pa-study-card .pa-badge { padding: 4px 10px; }
@@ -2666,7 +2667,7 @@
     .pa-question-nav [aria-current] { outline: 2px solid #2563eb; outline-offset: 1px; }
     .pa-options { border: 0; padding: 0; margin: 20px 0; min-width: 0; }
     .pa-options legend { font-size: 19px; line-height: 1.7; margin-bottom: 16px; }
-    .pa-option { display: flex; gap: 10px; align-items: baseline; margin: 10px 0; padding: 13px; border: 1px solid var(--border-color); border-radius: 10px; line-height: 1.65; overflow-wrap: anywhere; cursor: pointer; }
+    .pa-option { display: flex; gap: 10px; align-items: baseline; margin: 10px 0; padding: 13px; border: 1px solid var(--border-color); border-radius: 10px; font-size: 18px; line-height: 1.65; overflow-wrap: anywhere; cursor: pointer; }
     .pa-option span { font-weight: 400 !important; }
     .pa-option input { flex: 0 0 auto; width: auto; accent-color: #2563eb; }
     .pa-option.is-eliminated { color: var(--text-secondary); background: var(--bg-surface-secondary); border-style: dashed; }
@@ -2770,150 +2771,6 @@ dialog.uf-reader, .uf-reader * { font-family:system-ui,sans-serif !important; fo
 
 .uf-word-popup .uf-word-form { font-size:13px; color:var(--uf-accent) }
     /* END ULTRA FOCUS CSS */
-    /* BEGIN DAILY READING CSS */
-.daily-reading-module {
-  --dd-card:var(--bg-surface,var(--surface,#fff));
-  --dd-soft:var(--bg-surface-secondary,var(--surface-secondary,#f8fafc));
-  --dd-border:var(--border-color,var(--border,#cbd5e1));
-  --dd-text:var(--text-primary,#172033);
-  --dd-muted:var(--text-secondary,#475569);
-  --dd-primary:var(--primary,#2563eb);
-  --dd-reading-surface:var(--bg-surface-secondary,color-mix(in srgb,var(--dd-card),var(--dd-primary) 8%));
-  color:var(--dd-text); margin-inline:auto; min-width:0;
-  display:grid; gap:14px; overflow-wrap:anywhere;
-}
-.daily-reading-module:where(:not(.dd-library-view)) { max-width:1100px; font-size:14px; line-height:1.55 }
-.daily-reading-module.dd-library-view { width:100% }
-.daily-reading-module *, .daily-reading-module *::before, .daily-reading-module *::after { box-sizing:border-box }
-.daily-reading-module [hidden] { display:none !important }
-.daily-reading-module .dd-content { display:contents }
-.daily-reading-module:where(:not(.dd-library-view)) :is(h1,h2,h3) { color:inherit; line-height:1.25; margin:0 }
-.daily-reading-module:where(:not(.dd-library-view)) h1 { font-size:clamp(23px,4vw,34px); font-weight:800 }
-.daily-reading-module:where(:not(.dd-library-view)) h2 { font-size:19px; font-weight:750 }
-.daily-reading-module:where(:not(.dd-library-view)) h3 { font-size:15px; font-weight:750 }
-.daily-reading-module:where(:not(.dd-library-view)) p { margin:0 }
-.daily-reading-module:where(:not(.dd-library-view)) button,.daily-reading-module:where(:not(.dd-library-view)) input:not([type=radio]),.dd-jump a {
-  font:inherit; color:inherit; background:var(--dd-card); border:1px solid var(--dd-border);
-  border-radius:9px; min-height:42px; padding:7px 11px;
-}
-.daily-reading-module:where(:not(.dd-library-view)) button,.dd-jump a { cursor:pointer; font-weight:700; line-height:1.3 }
-.daily-reading-module:where(:not(.dd-library-view)) button:hover:not(:disabled),.dd-jump a:hover { background:var(--dd-soft) }
-.daily-reading-module button[aria-pressed=true] { border-color:var(--dd-primary); background:var(--dd-soft) }
-.daily-reading-module button:disabled { opacity:.63; cursor:default }
-.daily-reading-module .dd-primary { background:var(--dd-primary); border-color:var(--dd-primary); color:#fff }
-.daily-reading-module .dd-primary:hover:not(:disabled) { background:#1d4ed8 }
-.daily-reading-module :focus-visible { outline:2px solid var(--dd-primary); outline-offset:2px }
-.dd-actions,.dd-pills {
-  display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0
-}
-.dd-reader-toolbar {
-  display:grid; gap:10px; min-width:0; padding:14px 16px; border:1px solid var(--dd-border);
-  border-radius:16px; background:var(--dd-card); box-shadow:0 8px 22px rgb(15 23 42 / 8%);
-}
-.dd-reader-toprow { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px 16px }
-.dd-reader-actions { justify-content:flex-end; gap:8px }
-.daily-reading-module .dd-reader-toolbar button { min-height:44px; border-radius:12px; padding:0 12px; font-size:13px; white-space:nowrap }
-.daily-reading-module .dd-reader-toolbar [data-dd-action=focus][aria-pressed=true] { border-color:var(--dd-border); background:var(--dd-card) }
-.daily-reading-module .dd-reader-toolbar [data-dd-action=focus]:hover { background:var(--dd-soft) }
-.dd-font { display:inline-flex; flex:none; border:1px solid var(--dd-border); border-radius:12px; background:var(--dd-card) }
-.daily-reading-module .dd-font button { min-width:44px; min-height:42px; border:0; border-radius:11px 0 0 11px; padding:0; font-size:15px }
-.daily-reading-module .dd-font button + button { border-inline-start:1px solid var(--dd-border); border-radius:0 11px 11px 0 }
-.daily-reading-module .dd-font button:focus-visible { outline-offset:-3px }
-.dd-card { background:var(--dd-card); border:1px solid var(--dd-border); border-radius:14px; padding:clamp(13px,2vw,21px); min-width:0; display:grid; align-content:start; gap:12px }
-.dd-library [data-dd-card-menu] > summary { list-style:none; cursor:pointer }
-.dd-library [data-dd-card-menu] > summary::-webkit-details-marker { display:none }
-.dd-library [data-dd-action=resetTests] { color:var(--dd-text) }
-.dd-library [data-dd-action=delete] { color:var(--danger-text,var(--danger,#b91c1c)) }
-.dd-pills > * { width:fit-content; font-size:12px; font-weight:700; color:var(--dd-muted); background:var(--dd-soft); border:1px solid var(--dd-border); border-radius:18px; padding:3px 9px }
-.dd-progress { display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px; align-items:center; font-size:12px; color:var(--dd-muted); font-weight:700 }
-.dd-progress progress { appearance:none; display:block; width:100%; height:5px; border:0; border-radius:99px; background:var(--dd-reading-surface); accent-color:var(--dd-primary) }
-.dd-progress progress::-moz-progress-bar { background:var(--dd-primary); border-radius:99px }
-.dd-progress progress::-webkit-progress-bar { background:var(--dd-reading-surface); border-radius:99px }
-.dd-progress progress::-webkit-progress-value { background:var(--dd-primary); border-radius:99px }
-.dd-jump { display:flex; flex-wrap:wrap; gap:5px }
-.dd-jump a { display:inline-flex; align-items:center; min-height:36px; text-decoration:none; font-size:12px }
-.dd-section { scroll-margin-top:18px }
-.daily-reading-module .dd-reading-title { font-size:16px; line-height:1.5; font-weight:700 }
-.dd-passage {
-  min-width:0; width:100%; padding:clamp(14px,2vw,20px); border:1px solid var(--dd-border); border-radius:16px;
-  background:var(--dd-reading-surface); color:var(--dd-text); white-space:pre-wrap; line-height:1.6;
-  font-size:var(--dd-font,24px); overflow-wrap:break-word; user-select:text;
-}
-/* The offline shell applies a global bold weight, including to word spans. */
-.daily-reading-module .dd-passage,.daily-reading-module .dd-passage :where(span,mark),
-.daily-reading-module .dd-option-copy :where(span,mark) { font-weight:400 !important }
-.daily-reading-module .dd-passage strong,.daily-reading-module .dd-passage strong :where(span,mark) { font-weight:700 !important; color:inherit }
-.dd-message:empty { display:none }
-.dd-message { padding:8px 11px; border:1px solid var(--dd-border); border-radius:9px; background:var(--dd-soft); color:var(--dd-text) }
-.dd-error { color:var(--danger-text,var(--dd-text)); border-inline-start:2px solid var(--danger,#dc2626); padding-inline-start:8px }
-.dd-question { min-inline-size:0; margin:0; padding:0 0 14px; border:0; border-bottom:1px solid var(--dd-border) }
-.dd-question legend { max-width:100%; font-size:clamp(16px,2vw,19px); line-height:1.65; font-weight:700; margin-bottom:14px }
-.dd-options { display:grid; gap:10px }
-.dd-option { display:flex; align-items:baseline; gap:10px; padding:13px; border:1px solid var(--dd-border); background:var(--dd-card); border-radius:10px; min-height:43px; font-size:17px; line-height:1.65; cursor:pointer }
-.dd-option input { width:auto; flex:none; margin:3px; padding:0; accent-color:var(--dd-primary) }
-.dd-option-letter { flex:none }
-.dd-option > span { min-width:0 }
-.dd-option[data-dd-selected=true] { border-color:var(--dd-primary); background:var(--dd-reading-surface) }
-.dd-option[data-dd-result=correct] { border-color:#059669; background:color-mix(in srgb,#059669 12%,var(--dd-card)) }
-.dd-option[data-dd-result=incorrect] { border-color:#dc2626; background:color-mix(in srgb,#dc2626 10%,var(--dd-card)) }
-.dd-option b { margin-inline-start:auto; flex:none }
-.dd-explanation { margin-top:9px; padding:10px; border:1px solid var(--dd-border); border-radius:9px; background:var(--dd-card); display:grid; gap:6px }
-.dd-explanation blockquote { margin:0; padding:4px 8px; border-inline-start:3px solid var(--dd-border) }
-.daily-reading-module ul { margin:0; padding-inline-start:20px; list-style:disc }
-.dd-back-text,.dd-actions a { color:inherit; font-weight:750; text-decoration:underline; width:fit-content }
-.dd-word { cursor:pointer }
-.dd-word:hover { text-decoration:underline; text-decoration-thickness:from-font }
-.dd-highlight { background:#fde047; color:#172033; border-radius:3px }
-.dd-structure { cursor:pointer }
-.dd-option[data-dd-eliminated=true] { border-style:dashed; background:var(--dd-soft); color:var(--dd-muted) }
-.dd-option[data-dd-eliminated=true] :is(.dd-option-copy,.dd-option-letter) { text-decoration:line-through }
-.dd-reader-menu { position:relative }
-.dd-reader-menu summary { cursor:pointer; list-style:none; display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--dd-border); border-radius:12px; font-size:22px; line-height:1 }
-.dd-reader-menu summary:hover { background:var(--dd-soft) }
-.dd-reader-menu summary::-webkit-details-marker { display:none }
-.dd-reader-menu > div { position:absolute; z-index:2; inset-inline-end:0; margin-top:4px; min-width:155px; padding:6px; border:1px solid var(--dd-border); border-radius:10px; background:var(--dd-card) }
-.dd-reader-menu > div button { width:100%; text-align:start }
-.dd-focus-workspace { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start }
-.dd-focus-workspace > .dd-card { border-radius:16px; padding:clamp(14px,2vw,20px) }
-.dd-focus-questions { position:sticky; top:16px; max-height:calc(100dvh - 32px); overflow:auto; overscroll-behavior:contain }
-.daily-reading-module .dd-question-meta { color:var(--dd-muted); font-size:16px; line-height:1.4; font-weight:700 }
-.dd-focus-questions .dd-question { margin-block:10px 14px; padding:0; border:0 }
-.dd-focus-questions .dd-option { font-size:clamp(15px,calc(var(--dd-font) - 7px),24px) }
-.dd-question-nav { display:flex; flex-wrap:wrap; gap:6px }
-.daily-reading-module .dd-question-nav button { min-width:38px; min-height:42px; padding:6px; font-size:16px; border-radius:10px }
-.dd-question-nav button[data-dd-answered=true] { background:var(--dd-soft) }
-.dd-question-nav button[aria-current=step] { outline:2px solid var(--dd-primary); outline-offset:1px }
-.dd-focus-switch { display:none }
-body.daily-reading-focus-mode :is(.app-sidebar,.mobile-topbar,.sidebar-overlay,#appSidebar,#sidebarOverlay,.yds-top-dashboard) { display:none !important }
-body.daily-reading-focus-mode .app-shell { grid-template-columns:minmax(0,1fr) }
-body.daily-reading-focus-mode main.yds-main-shell { margin-left:0 !important; padding:16px }
-body.daily-reading-focus-mode #appArea, body.daily-reading-focus-mode .daily-reading-module { max-width:1600px }
-.daily-reading-module .dd-dialog { box-sizing:border-box; width:min(450px,calc(100% - 24px)); max-height:80dvh; padding:16px; overflow:auto; border:1px solid var(--dd-border); border-radius:14px; background:var(--dd-card); color:var(--dd-text) }
-.daily-reading-module .dd-dialog::backdrop { background:rgb(15 23 42 / 48%) }
-.dd-dialog header { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px }
-.dd-dialog form,.dd-dialog label { display:grid; gap:6px }
-.dd-dialog h3 { margin-top:12px }
-.dd-dialog li { margin-top:4px }
-@media(max-width:699px) {
-  .dd-reader-toolbar { padding-inline:12px }
-  .dd-reader-toprow { justify-content:flex-start; gap:6px }
-  .dd-reader-actions { display:contents }
-  .daily-reading-module .dd-reader-toolbar button { padding-inline:10px; font-size:12px }
-  .daily-reading-module .dd-font button { padding-inline:0; font-size:15px }
-  body.daily-reading-focus-mode main.yds-main-shell { padding-inline:10px !important }
-  .dd-focus-switch { display:flex; flex-wrap:wrap; gap:6px }
-  .dd-focus-workspace { grid-template-columns:minmax(0,1fr) }
-  .dd-focus-questions { position:static; max-height:none; overflow:visible }
-  .dd-focus-workspace[data-dd-pane=passage] > .dd-focus-questions,
-  .dd-focus-workspace[data-dd-pane=questions] > .dd-focus-passage { display:none }
-}
-@media(max-width:480px) {
-  .dd-option { gap:6px; padding:10px }
-  .daily-reading-module { gap:11px }
-}
-
-.dd-test-items { display:grid; gap:12px; min-width:0 }
-    /* END DAILY READING CSS */
     /* BEGIN SHARED PARAGRAPH IMPORT CSS */
     .pa-import-page {
       --pa-import-accent: #2563eb;
@@ -2968,13 +2825,9 @@ body.daily-reading-focus-mode #appArea, body.daily-reading-focus-mode .daily-rea
     .pa-import-text-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
     .pa-import-count { color: var(--pa-import-muted); font-size: 13px; font-weight: 400 !important; }
     .pa-import-text-footer .btn, .pa-import-text-footer .pa-btn { min-height: 44px; padding: 10px 22px; }
-    .pa-import-compatibility { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--pa-import-border); color: var(--pa-import-muted); font-size: 13px; font-weight: 400 !important; line-height: 1.6; }
     .pa-import-guide { min-width: 0; padding: 22px 0; }
-    .pa-import-guide h3 { margin: 0 0 22px; font-size: 15px; font-weight: 600 !important; }
-    .pa-import-step { display: flex; gap: 12px; align-items: start; margin-bottom: 22px; }
-    .pa-import-step > span { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border: 1px solid var(--pa-import-accent-border); border-radius: 11px; background: color-mix(in srgb, var(--pa-import-accent) 7%, var(--pa-import-surface)); color: var(--pa-import-accent); font-size: 18px; }
-    .pa-import-step strong { display: block; margin: 0 0 3px; color: var(--text-primary); font-size: 14px; font-weight: 600 !important; }
-    .pa-import-step p { margin: 0; color: var(--pa-import-muted); font-size: 14px; font-weight: 400 !important; line-height: 1.6; }
+    .pa-import-guide h3 { margin: 0 0 10px; font-size: 15px; font-weight: 600 !important; }
+    .pa-import-guide > p { margin: 0; color: var(--pa-import-muted); font-size: 14px; font-weight: 400 !important; line-height: 1.6; }
     .pa-import-note { display: flex; gap: 9px; padding: 14px; margin-top: 28px; border: 1px solid var(--pa-import-border); border-radius: 12px; color: var(--pa-import-muted); background: var(--pa-import-surface); font-size: 13px; line-height: 1.65; font-weight: 400 !important; }
     .pa-import-note svg { margin-top: 2px; color: var(--pa-import-accent); }
     .pa-import-example { margin-top: 20px; color: var(--pa-import-muted); font-size: 14px; }
@@ -2982,10 +2835,7 @@ body.daily-reading-focus-mode #appArea, body.daily-reading-focus-mode .daily-rea
     .pa-import-example pre { max-height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 12px; padding: 12px; border: 1px solid var(--pa-import-border); border-radius: 10px; background: var(--pa-import-surface); color: var(--text-primary); font-size: 12px; line-height: 1.65; font-weight: 400 !important; }
     @media (max-width: 1100px) {
       .pa-import-layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-      .pa-import-guide { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; padding: 20px 4px; }
-      .pa-import-guide h3, .pa-import-note, .pa-import-example { grid-column: 1 / -1; }
-      .pa-import-guide h3 { margin-bottom: 18px; }
-      .pa-import-step { margin-bottom: 0; }
+      .pa-import-guide { padding: 20px 4px; }
       .pa-import-note { margin-top: 20px; }
     }
     @media (max-width: 600px) {
@@ -2996,10 +2846,6 @@ body.daily-reading-focus-mode #appArea, body.daily-reading-focus-mode .daily-rea
       .pa-import-tabs button { font-size: 13px; gap: 6px; }
       .pa-upload-zone { min-height: 240px; padding: 24px 12px; }
       .pa-upload-zone strong { font-size: 17px; }
-      .pa-import-guide { gap: 16px; }
-      .pa-import-step { gap: 9px; }
-      .pa-import-step > span { width: 32px; height: 32px; }
-      .pa-import-note { margin-top: 0; }
     }
     
     .pa-import-file-hint span { font-weight: 400 !important; }
@@ -3171,11 +3017,9 @@ html[data-ipad="true"] .question-group-map .question-palette > .mt-3 {
     }
 
     // BEGIN DAILY READING
-    const { DAILY_READING_LIBRARY_CHANGED, ensureDailyReadingStore, createDailyReadingStore, deriveDailyLibrary, validateDailyReadingBackup, mountDailyReading } = (() => {
+    const { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingBackup } = (() => {
 // Shared JSON adapter, offline records and synchronization for both readers.
 const DAILY_READING_STORE = "dailyReadingRecords";
-const DAILY_READING_CHANGED = "yds-daily-reading-changed";
-const DAILY_READING_LIBRARY_CHANGED = "yds-daily-reading-library-changed";
 const dailyReadingSections = [
   ["vocabulary", "Vocabulary Test"],
   ["true_false", "True / False"],
@@ -3521,10 +3365,6 @@ function dailyTransaction(db, mode, action) {
     }
   })();
 }
-function dailyChanged(libraryChanged = false) {
-  globalThis.dispatchEvent?.(new Event(DAILY_READING_CHANGED));
-  if (libraryChanged) globalThis.dispatchEvent?.(new Event(DAILY_READING_LIBRARY_CHANGED));
-}
 async function studyRecord(study) {
   const bytes = new TextEncoder().encode(JSON.stringify(study));
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), value => value.toString(16).padStart(2, "0")).join("");
@@ -3549,38 +3389,28 @@ function validateDailyReadingBackup(records) {
 
 function createDailyReadingStore(db) {
   const read = () => dailyTransaction(db, "readonly", store => requestDaily(store.getAll()).then(rows => rows.map(row => row.value)));
-  async function ingest(records, pending, replace = false) {
+  async function restore(records, replace = false) {
     const rows = validateDailyReadingBackup(records);
-    const { added, libraryChanged } = await dailyTransaction(db, "readwrite", async store => {
-      let added = 0, libraryChanged = replace;
+    return dailyTransaction(db, "readwrite", async store => {
+      let added = 0;
       if (replace) await requestDaily(store.clear());
       for (const row of rows) {
         if (await requestDaily(store.getKey(row.id))) continue;
-        await putRecord(store, row, pending);
+        await putRecord(store, row);
         added++;
-        libraryChanged ||= ["study", "show", "delete"].includes(row.type);
       }
-      return { added, libraryChanged };
+      return added;
     });
-    if (added || replace) dailyChanged(libraryChanged);
-    return added;
   }
   return {
     read,
-    restore: (records, replace = false) => ingest(records, 1, replace),
-    applyRemote: records => ingest(records, 0),
-    pending: () => dailyTransaction(db, "readonly", store => requestDaily(store.index("pending").getAll(1)).then(rows => rows.map(row => row.value))),
-    async acknowledge(rows) {
-      await dailyTransaction(db, "readwrite", async store => {
-        for (const row of rows) await putRecord(store, row, 0);
-      });
-    },
+    restore,
     async importFiles(files) {
       const documents = await Promise.all(files.map(async ({ name, text }) => {
         try { return await studyRecord(parseDailyReading(text)); }
         catch (error) { throw new Error(name + " · " + error.message); }
       }));
-      const result = await dailyTransaction(db, "readwrite", async store => {
+      return dailyTransaction(db, "readwrite", async store => {
         let added = 0, updated = 0;
         for (const row of documents) {
           const current = await studyRows(store, row.studyId);
@@ -3598,11 +3428,9 @@ function createDailyReadingStore(db) {
         }
         return { added, duplicates: documents.length - added - updated, ...(updated ? { updated } : {}) };
       });
-      if (result.added || result.updated) dailyChanged(result.added > 0);
-      return result;
     },
     async act(item, type, action = {}) {
-      const updated = await dailyTransaction(db, "readwrite", async store => {
+      return dailyTransaction(db, "readwrite", async store => {
         const rows = await studyRows(store, item.id);
         const [current] = deriveDailyLibrary(rows);
         if (!current || current.generation !== item.generation ||
@@ -3629,583 +3457,10 @@ function createDailyReadingStore(db) {
         await putRecord(store, event);
         return deriveDailyLibrary([...rows, event])[0] ?? null;
       });
-      dailyChanged(type === "delete");
-      return updated;
     },
   };
 }
-
-// Use the existing authenticated Supabase record transport. Daily records are
-// immutable so concurrent changes are unioned instead of overwriting a session.
-async function syncDailyReading(db, config, fetcher = (...args) => fetch(...args), cursorStorage = localStorage) {
-  const store = createDailyReadingStore(db);
-  const headers = { apikey: config.anonKey, Authorization: "Bearer " + config.token, "Content-Type": "application/json" };
-  const url = config.url.replace(/\/$/, "") + "/rest/v1/yds_sync_records";
-  const cursorKey = "yds-daily-reading-cursor-v1:" + config.url + ":" + config.userId;
-  let cursor;
-  try { cursor = JSON.parse(cursorStorage.getItem(cursorKey) || "null"); } catch { cursor = null; }
-  const pending = await store.pending();
-  let batch = [], size = 0, upload = 0, download = 0;
-  const push = async () => {
-    if (!batch.length) return;
-    const response = await fetcher(url + "?on_conflict=user_id,entity_type,id", {
-      method: "POST", headers: { ...headers, Prefer: "resolution=ignore-duplicates,return=minimal" },
-      body: JSON.stringify(batch.map(payload => ({ id: payload.id, user_id: config.userId, entity_type: DAILY_READING_STORE, payload }))),
-    });
-    if (!response.ok) throw new Error("Günlük okuma yüklenemedi · Supabase " + response.status);
-    await store.acknowledge(batch);
-    upload += batch.length;
-    batch = [];
-    size = 0;
-  };
-  for (const row of pending) {
-    const length = JSON.stringify(row).length;
-    if (batch.length >= 100 || size + length > 240000) await push();
-    batch.push(row);
-    size += length;
-  }
-  await push();
-
-  const pageSize = 100;
-  for (;;) {
-    const query = new URLSearchParams({
-      select: "id,payload,updated_at", user_id: "eq." + config.userId,
-      entity_type: "eq." + DAILY_READING_STORE, order: "updated_at.asc,id.asc", limit: String(pageSize),
-    });
-    if (cursor?.time && cursor.id) query.set("or", "(updated_at.gt." + cursor.time + ",and(updated_at.eq." + cursor.time + ",id.gt." + cursor.id + "))");
-    const response = await fetcher(url + "?" + query, { headers });
-    if (!response.ok) throw new Error("Günlük okuma indirilemedi · Supabase " + response.status);
-    const rows = await response.json();
-    if (!rows.length) break;
-    requireDaily(rows.every(row => row.id === row.payload?.id && Number.isFinite(Date.parse(row.updated_at))), "Buluttaki günlük okuma kayıtları okunamadı.");
-    download += await store.applyRemote(rows.map(row => row.payload));
-    const last = rows.at(-1);
-    cursor = { time: last.updated_at, id: last.id };
-    cursorStorage.setItem(cursorKey, JSON.stringify(cursor));
-    if (rows.length < pageSize) break;
-  }
-  return { upload, download };
-}
-const dailyEscape = value => String(value ?? "").replace(/[&<>"']/g, character =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
-const dailyDate = date => date.split("-").reverse().join(".");
-const studyStatus = { new: "Yeni", active: "Devam ediyor", completed: "Tamamlandı" };
-const nav = [
-  ["passage", "Reading Passage"],
-  ["vocabulary", "Vocabulary Test"], ["true_false", "True / False"],
-  ["reading", "Reading Comprehension Test"],
-];
-const byKey = (items, property) => new Map(items.map(item => [item[property], item]));
-function dailyButton(action, label, { primary = false, disabled = false, value, pressed, className = primary ? "dd-primary" : "" } = {}) {
-  return `<button type="button" data-dd-action="${action}"${value == null ? "" : ` data-dd-value="${dailyEscape(value)}"`}${className ? ` class="${className}"` : ""}${disabled ? " disabled" : ""}${pressed == null ? "" : ` aria-pressed="${pressed}"`}>${dailyEscape(label)}</button>`;
-}
-
-const primaryLibraryButton = "pa-btn pa-btn-primary btn btn-primary";
-const hasTestWork = item => item.answered > 0 || Object.values(item.progress.eliminated).some(options => options.length);
-
-function mountDailyReading(root, options) {
-  const { store, onWrite } = options;
-  const document = root.ownerDocument;
-  let library = [], selected = options.initialStudyId || null;
-  let query = "", statusFilter = "", sort = "recent";
-  let ready = false, busy = false, disposed = false, notice = "", error = "", refreshVersion = 0;
-  let focused = false, closeUltra = null, readerDialog = null, lastSelection = null, suppressWordUntil = 0;
-  let font = options.readFontSize();
-  const writeControl = new AbortController();
-  root.classList.add("daily-reading-module");
-  // Restoring window focus can redraw the library before the native picker
-  // sends its change event. Keep the same input attached across redraws.
-  const upload = document.createElement("input");
-  upload.type = "file";
-  upload.accept = ".json,application/json";
-  upload.multiple = true;
-  upload.hidden = true;
-  upload.dataset.ddUpload = "";
-  upload.setAttribute("aria-label", "JSON dosyaları");
-  const content = document.createElement("div");
-  content.className = "dd-content";
-  root.replaceChildren(upload, content);
-  const getSelected = () => library.find(item => item.id === selected);
-  const sectionHtml = (key, title, body) =>
-    `<section class="dd-card dd-section" id="dd-${key}" tabindex="-1" aria-labelledby="dd-h-${key}"><h2 id="dd-h-${key}">${dailyEscape(title)}</h2>${body}</section>`;
-  const studyDate = study => `Eklenme tarihi <time datetime="${dailyEscape(study.date)}">${dailyEscape(dailyDate(study.date))}</time>`;
-  const pills = study => `<div class="dd-pills"><span>${studyDate(study)}</span><span>${dailyEscape(study.level)}</span><span>${study.word_count} kelime</span></div>`;
-  const toolbar = () => `<span class="dd-font" role="group" aria-label="Metin yazı boyutu">${dailyButton("smaller", "A−", { disabled: font <= 18 })}${dailyButton("larger", "A+", { disabled: font >= 32 })}</span>`;
-  const message = () => `<div class="dd-message" aria-live="polite">${error ? `<span role="alert" class="dd-error">${dailyEscape(error)}</span>` : dailyEscape(notice)}</div>`;
-
-  function studyText(item, region, notes, tag = "span") {
-    const text = dailyRegionText(item.study, region);
-    const emphasis = [], markings = item.progress.highlights[region] || [];
-    if (region === "passage") {
-      let offset = 0;
-      for (const run of dailyPassageRuns(item.study)) {
-        const end = offset + run.text.length;
-        if (run.bold) emphasis.push({ start: offset, end });
-        offset = end;
-      }
-    }
-    const structures = notes.filter(note => note.noteType === "important_structure" &&
-      note.sourceRegion === region && Number.isInteger(note.startOffset) && Number.isInteger(note.endOffset) &&
-      note.startOffset >= 0 && note.endOffset <= text.length && note.endOffset > note.startOffset &&
-      note.highlightedText && text.slice(note.startOffset, note.endOffset) === note.highlightedText)
-      .map(note => ({ start: note.startOffset, end: note.endOffset, id: note.id }));
-    const cuts = [...new Set([0, text.length, ...[...emphasis, ...markings, ...structures].flatMap(range => [range.start, range.end])])].sort((a, b) => a - b);
-    const words = [...text.matchAll(/\p{L}[\p{L}\p{M}]*(?:['’\-\u2011][\p{L}\p{M}]+)*/gu)];
-    let wordIndex = 0;
-    const wrap = (start, end) => {
-      let html = "", offset = start;
-      while (wordIndex < words.length) {
-        const word = words[wordIndex];
-        const wordEnd = word.index + word[0].length;
-        if (word.index >= end) break;
-        const from = Math.max(start, word.index);
-        if (from > offset) html += dailyEscape(text.slice(offset, from));
-        offset = Math.min(wordEnd, end);
-        html += `<span class="dd-word" data-dd-word="${dailyEscape(word[0])}">${dailyEscape(text.slice(from, offset))}</span>`;
-        if (wordEnd > end) break;
-        wordIndex++;
-      }
-      return html + dailyEscape(text.slice(offset, end));
-    };
-    const inside = (range, start, end) => range.start <= start && range.end >= end;
-    const html = cuts.slice(1).map((end, index) => {
-      const start = cuts[index], body = wrap(start, end);
-      const bold = emphasis.some(range => inside(range, start, end));
-      const highlighted = markings.some(range => inside(range, start, end));
-      const structure = structures.find(range => inside(range, start, end));
-      const formatted = bold ? `<strong>${body}</strong>` : body;
-      if (structure) return `<mark class="important-structure-highlight dd-structure" data-dd-structure="${dailyEscape(structure.id)}">${formatted}</mark>`;
-      return highlighted ? `<mark class="dd-highlight">${formatted}</mark>` : formatted;
-    }).join("");
-    return `<${tag} lang="en" data-dd-region="${region}"${region === "passage" ? ' class="dd-passage"' : ""}>${html}</${tag}>`;
-  }
-
-  function libraryResultsHtml() {
-    if (!library.length) return '<p class="pa-library-empty paragraph-library-empty">İlk çalışmanı JSON Yükle düğmesiyle ekleyebilirsin.</p>';
-    const needle = query.trim().toLowerCase();
-    const visible = library.filter(({ study, status }) => (!statusFilter || status === statusFilter) &&
-      (!needle || [study.topic, study.passage, study.category].some(text => text.toLowerCase().includes(needle))));
-    visible.sort((a, b) => {
-      const completed = Number(a.status === "completed") - Number(b.status === "completed");
-      if (completed) return completed;
-      if (sort === "az") return a.study.topic.localeCompare(b.study.topic, "en");
-      if (sort === "studied") return (b.lastStudiedAt || b.addedAt) - (a.lastStudiedAt || a.addedAt);
-      return b.addedAt - a.addedAt;
-    });
-    if (!visible.length) return '<p class="pa-library-empty paragraph-library-empty" role="status">Aramanla veya seçtiğin durumla eşleşen çalışma yok.</p>';
-    return `<div class="pa-library paragraph-library">${visible.map(item => {
-      const { study, status, answered } = item;
-      const completed = status === "completed";
-      const percent = Math.round(answered * 100 / 15);
-      const preview = study.passage.slice(0, 220) + (study.passage.length > 220 ? "…" : "");
-      const title = dailyEscape(study.topic);
-      return `<article class="pa-card pa-study-card card paragraph-library-card dd-library-card${completed ? " is-completed" : ""}">
-        <div class="pa-card-head paragraph-card-head"><span class="pa-badge badge badge-neutral">EN</span><span class="pa-badge badge ${completed ? "badge-good" : "badge-neutral"}">${studyStatus[status]}</span></div>
-        <h2 lang="en">${title}</h2>
-        <p class="pa-preview paragraph-card-preview" lang="en">${dailyEscape(preview)}</p>
-        <p class="pa-card-meta paragraph-card-meta">${study.word_count} kelime · ${dailyEscape(study.level)} · ${studyDate(study)} · ${dailyEscape(study.category)}</p>
-        <div class="pa-card-progress paragraph-card-progress">
-          <div class="progress-meta"><span>SORU İLERLEMESİ · ${answered}/15</span><span>%${percent}</span></div>
-          <div class="pa-card-track progress-track" role="progressbar" aria-label="Soru ilerlemesi" aria-valuenow="${answered}" aria-valuemin="0" aria-valuemax="15"><span style="width:${percent}%"></span></div>
-        </div>
-        <div class="pa-card-actions paragraph-card-actions">
-          ${dailyButton("open", completed ? "Cevaplarımı Gör" : status === "active" ? "Devam Et" : "Aç", { value: item.id, className: primaryLibraryButton })}
-          <details class="pa-card-menu card-actions-menu" data-dd-card-menu><summary class="pa-btn card-actions-menu__trigger" aria-label="${title} işlemleri" title="Çalışma işlemleri">⋯</summary>
-            <div class="pa-menu-panel card-actions-menu__panel is-upward">
-              ${dailyButton("resetTests", "Yeniden çöz", { value: item.id, disabled: busy || !hasTestWork(item) })}
-              ${dailyButton("delete", "Sil", { value: item.id, disabled: busy, className: "danger-action" })}
-            </div>
-          </details>
-        </div>
-      </article>`;
-    }).join("")}</div>`;
-  }
-  function libraryHtml() {
-    const completed = library.filter(item => item.status === "completed").length;
-    const active = library.filter(item => item.status === "active").length;
-    const filters = `<div class="pa-summary paragraph-summary dd-library-summary" aria-label="Çalışma özeti"><span class="pa-badge badge badge-neutral">${library.length} çalışma</span><span class="pa-badge pa-summary-done badge badge-good">● ${completed} tamamlandı</span><span class="pa-badge pa-summary-active badge badge-neutral">● ${active} devam ediyor</span></div>
-      <div class="pa-filters paragraph-filters"><input type="search" data-dd-search aria-label="Metin ara" placeholder="Metin ara" value="${dailyEscape(query)}">
-      <select data-dd-status-filter aria-label="Çalışma durumu"><option value="">Çalışma durumu</option>${Object.entries(studyStatus).map(([status, label]) => `<option value="${status}"${statusFilter === status ? " selected" : ""}>${label}</option>`).join("")}</select>
-      <select data-dd-sort aria-label="Sıralama">${[["recent", "Son eklenen"], ["az", "Başlık A–Z"], ["studied", "Son çalışılan"]].map(([value, label]) => `<option value="${value}"${sort === value ? " selected" : ""}>${label}</option>`).join("")}</select></div>`;
-    return `<section class="pa-card pa-library-shell paragraph-library-shell dd-library"><header class="pa-toolbar page-header"><div>
-      <span class="pa-eyebrow page-header-eyebrow">Günlük YDS Okuma</span><h1 class="dd-library-title">Günlük YDS Okuma</h1><p>Kelime, True / False ve okuduğunu anlama bölümlerinden 15 soru çöz.</p></div>
-      <div class="page-header-actions">${dailyButton("upload", "JSON Yükle", { className: primaryLibraryButton, disabled: !ready || busy })}</div></header>
-      ${message()}
-      ${ready ? `${filters}<div data-dd-results>${libraryResultsHtml()}</div>` : error ? "" : '<p>Çalışmalar açılıyor…</p>'}</section>`;
-  }
-  function questionHtml(item, question, answer, notes, showNumber = true) {
-    const number = question.number;
-    const trueFalse = question.section === "true_false";
-    const selectedKey = item.progress.answers[number];
-    const eliminated = item.progress.eliminated[number] || [];
-    return `<fieldset class="dd-question"><legend>${showNumber ? `${number}. ` : ""}${studyText(item, `question:${number}:stem`, notes)}</legend>
-      <div class="dd-options">${Object.entries(question.options).map(([letter, text]) => {
-        const selectedAnswer = selectedKey === letter;
-        const removed = eliminated.includes(letter);
-        const result = answer ? (letter === answer.correct_option ? "correct" : selectedAnswer ? "incorrect" : "") : "";
-        return `<label class="dd-option" data-dd-result="${result}" data-dd-selected="${selectedAnswer}" data-dd-eliminated="${removed}">
-          <input aria-label="${dailyEscape(trueFalse ? text : letter + ' seçeneği')}" type="radio" name="dd-q-${number}" data-dd-question="${number}" value="${letter}"${selectedAnswer ? " checked" : ""}${answer || removed ? " disabled" : ""}>
-          <strong class="dd-option-letter" aria-hidden="true">${letter}</strong>
-          <span class="dd-option-copy">${studyText(item, `question:${number}:${letter}`, notes)}</span>${result ? `<b>${result === "correct" ? "Doğru" : "Yanlış"}</b>` : ""}</label>`;
-      }).join("")}</div>
-      ${answer ? `<div class="dd-explanation">
-        <p><strong>Doğru cevap</strong> ${trueFalse ? dailyEscape(question.options[answer.correct_option]) : dailyEscape(answer.correct_option)} · <strong>Seçimin</strong> ${trueFalse ? dailyEscape(question.options[selectedKey]) : dailyEscape(selectedKey)}</p>
-        <p>${dailyEscape(answer.explanation)}</p>
-        ${answer.evidence_sentence ? `<blockquote lang="en">${dailyEscape(answer.evidence_sentence)}</blockquote>` : ""}
-        ${trueFalse ? "" : `<ul>${Object.entries(answer.distractor_explanations).map(([letter, reason]) => `<li><strong>${dailyEscape(letter)}</strong> · ${dailyEscape(reason)}</li>`).join("")}</ul>`}
-        </div>` : ""}</fieldset>`;
-  }
-  function checkButton(item, section) {
-    return item.progress.checked[section.id] ? "<strong>Kontrol edildi</strong>" :
-      dailyButton("check", "Cevapları Kontrol Et", { value: section.id, primary: true,
-        disabled: busy || !section.question_numbers.every(number => item.progress.answers[number]) });
-  }
-  function testHtml(item, section, questions, keys, notes) {
-    const items = section.question_numbers.map(number => questionHtml(item, questions.get(number),
-      item.progress.checked[section.id] ? keys.get(number) : null, notes)).join("");
-    const link = section.id === "reading" ? '<a class="dd-back-text" href="#dd-passage">Metne dön</a>' : "";
-    return `${link}<div class="dd-test-items">${items}<div class="dd-actions">${checkButton(item, section)}${link}</div></div>`;
-  }
-  const questionNumbers = item => item.study.sections.flatMap(section => section.question_numbers);
-  let focusPane = "passage";
-  function focusHtml(item, questions, keys, notes, passage) {
-    const numbers = questionNumbers(item);
-    const index = Math.max(0, numbers.indexOf(item.progress.currentQuestion));
-    const number = numbers[index];
-    const question = questions.get(number);
-    const section = item.study.sections.find(entry => entry.id === question.section);
-    const numberButton = value => `<button type="button" data-dd-action="navigate" data-dd-value="${value}" aria-label="Soru ${value}${item.progress.answers[value] ? ', yanıtlandı' : ''}" data-dd-answered="${Boolean(item.progress.answers[value])}"${value === number ? ' aria-current="step"' : ''}>${value}</button>`;
-    return `<nav class="dd-focus-switch" aria-label="Odak görünümü">${dailyButton("pane", "Metin", { value: "passage", pressed: focusPane === "passage" })}${dailyButton("pane", "Sorular", { value: "questions", pressed: focusPane === "questions" })}</nav>
-      <div class="dd-focus-workspace" data-dd-pane="${focusPane}">
-        <section class="dd-card dd-focus-passage" aria-labelledby="dd-reading-title"><h1 class="dd-reading-title" id="dd-reading-title" lang="en">${dailyEscape(item.study.topic)}</h1>${pills(item.study)}${passage}</section>
-        <section class="dd-card dd-focus-questions" aria-labelledby="dd-focus-section">
-          <h2 class="dd-question-meta" id="dd-focus-section" lang="en">${dailyEscape(section.title)}</h2>
-          <nav class="dd-question-nav" aria-label="Soru numaraları">${numbers.map(numberButton).join("")}</nav>
-          <p class="dd-question-meta">Soru ${index + 1}/${numbers.length}</p>
-          ${questionHtml(item, question, item.progress.checked[section.id] ? keys.get(number) : null, notes, false)}
-          <div class="dd-actions">${dailyButton("navigate", "Önceki", { value: numbers[index - 1], disabled: !index })}${dailyButton("navigate", "Sonraki", { value: numbers[index + 1], disabled: index === numbers.length - 1 })}</div>
-          <div class="dd-actions">${checkButton(item, section)}</div>
-        </section>
-      </div>`;
-  }
-  function readerHtml(item) {
-    const { study } = item;
-    const questions = byKey(study.questions, "number");
-    const keys = byKey(study.answer_key, "number");
-    const notes = options.studyItems?.(item.id)?.notes || [];
-    const passage = studyText(item, "passage", notes, "div");
-    const resetDisabled = !hasTestWork(item);
-    const header = `<header class="dd-reader-toolbar" aria-label="Okuma araçları"><div class="dd-reader-toprow">${dailyButton("back", "← Listeye dön")}<div class="dd-actions dd-reader-actions">
-      ${dailyButton("items", "Kelime ve Yapılar", { disabled: !options.studyItems })}
-      ${toolbar()}
-      <details class="dd-reader-menu"><summary aria-label="Diğer işlemler">⋯</summary><div class="dd-actions">
-        ${dailyButton("resetTests", "Yeniden çöz", { disabled: busy || resetDisabled })}
-        ${options.saveStructure ? dailyButton("structure", "+ Yapı Ekle") : ""}
-        ${options.openNote ? dailyButton("note", "Not Ekle") : ""}
-      </div></details>
-      ${dailyButton("focus", focused ? "Odaktan Çık" : "Odak Modu", { pressed: focused })}
-      ${options.canUltraFocus?.() ? dailyButton("ultra", "Ultra Odak") : ""}</div></div>
-      <div class="dd-progress" aria-live="polite"><span>${item.answered}/15 yanıtlandı${item.status === "completed" ? " · Tamamlandı" : ""}</span><progress aria-label="Cevaplanan soru sayısı" max="15" value="${item.answered}"></progress></div></header>
-      ${message()}`;
-    if (focused) return header + focusHtml(item, questions, keys, notes, passage);
-    return `${header}
-    <nav class="dd-jump" aria-label="Çalışma bölümleri">${nav.map(([id, title]) => `<a href="#dd-${id}">${title}</a>`).join("")}</nav>
-    <section class="dd-card dd-section" id="dd-passage" tabindex="-1" aria-labelledby="dd-reading-title"><h1 class="dd-reading-title" id="dd-reading-title" lang="en">${dailyEscape(study.topic)}</h1>${pills(study)}${passage}</section>
-    ${study.sections.map(section => sectionHtml(section.id, section.title, testHtml(item, section, questions, keys, notes))).join("")}`;
-  }
-  function render(focus) {
-    if (disposed) return;
-    const item = getSelected();
-    root.style.setProperty("--dd-font", font + "px");
-    root.classList.toggle("dd-library-view", !item);
-    document.body?.classList.toggle("daily-reading-focus-mode", focused && Boolean(item));
-    const questionScrollTop = root.querySelector(".dd-focus-questions")?.scrollTop || 0;
-    const search = root.querySelector("[data-dd-search]");
-    const cursor = search && search === document.activeElement ? [search.selectionStart, search.selectionEnd] : null;
-    content.innerHTML = item ? readerHtml(item) : libraryHtml();
-    if (cursor && !focus && !item) {
-      const input = root.querySelector("[data-dd-search]");
-      input?.focus({ preventScroll: true });
-      input?.setSelectionRange(...cursor);
-    }
-    const questions = root.querySelector(".dd-focus-questions");
-    if (questions) questions.scrollTop = focus?.action === "navigate" ? 0 : questionScrollTop;
-    if (focus) {
-      const target = [...root.querySelectorAll("[data-dd-action], [data-dd-question]")].find(element =>
-        !element.disabled && element.dataset.ddAction === focus.action && element.dataset.ddValue === focus.value &&
-        element.dataset.ddQuestion === focus.question && (focus.question == null || element.value === focus.option));
-      target?.focus({ preventScroll: true });
-    }
-  }
-  async function load({ draw = true } = {}) {
-    const version = ++refreshVersion;
-    try {
-      const fresh = deriveDailyLibrary(await store.read());
-      if (disposed || version !== refreshVersion) return;
-      library = fresh;
-      ready = true;
-      if (draw) render();
-    } catch (cause) {
-      if (disposed || version !== refreshVersion) return;
-      error = cause.message || "Çalışmalar okunamadı.";
-      render();
-    }
-  }
-  const currentFocus = target => ({ action: target.dataset.ddAction, value: target.dataset.ddValue,
-    question: target.dataset.ddQuestion, option: target.value });
-  async function mutate(work, target) {
-    if (busy) return;
-    const focus = currentFocus(target);
-    busy = true;
-    error = "";
-    notice = "";
-    try { await work(); }
-    catch (cause) { error = cause.message || "Değişiklik kaydedilemedi."; }
-    finally { busy = false; render(focus); }
-  }
-  async function update(item, type, data) {
-    const next = await store.act(item, type, data);
-    library = library.flatMap(entry => entry.id !== item.id ? [entry] : next ? [next] : []);
-    onWrite?.();
-  }
-  function jump(target) {
-    const section = root.querySelector(target);
-    if (!section) return;
-    section.focus({ preventScroll: true });
-    section.scrollIntoView({ block: "start" });
-  }
-  function resetView() {
-    render();
-    root.querySelector(".dd-reader-toolbar, h1")?.scrollIntoView({ block: "start" });
-  }
-  function openDialog(label, html) {
-    readerDialog?.close();
-    const dialog = document.createElement("dialog");
-    dialog.className = "dd-dialog";
-    dialog.setAttribute("aria-label", label);
-    dialog.innerHTML = html;
-    dialog.addEventListener("close", () => { dialog.remove(); if (readerDialog === dialog) readerDialog = null; }, { once: true });
-    dialog.querySelector("[data-dd-close]").addEventListener("click", () => dialog.close());
-    root.append(dialog);
-    dialog.showModal();
-    readerDialog = dialog;
-    return dialog;
-  }
-  function collection(item) {
-    const { words, notes } = options.studyItems(item.id);
-    const list = (title, entries, type) => `<h3>${title}</h3>${entries.length ? `<ul>${entries.map((entry, index) =>
-      `<li><button type="button" data-dd-item="${type}" data-dd-index="${index}">${dailyEscape(entry)}</button></li>`).join("")}</ul>` : "<p>Kayıt yok.</p>"}`;
-    const structures = notes.filter(note => note.noteType === "important_structure");
-    const otherNotes = notes.filter(note => note.noteType !== "important_structure");
-    const dialog = openDialog("Kelime ve Yapılar", `<header><h2>Kelime ve Yapılar</h2><button type="button" data-dd-close>Kapat</button></header>
-      ${list("Kelimeler", words, "word")}${list("Önemli Yapılar", structures.map(note => note.highlightedText || note.content), "structure")}
-      ${list("Notlar", otherNotes.map(note => note.content.trim().split("\n")[0] || "Not"), "note")}`);
-    dialog.addEventListener("click", event => {
-      const button = event.target.closest("[data-dd-item]");
-      if (!button) return;
-      const index = Number(button.dataset.ddIndex), kind = button.dataset.ddItem;
-      dialog.close();
-      if (kind === "word") options.selectWord?.(words[index], { studyId: item.id, region: "passage" });
-      else options.editNote?.(item.id, (kind === "structure" ? structures : otherNotes)[index].id);
-    });
-  }
-  function structureForm(item) {
-    const selection = lastSelection;
-    const dialog = openDialog("Önemli Yapı", `<header><h2>Önemli Yapı</h2><button type="button" data-dd-close>Kapat</button></header>
-      <form><label>Önemli Yapı<input name="text" maxlength="120" required value="${dailyEscape(selection?.text.slice(0, 120))}"></label>
-        <label>Türkçe Anlamı<input name="meaning" maxlength="280" required></label><button type="submit">Kaydet</button><p role="alert"></p></form>`);
-    dialog.querySelector("form").addEventListener("submit", async event => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const text = form.elements.text.value.trim(), meaning = form.elements.meaning.value.trim();
-      if (!text || !meaning) return;
-      const submit = form.querySelector('[type="submit"]');
-      submit.disabled = true;
-      try {
-        await options.saveStructure({ studyId: item.id, title: item.study.topic, region: selection?.region || "passage", text, meaning,
-          ...(selection?.text === text ? { start: selection.start, end: selection.end } : {}) });
-        dialog.close();
-        render();
-      } catch (cause) { form.querySelector('[role="alert"]').textContent = cause.message || "Önemli yapı kaydedilemedi."; }
-      finally { submit.disabled = false; }
-    });
-  }
-  function commitSelection(target) {
-    const item = getSelected(), region = target?.closest?.("[data-dd-region]");
-    const selection = document.defaultView.getSelection();
-    if (!item || !region || busy || !selection || selection.isCollapsed || !selection.rangeCount) return;
-    const range = selection.getRangeAt(0);
-    if (!region.contains(range.startContainer) || !region.contains(range.endContainer)) return;
-    const raw = range.toString(), text = raw.trim();
-    if (!text) return;
-    const preceding = document.createRange();
-    preceding.selectNodeContents(region);
-    preceding.setEnd(range.startContainer, range.startOffset);
-    const start = preceding.toString().length + raw.length - raw.trimStart().length;
-    const key = region.dataset.ddRegion;
-    if (dailyRegionText(item.study, key).slice(start, start + text.length) !== text) return;
-    lastSelection = { region: key, text, start, end: start + text.length };
-    suppressWordUntil = Date.now() + 450;
-    selection.removeAllRanges();
-    void mutate(() => update(item, "highlight", lastSelection), region);
-  }
-  root.addEventListener("click", event => {
-    const cardMenu = event.target.closest("[data-dd-card-menu]");
-    for (const menu of root.querySelectorAll("[data-dd-card-menu][open]")) {
-      if (menu !== cardMenu) menu.open = false;
-    }
-    const link = event.target.closest("a[href^='#dd-']");
-    if (link) { event.preventDefault(); jump(link.getAttribute("href")); return; }
-    const item = getSelected();
-    const word = event.target.closest("[data-dd-word]");
-    const annotation = event.target.closest("[data-dd-structure]");
-    if (item && (word || annotation)) {
-      event.preventDefault();
-      if (busy || Date.now() < suppressWordUntil || document.defaultView.getSelection()?.toString().trim()) return;
-      if (annotation) options.editNote?.(item.id, annotation.dataset.ddStructure);
-      else options.selectWord?.(word.dataset.ddWord, { studyId: item.id, region: word.closest("[data-dd-region]").dataset.ddRegion });
-      return;
-    }
-    const button = event.target.closest("[data-dd-action]");
-    if (!button || button.disabled || busy) return;
-    const action = button.dataset.ddAction;
-    const value = button.dataset.ddValue;
-    if (action === "upload") { upload.click(); return; }
-    if (action === "open" || action === "back") {
-      selected = action === "open" ? value : null;
-      focused = false; lastSelection = null; error = ""; notice = ""; resetView(); return;
-    }
-    if (action === "delete") {
-      const target = library.find(entry => entry.id === value);
-      if (target && globalThis.confirm(`“${target.study.topic}” ve ilerlemesi silinsin mi?`)) {
-        void mutate(async () => { await update(target, "delete"); notice = "Çalışma silindi."; }, button);
-      }
-      return;
-    }
-    if (action === "resetTests") {
-      const target = item || library.find(entry => entry.id === value);
-      if (target && globalThis.confirm("15 sorunun cevapları ve kontrolleri sıfırlansın mı?")) {
-        void mutate(() => update(target, "resetTests"), button);
-      }
-      return;
-    }
-    if (!item) return;
-    if (action === "focus") { focused = !focused; focusPane = "passage"; resetView(); root.querySelector('[data-dd-action="focus"]')?.focus({ preventScroll: true }); return; }
-    if (action === "pane") { focusPane = value; render(currentFocus(button)); return; }
-    if (action === "items") { collection(item); return; }
-    if (action === "structure" || action === "note") {
-      button.closest("details").open = false;
-      if (action === "structure") structureForm(item);
-      else options.openNote({ studyId: item.id, title: item.study.topic, region: lastSelection?.region || "passage", text: lastSelection?.text || "" });
-      return;
-    }
-    if (action === "ultra") {
-      let start = 0;
-      const emphasis = dailyPassageRuns(item.study).flatMap(run => {
-        const offset = start;
-        start += run.text.length;
-        return run.bold ? [{ start: offset, end: start }] : [];
-      });
-      if (!closeUltra) closeUltra = options.openUltra?.({ studyId: item.id, title: item.study.topic, passage: item.study.passage, emphasis,
-        highlights: () => (options.studyItems?.(item.id).notes || []).flatMap(note => note.noteType === "important_structure" && note.sourceRegion === "passage" &&
-          Number.isInteger(note.startOffset) && Number.isInteger(note.endOffset) && note.highlightedText ?
-          [{ start: note.startOffset, end: note.endOffset, text: note.highlightedText, color: "blue" }] : []),
-        onClose: () => { closeUltra = null; } }) || null;
-      return;
-    }
-    if (action === "smaller" || action === "larger") {
-      font = options.writeFontSize(font + (action === "larger" ? 2 : -2));
-      render(currentFocus(button));
-      return;
-    }
-    if (action === "navigate") void mutate(() => update(item, "navigate", { number: Number(value) }), button);
-    if (action === "check") void mutate(() => update(item, "check", { section: value }), button);
-  }, { signal: writeControl.signal });
-
-  root.addEventListener("contextmenu", event => {
-    const item = getSelected();
-    const input = event.target.closest(".dd-option")?.querySelector("[data-dd-question]");
-    if (!item || !input) return;
-    event.preventDefault();
-    const number = Number(input.dataset.ddQuestion);
-    const question = item.study.questions.find(question => question.number === number);
-    if (busy || item.progress.checked[question.section] || item.progress.answers[number] === input.value) return;
-    void mutate(() => update(item, "eliminate", { number, option: input.value }), input);
-  }, { signal: writeControl.signal });
-  root.addEventListener("mouseup", event => { if (event.button === 0) commitSelection(event.target); }, { signal: writeControl.signal });
-  root.addEventListener("touchend", event => { setTimeout(() => commitSelection(event.target), 0); }, { signal: writeControl.signal, passive: true });
-  root.addEventListener("yds-daily-items-changed", () => { if (!busy) render(); }, { signal: writeControl.signal });
-  document.defaultView.addEventListener("keydown", event => {
-    if (event.key !== "Escape" || event.defaultPrevented || closeUltra || readerDialog?.open || options.isEditing?.()) return;
-    const cardMenu = root.querySelector("[data-dd-card-menu][open]");
-    if (cardMenu) { cardMenu.open = false; cardMenu.querySelector("summary").focus(); return; }
-    if (!focused) return;
-    const menu = root.querySelector(".dd-reader-menu[open]");
-    if (menu) { menu.open = false; menu.querySelector("summary").focus(); return; }
-    focused = false;
-    resetView();
-    root.querySelector('[data-dd-action="focus"]')?.focus({ preventScroll: true });
-  }, { signal: writeControl.signal, capture: true });
-
-  function refreshLibraryResults() {
-    root.querySelector("[data-dd-results]").innerHTML = libraryResultsHtml();
-  }
-  root.addEventListener("input", event => {
-    if (!event.target.matches("[data-dd-search]")) return;
-    query = event.target.value;
-    refreshLibraryResults();
-  }, { signal: writeControl.signal });
-  root.addEventListener("change", event => {
-    const input = event.target;
-    if (input.matches("[data-dd-sort]")) {
-      sort = input.value;
-      refreshLibraryResults();
-      return;
-    }
-    if (input.matches("[data-dd-status-filter]")) {
-      statusFilter = input.value;
-      refreshLibraryResults();
-      return;
-    }
-    if (input.matches("[data-dd-question]")) {
-      const item = getSelected();
-      if (item && busy) { render(); return; }
-      if (item) void mutate(() => update(item, "answer", { number: Number(input.dataset.ddQuestion), option: input.value }), input);
-      return;
-    }
-  }, { signal: writeControl.signal });
-  upload.addEventListener("change", () => {
-    if (!upload.files?.length) return;
-    const files = Array.from(upload.files);
-    upload.value = "";
-    const button = content.querySelector('[data-dd-action="upload"]');
-    if (!button) return;
-    void mutate(async () => {
-      if (files.length > 30 || files.some(file => file.size > 2_000_000)) throw new Error("Bir seferde en fazla 30 dosya ve dosya başına 2 MB yüklenebilir.");
-      const imported = await store.importFiles(await Promise.all(files.map(async file => ({ name: file.name, text: await file.text() }))));
-      await load({ draw: false });
-      if (imported.added || imported.updated) onWrite?.();
-      const messages = [];
-      if (imported.added) messages.push(`${imported.added} çalışma eklendi.`);
-      if (imported.updated) messages.push(`${imported.updated} çalışma güncellendi.`);
-      if (messages.length && imported.duplicates) messages.push(`${imported.duplicates} mevcut kayıt korundu.`);
-      notice = messages.join(" ") || "Bu çalışmalar zaten kayıtlı.";
-    }, button);
-  }, { signal: writeControl.signal });
-  const reload = () => { if (!busy) void load(); };
-  document.defaultView.addEventListener(DAILY_READING_CHANGED, reload, { signal: writeControl.signal });
-  document.defaultView.addEventListener("focus", reload, { signal: writeControl.signal });
-  render();
-  void load();
-  return () => {
-    disposed = true;
-    writeControl.abort();
-    closeUltra?.();
-    readerDialog?.close();
-    document.body?.classList.remove("daily-reading-focus-mode");
-  };
-}
-return { DAILY_READING_LIBRARY_CHANGED, ensureDailyReadingStore, createDailyReadingStore, deriveDailyLibrary, validateDailyReadingBackup, mountDailyReading };
+return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingBackup };
 })();
     // END DAILY READING
     const baseBank = JSON.parse(document.getElementById("question-data").textContent);
@@ -4426,8 +3681,6 @@ return { DAILY_READING_LIBRARY_CHANGED, ensureDailyReadingStore, createDailyRead
     let articleSearchQuery = "";
     let articleSearchRenderTimer = null;
     let articleStatusFilter = "all";
-    let articleTypeFilter = "all";
-    let articleLanguageFilter = "all";
     let articleSortMode = "recent";
     let articleFormMode = "external";
     let articleSavedPanelOpen = false;
@@ -7271,7 +6524,9 @@ return { DAILY_READING_LIBRARY_CHANGED, ensureDailyReadingStore, createDailyRead
           readingBody.before(layout); layout.append(readingBody);
           applyReadForSpeedReadingHighlights(isBilingual ? readingBody.querySelector("[data-rfs-language-copy=en]") : readingBody, article);
           applyImportantStructureHighlights(readingBody, importantContext);
-          bindImportantStructures(importantContext, appArea);
+          // The reader is rebuilt for each article. Bind its selection handler
+          // here so it always saves to the article that is currently open.
+          bindImportantStructures(importantContext, appArea.firstElementChild);
         }
         const collectionsButton = document.createElement("button");
         const rfsWords = savedWordsForReadForSpeedArticle(article).length, rfsStructures = importantStructureNotes(importantContext).length;
@@ -8252,8 +7507,12 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       const optionKeys = question => question?.type === "true_false" || (isObject(question?.options) && Object.hasOwn(question.options, "T") && Object.hasOwn(question.options, "F")) ? ["T", "F"] : keys;
       const optionLabel = key => key === "T" ? "True" : key === "F" ? "False" : key;
       const isMixed = content => content.questions.some(question => optionKeys(question).length === 2);
-      const formatLabel = content => isMixed(content) ? "5 True / False + 5 çoktan seçmeli" : "10 çoktan seçmeli soru";
-      const validOption = (entry, number, option) => Number.isInteger(number) && number >= 1 && number <= 10 && optionKeys(entry.content.questions[number - 1]).includes(option);
+      const formatLabel = content => isMixed(content) ? "5 True / False + 5 çoktan seçmeli" : `${content.questions.length} çoktan seçmeli soru`;
+      const findQuestion = (content, number) => content.questions.find(question => question.number === number);
+      const validOption = (entry, number, option) => {
+        const question = findQuestion(entry.content, number);
+        return !!question && optionKeys(question).includes(option);
+      };
       function fingerprint(value) {
         let first = 2166136261, second = 5381;
         for (let i = 0; i < value.length; i++) {
@@ -8270,14 +7529,19 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         const passage = input.passage ?? input.reading_passage ?? input.text;
         if (!nonempty(passage)) throw new Error("Okuma parçası bulunamadı. JSON içinde passage alanını kullanın.");
         if (passage.length > 100000) throw new Error("Okuma parçası çok uzun.");
-        if (!Array.isArray(input.questions) || input.questions.length !== 10) throw new Error("Metne bağlı tam 10 soru olmalı: 5 True / False + 5 çoktan seçmeli veya eski biçimde 10 çoktan seçmeli.");
+        if (!Array.isArray(input.questions) || !input.questions.length) throw new Error("Okuma parçasına en az bir soru ekleyin.");
+        const originalFormat = String(input.schema_version) === "2.1" && !isMixed(input);
+        if (!originalFormat && input.questions.length !== 10) throw new Error("Eski çalışma biçimi için tam 10 soru gerekiyor.");
         if (["answers", "solutions"].some(key => input[key] != null)) throw new Error("JSON cevap anahtarını answer_key alanında gönderin.");
+        const numbers = new Set();
         const questions = input.questions.map((question, index) => {
           if (!isObject(question)) throw new Error(`Soru ${index + 1} geçersiz.`);
           if (["correct_option", "correctAnswer", "correct_answer", "answer", "explanation"].some(key => question[key] != null)) throw new Error("Doğru cevap ve açıklamaları JSON içindeki answer_key dizisinde gönderin.");
           const number = question.number ?? question.question_number ?? index + 1;
           const stem = question.stem ?? question.question ?? question.prompt;
-          if (number !== index + 1 || !nonempty(stem)) throw new Error("Sorular 1–10 sırasında ve soru metinleri eksiksiz olmalı.");
+          if (!Number.isSafeInteger(number) || number < 1 || numbers.has(number) || (!originalFormat && number !== index + 1)) throw new Error("Soru numaraları geçerli ve benzersiz olmalı. Eski biçimde 1–10 sırasını kullanın.");
+          if (!nonempty(stem)) throw new Error(`Soru ${number}: soru metni boş olamaz.`);
+          numbers.add(number);
           let options = question.options;
           const expectedKeys = optionKeys(question);
           if (Array.isArray(options)) {
@@ -8289,7 +7553,9 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         });
         if (isMixed({ questions }) && questions.some((question, index) => (question.type === "true_false") !== (index < 5))) throw new Error("Yeni düzende ilk 5 soru True / False (T/F), son 5 soru çoktan seçmeli (A–E) olmalı.");
         return {
-          topic: nonempty(input.topic) ? input.topic : nonempty(input.title) ? input.title : "Okuma Çalışması",
+          ...(originalFormat ? { schema_version: "2.1" } : {}),
+          ...(nonempty(input.source_exam) ? { source_exam: input.source_exam } : {}),
+          topic: [input.display_name, input.topic, input.title].find(nonempty) || "Okuma Çalışması",
           level: nonempty(input.level) ? input.level : "YDS",
           practice_number: Number.isInteger(input.practice_number) && input.practice_number > 0 ? input.practice_number : null,
           passage, questions,
@@ -8299,7 +7565,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         if (input == null) return null;
         let entries = input;
         if (isObject(input)) entries = Object.entries(input).map(([number, value]) => typeof value === "string" ? { number: Number(number), correct_option: value } : { ...value, number: Number(number) });
-        if (!Array.isArray(entries) || entries.length !== 10) throw new Error("Cevap anahtarı tam 10 soru için doğru seçenek içermeli.");
+        if (!Array.isArray(entries) || entries.length !== content.questions.length) throw new Error("Cevap anahtarı her soru için doğru seçenek içermeli.");
         const seen = new Set();
         const analysisList = (value, kind, number) => {
           if (value == null) return [];
@@ -8317,9 +7583,10 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
           });
         };
         return entries.map(entry => {
-          if (!isObject(entry) || !Number.isInteger(entry.number) || entry.number < 1 || entry.number > 10 || seen.has(entry.number)) throw new Error("Cevap anahtarında 1–10 soru numaraları eksiksiz ve benzersiz olmalı.");
+          const question = isObject(entry) && findQuestion(content, entry.number);
+          if (!question || seen.has(entry.number)) throw new Error("Cevap anahtarındaki numaralar sorularla eşleşmeli ve benzersiz olmalı.");
           seen.add(entry.number);
-          const questionKeys = optionKeys(content.questions[entry.number - 1]);
+          const questionKeys = optionKeys(question);
           if (!questionKeys.includes(entry.correct_option)) throw new Error(`Soru ${entry.number}: doğru seçenek ${questionKeys.join("/")} harflerinden biri olmalı.`);
           for (const field of ["explanation", "evidence_sentence"]) if (entry[field] != null && typeof entry[field] !== "string") throw new Error(`Soru ${entry.number}: ${field} metin olmalı.`);
           if (entry.evidence_sentence && !content.passage.includes(entry.evidence_sentence)) throw new Error(`Soru ${entry.number}: kanıt cümlesi okuma parçasında birebir bulunamadı.`);
@@ -8330,11 +7597,13 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         }).sort((a, b) => a.number - b.number);
       }
       function result(entry) {
-        if (!entry?.progress?.completedAt || !Array.isArray(entry.answerKey) || entry.answerKey.length !== 10) return null;
+        if (!entry?.progress?.completedAt || !Array.isArray(entry.answerKey) || entry.answerKey.length !== entry.content.questions.length) return null;
         const questions = entry.answerKey.map(analysis => ({ ...analysis, selected_option: entry.progress.answers[analysis.number] || "", correct: entry.progress.answers[analysis.number] === analysis.correct_option }));
         const correct = questions.filter(question => question.correct).length;
-        return { total: 10, correct, incorrect: 10 - correct, score: correct * 10, questions };
+        const total = questions.length;
+        return { total, correct, incorrect: total - correct, score: percentage(correct, total), questions };
       }
+      const percentage = (count, total) => total ? Math.round(100 * count / total) : 0;
       function parseTxt(raw) {
         const text = raw.replace(/\r\n?/g, "\n");
         const questionPattern = /^[\t ]*(?:#{1,6}[\t ]*)?(?:\*\*)?(?:(?:Question|Soru)[\t ]+)?(10|[1-9])[\t ]*[.):][\t ]*(?:\*\*)?[\t ]*/gim;
@@ -8395,9 +7664,9 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
             }
           }
           const progress = entry.progress;
-          if (!isObject(progress) || !isObject(progress.answers) || !Number.isInteger(progress.currentQuestion) || progress.currentQuestion < 1 || progress.currentQuestion > 10) throw new Error("Kaydedilmiş cevaplar okunamadı.");
-          if (Object.entries(progress.answers).some(([number, option]) => !/^(?:[1-9]|10)$/.test(number) || !validOption(entry, Number(number), option))) throw new Error("Kaydedilmiş seçenek geçersiz.");
-          if (progress.eliminatedOptions != null && (!isObject(progress.eliminatedOptions) || Object.entries(progress.eliminatedOptions).some(([number, options]) => !/^(?:[1-9]|10)$/.test(number) || !Array.isArray(options) || options.some(option => !validOption(entry, Number(number), option))))) throw new Error("Kaydedilmiş elenen seçenekler geçersiz.");
+          if (!isObject(progress) || !isObject(progress.answers) || !findQuestion(entry.content, progress.currentQuestion)) throw new Error("Kaydedilmiş cevaplar okunamadı.");
+          if (Object.entries(progress.answers).some(([number, option]) => !/^[1-9]\d*$/.test(number) || !validOption(entry, Number(number), option))) throw new Error("Kaydedilmiş seçenek geçersiz.");
+          if (progress.eliminatedOptions != null && (!isObject(progress.eliminatedOptions) || Object.entries(progress.eliminatedOptions).some(([number, options]) => !/^[1-9]\d*$/.test(number) || !findQuestion(entry.content, Number(number)) || !Array.isArray(options) || options.some(option => !validOption(entry, Number(number), option))))) throw new Error("Kaydedilmiş elenen seçenekler geçersiz.");
         }
         return value;
       }
@@ -8414,7 +7683,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
           }
           return next;
         }
-        const entry = { ...clone(parsed), createdAt: now, updatedAt: now, progress: { answers: {}, currentQuestion: 1, completedAt: null } };
+        const entry = { ...clone(parsed), createdAt: now, updatedAt: now, progress: { answers: {}, currentQuestion: parsed.content.questions[0].number, completedAt: null } };
         return { version: 1, entries: [entry, ...clone(library.entries)] };
       }
       function change(library, id, action, now = new Date().toISOString()) {
@@ -8445,8 +7714,10 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         }, now);
       }
       function navigate(library, id, number) {
-        if (!Number.isInteger(number) || number < 1 || number > 10) throw new Error("Geçersiz soru numarası.");
-        return change(library, id, progress => { progress.currentQuestion = number; });
+        return change(library, id, (progress, entry) => {
+          if (!findQuestion(entry.content, number)) throw new Error("Geçersiz soru numarası.");
+          progress.currentQuestion = number;
+        });
       }
       function compareEntries(a, b, sort = "recent") {
         const completed = Number(Boolean(a.progress.completedAt)) - Number(Boolean(b.progress.completedAt));
@@ -8457,13 +7728,13 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       }
       function complete(library, id, now = new Date().toISOString()) {
         return change(library, id, (progress, entry) => {
-          if (entry.content.questions.some(question => !validOption(entry, question.number, progress.answers[question.number]))) throw new Error("Tamamlamak için 10 sorunun tamamını yanıtlayın.");
+          if (entry.content.questions.some(question => !validOption(entry, question.number, progress.answers[question.number]))) throw new Error(`Tamamlamak için ${entry.content.questions.length} sorunun tamamını yanıtlayın.`);
           progress.completedAt ||= now;
         }, now);
       }
       function restart(library, id, now) {
         return change(library, id, (_progress, entry) => {
-          entry.progress = { answers: {}, eliminatedOptions: {}, currentQuestion: 1, completedAt: null };
+          entry.progress = { answers: {}, eliminatedOptions: {}, currentQuestion: entry.content.questions[0].number, completedAt: null };
           entry.annotations = {};
         }, now);
       }
@@ -8512,10 +7783,10 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       }
       function regionText(entry, region = "passage") {
         if (region === "passage") return entry.content.passage;
-        const match = /^question:(10|[1-9]):(stem|[A-E]|T|F)$/.exec(region);
+        const match = /^question:([1-9]\d*):(stem|[A-E]|T|F)$/.exec(region);
         if (!match) throw new Error("Geçersiz metin bölgesi.");
-        const question = entry.content.questions[Number(match[1]) - 1];
-        if (match[2] !== "stem" && !optionKeys(question).includes(match[2])) throw new Error("Geçersiz metin bölgesi.");
+        const question = findQuestion(entry.content, Number(match[1]));
+        if (!question || (match[2] !== "stem" && !optionKeys(question).includes(match[2]))) throw new Error("Geçersiz metin bölgesi.");
         return match[2] === "stem" ? question.stem : question.options[match[2]];
       }
       function highlight(library, id, region, start, end) {
@@ -8577,7 +7848,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         };
       }
       const template = "Başlık: Academic Reading\nSeviye: Advanced YDS\n\nMETİN:\nİngilizce okuma parçasının tamamı\n\nSORULAR:\n" + Array.from({ length: 10 }, (_, i) => i < 5 ? `${i + 1}. Statement about the passage.\nT) True\nF) False` : `${i + 1}. Question text?\nA) Option A\nB) Option B\nC) Option C\nD) Option D\nE) Option E`).join("\n\n");
-      return { parse, parseTxt, empty, validateLibrary, add, answer, toggleElimination, navigate, compareEntries, complete, restart, remove, result, merge, isParagraphWordAddition, optionKeys, optionLabel, formatLabel, regionText, highlight, createStore, template };
+      return { parse, parseTxt, empty, validateLibrary, add, answer, toggleElimination, navigate, compareEntries, complete, restart, remove, result, merge, isParagraphWordAddition, optionKeys, optionLabel, formatLabel, percentage, regionText, highlight, createStore, template };
     }
     // END SHARED PARAGRAPH LOCAL
 
@@ -8678,6 +7949,12 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       const entry = paragraphState.entries.find(item => item.external_id === paragraphState.activeId);
       if (!entry) return;
       return paragraphAct(() => paragraphStore.navigate(entry.external_id, number));
+    }
+    function moveParagraphQuestion(entry, offset) {
+      const questions = entry.content.questions;
+      const position = questions.findIndex(question => question.number === entry.progress.currentQuestion);
+      const target = questions[position + offset];
+      if (target) void navigateParagraph(target.number);
     }
     function restartParagraphEntry(id) {
       if (paragraphState.busy || !paragraphState.loaded) return;
@@ -8868,13 +8145,14 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
     function paragraphLibraryCardsHtml() {
       const state = paragraphState, query = state.query.trim().toLocaleLowerCase("tr-TR");
-      const filtered = state.entries.filter(item => (state.statusFilter === "all" || paragraphEntryStatus(item) === state.statusFilter) && (!query || (item.content.topic + " " + item.content.passage).toLocaleLowerCase("tr-TR").includes(query)));
+      const filtered = state.entries.filter(item => (state.statusFilter === "all" || paragraphEntryStatus(item) === state.statusFilter) && (!query || [item.content.topic, item.content.source_exam, item.content.passage].join(" ").toLocaleLowerCase("tr-TR").includes(query)));
       filtered.sort((a, b) => paragraphTools.compareEntries(a, b, state.sort));
       if (!filtered.length) return `<div class="pa-library-empty"><h3>${state.entries.length ? "Bu filtrede çalışma yok" : "Henüz metin eklenmedi"}</h3><p>${state.entries.length ? "Aramayı veya çalışma durumunu değiştir." : "JSON Yükle ile JSON / TXT dosyanı ekle. Çalışmaların burada kartlar halinde saklanır."}</p></div>`;
       return `<div class="pa-library">${filtered.map(item => {
         const answered = Object.keys(item.progress.answers).length, status = paragraphEntryStatus(item), outcome = paragraphTools.result(item);
+        const total = item.content.questions.length, percent = paragraphTools.percentage(answered, total);
         const statusLabel = status === "completed" ? "Tamamlandı" : status === "active" ? "Devam ediyor" : "Yeni";
-        return `<article class="pa-card pa-study-card reading-content-card${status === "completed" ? " is-completed" : ""}"><div class="pa-card-head"><div class="pa-badges"><span class="pa-badge">EN</span></div><span class="pa-badge">${statusLabel}</span></div><h3 lang="en">${escapeHtml(item.content.topic)}</h3><p class="pa-preview" lang="en">${escapeHtml(item.content.passage.slice(0, 220))}${item.content.passage.length > 220 ? "…" : ""}</p><p class="pa-card-meta">${item.actual_word_count} kelime · ${escapeHtml(paragraphTools.formatLabel(item.content))}</p>${outcome ? `<p class="pa-card-result" aria-label="${outcome.correct} doğru, ${outcome.incorrect} yanlış, yüzde ${outcome.score}"><span class="pa-result-correct">${outcome.correct}D</span> · <span class="pa-result-wrong">${outcome.incorrect}Y</span> · %${outcome.score}</p>` : ""}${paragraphSavedBadges(item)}<div class="pa-card-progress"><div><span>SORU İLERLEMESİ · ${answered}/10</span><span>%${answered * 10}</span></div><div class="pa-card-track" role="progressbar" aria-label="Soru ilerlemesi" aria-valuenow="${answered}" aria-valuemin="0" aria-valuemax="10"><span style="width:${answered * 10}%"></span></div></div><div class="pa-card-actions"><button type="button" class="pa-btn pa-btn-primary" data-paragraph-open="${escapeHtml(item.external_id)}"${state.busy ? " disabled" : ""}>${status === "completed" ? "Cevaplarımı Gör" : status === "active" ? "Devam Et" : "Aç"}</button><details class="pa-card-menu"><summary class="pa-btn" aria-label="${escapeHtml(item.content.topic)} işlemleri" title="Çalışma işlemleri">⋯</summary><div class="pa-menu-panel"><button type="button" data-paragraph-restart="${escapeHtml(item.external_id)}"${state.busy ? " disabled" : ""}>Yeniden çöz</button><button type="button" data-paragraph-delete="${escapeHtml(item.external_id)}"${state.busy ? " disabled" : ""}>Sil</button></div></details></div></article>`;
+        return `<article class="pa-card pa-study-card reading-content-card${status === "completed" ? " is-completed" : ""}"><div class="pa-card-head"><div class="pa-badges"><span class="pa-badge">EN</span></div><span class="pa-badge">${statusLabel}</span></div><h3>${escapeHtml(item.content.topic)}</h3><p class="pa-preview" lang="en">${escapeHtml(item.content.passage.slice(0, 220))}${item.content.passage.length > 220 ? "…" : ""}</p><p class="pa-card-meta">${item.content.source_exam ? escapeHtml(item.content.source_exam) + " · " : ""}${item.actual_word_count} kelime</p>${outcome ? `<p class="pa-card-result" aria-label="${outcome.correct} doğru, ${outcome.incorrect} yanlış, yüzde ${outcome.score}"><span class="pa-result-correct">${outcome.correct}D</span> · <span class="pa-result-wrong">${outcome.incorrect}Y</span> · %${outcome.score}</p>` : ""}${paragraphSavedBadges(item)}<div class="pa-card-progress"><div><span>SORU İLERLEMESİ · ${answered}/${total}</span><span>%${percent}</span></div><div class="pa-card-track" role="progressbar" aria-label="Soru ilerlemesi" aria-valuenow="${answered}" aria-valuemin="0" aria-valuemax="${total}"><span style="width:${percent}%"></span></div></div><div class="pa-card-actions"><button type="button" class="pa-btn pa-btn-primary" data-paragraph-open="${escapeHtml(item.external_id)}"${state.busy ? " disabled" : ""}>${status === "completed" ? "Cevaplarımı Gör" : status === "active" ? "Devam Et" : "Aç"}</button><details class="pa-card-menu"><summary class="pa-btn" aria-label="${escapeHtml(item.content.topic)} işlemleri" title="Çalışma işlemleri">⋯</summary><div class="pa-menu-panel"><button type="button" data-paragraph-restart="${escapeHtml(item.external_id)}"${state.busy ? " disabled" : ""}>Yeniden çöz</button><button type="button" data-paragraph-delete="${escapeHtml(item.external_id)}"${state.busy ? " disabled" : ""}>Sil</button></div></details></div></article>`;
       }).join("")}</div>`;
     }
     function confirmParagraphRemoval(item) {
@@ -8958,12 +8236,12 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     function renderParagraphAnalysisPage() {
       document.querySelector(".important-structure-selection")?.remove();
       if (activeView !== "paragraph-analysis") return;
-      pageTitle.textContent = "Paragraf Analizi";
+      pageTitle.textContent = "Okuma Parçaları";
       renderStats();
       const state = paragraphState, { busy, loading } = state;
       setParagraphFocusMode(paragraphFocusMode);
       const entry = state.entries.find(item => item.external_id === state.activeId);
-      const intro = `<header class="pa-toolbar"><div><div class="pa-eyebrow">Paragraf Analizi</div><h2 class="text-2xl font-black">${state.adding ? "Yeni bir parça ekle" : "Paragraf Analizi"}</h2><p>${state.adding ? "Okuma parçanı ve sorularını ekle, çalışmaya başla." : "Önce 5 True / False, sonra 5 çoktan seçmeli soru çöz. Kaldığın yerden devam et."}</p></div>${paragraphButton("paNew", state.adding ? "Listeye dön" : "JSON Yükle", busy || loading, !state.adding)}</header><div aria-live="polite">${loading ? "<p>Çalışmalar açılıyor…</p>" : busy ? "<p>Kaydediliyor…</p>" : state.notice ? `<p>${escapeHtml(state.notice)}</p>` : ""}${state.error ? `<p class="pa-error" role="alert">${escapeHtml(state.error)}</p>` : ""}</div>`;
+      const intro = `<header class="pa-toolbar"><div><div class="pa-eyebrow">Okuma Parçaları</div><h2 class="text-2xl font-black">${state.adding ? "Yeni bir parça ekle" : "Okuma Parçaları"}</h2><p>${state.adding ? "Okuma parçanı ve sorularını ekle, çalışmaya başla." : "Okuma parçalarını yükle ve sınav sorularını çöz."}</p></div>${paragraphButton("paNew", state.adding ? "Listeye dön" : "JSON Yükle", busy || loading, !state.adding)}</header><div aria-live="polite">${loading ? "<p>Çalışmalar açılıyor…</p>" : busy ? "<p>Kaydediliyor…</p>" : state.notice ? `<p>${escapeHtml(state.notice)}</p>` : ""}${state.error ? `<p class="pa-error" role="alert">${escapeHtml(state.error)}</p>` : ""}</div>`;
       let body = "";
       if (state.adding) {
         const fileMode = state.importMode !== "text";
@@ -8984,30 +8262,30 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
               <div class="pa-import-file-hint"><span>En fazla 1 MB</span><span>Seçince çalışma açılır.</span></div>
             </section>
             <section id="pa-text-panel" role="tabpanel" aria-labelledby="pa-text-tab"${fileMode ? " hidden" : ""}>
-              <label class="pa-import-text-label" for="paImportText">Metin ve 10 soru</label>
+              <label class="pa-import-text-label" for="paImportText">Metin ve sorular</label>
               <textarea id="paImportText" class="pa-import-textarea" rows="9" placeholder="JSON veya TXT içeriğini buraya yapıştır…"${busy ? " disabled" : ""}>${escapeHtml(state.draft)}</textarea>
               <div class="pa-import-text-footer"><span id="paImportCount" class="pa-import-count">${state.draft.length.toLocaleString("tr-TR")} karakter</span>${paragraphButton("paImport", "Ekle ve Aç", busy || loading || !state.draft.trim(), true)}</div>
             </section>
-            <div class="pa-import-compatibility">Eski 10 soruluk dosyaların da desteklenir.</div>
           </section>
           <aside class="pa-import-guide" aria-label="Çalışma düzeni">
-            <h3>Bir parça, iki aşama</h3>
-            <div class="pa-import-step"><span>5</span><div><strong>True / False</strong><p>Önce metni anla.</p></div></div>
-            <div class="pa-import-step"><span>5</span><div><strong>Çoktan seçmeli</strong><p>Yorumla ve pekiştir.</p></div></div>
+            <h3>Özgün sınav soruları</h3>
+            <p>JSON dosyasındaki soru numaraları ve şıklar sınavdaki biçimiyle gösterilir.</p>
             <div class="pa-import-note">${paragraphImportIcon("info")}Cevap anahtarı varsa sonuç ve analiz, çalışma bitince açılır.</div>
             <details class="pa-import-example"><summary>TXT biçim örneği</summary><pre>${escapeHtml(paragraphTools.template)}</pre></details>
           </aside>
         </div>`;
       } else if (entry) {
         const { content, progress } = entry;
-        const index = progress.currentQuestion, question = content.questions[index - 1];
+        const index = progress.currentQuestion, total = content.questions.length;
+        const position = content.questions.findIndex(item => item.number === index);
+        const question = content.questions[position];
         const answered = Object.keys(progress.answers).length;
         const outcome = paragraphTools.result(entry), analysis = outcome?.questions.find(item => item.number === index);
         const toolButton = (id, text, extra = "") => `<button type="button" id="${id}" class="article-toolbar-btn flex h-10 items-center justify-center rounded-xl px-3 text-xs font-black"${extra}>${text}</button>`;
         const savedCount = paragraphWords(entry).length + importantStructureNotes(paragraphContext(entry)).length;
-        body = `<header id="paragraphReaderToolbar" class="article-reader-toolbar pa-reader-toolbar" aria-label="Paragraf okuma araçları"><div class="article-toolbar-toprow">${toolButton("paBack", "← <span class=\"ml-1\">Listeye dön</span>", busy ? " disabled" : "")}<div class="article-reader-actions">${toolButton("paCollections", "Kelime ve Yapılar" + (savedCount ? " (" + savedCount + ")" : ""))}${TextSizeControls("paragraph")}<details id="paReaderMenu" class="pa-card-menu pa-reader-menu"><summary class="article-icon-btn flex h-10 w-10 items-center justify-center rounded-xl text-xl font-black" aria-label="Diğer işlemler" title="Diğer işlemler">⋯</summary><div class="pa-menu-panel pa-reader-menu-panel" role="menu">${paragraphButton("paAddStructure", "+ Yapı Ekle")}${paragraphButton("paAddNote", "Not Ekle")}${paragraphButton("paNotes", "Notlar (" + paragraphNotes(entry).length + ")")}${paragraphButton("paRestart", "Yeniden çöz", busy)}${paragraphButton("paNew", "Yeni Metin Ekle", busy)}</div></details>${isUltraFocusAvailable() ? toolButton("paUltra", "Ultra Odak", busy ? " disabled" : "") : ""}${toolButton("paFocus", paragraphFocusMode ? "Odaktan Çık" : "Odak Modu", ' aria-pressed="' + paragraphFocusMode + '"')}</div></div><div class="pa-reader-progress"><span>${answered}/10 yanıtlandı</span><progress class="pa-progress" value="${answered}" max="10" aria-label="${answered}/10 yanıtlandı"></progress></div></header>${paragraphCompletionHtml(entry, outcome)}<div class="pa-workspace"><section class="pa-card pa-passage-card"><h3 class="pa-passage-title" lang="en" title="${escapeHtml(content.topic)}">${escapeHtml(content.topic)}</h3><div class="pa-passage article-body" data-paragraph-region="passage" data-study-content lang="en" style="--study-content-font-size:${studyContentFontSize}px">${paragraphTextHtml(entry)}</div></section><section class="pa-card"><p>${escapeHtml(paragraphTools.formatLabel(content))}</p><nav class="pa-question-nav" aria-label="Paragraf soruları">${content.questions.map(item => `<button type="button" class="pa-btn${progress.answers[item.number] ? " pa-answered" : ""}${outcome ? outcome.questions.find(answer => answer.number === item.number)?.correct ? " pa-q-correct" : " pa-q-wrong" : ""}" data-paragraph-number="${item.number}" aria-label="Soru ${item.number}${progress.answers[item.number] ? ", yanıtlandı" : ""}"${index === item.number ? ' aria-current="step"' : ""}${busy ? " disabled" : ""}>${item.number}</button>`).join("")}</nav><p>Soru ${index}/10 · ${question.type === "true_false" ? "True / False" : "Çoktan seçmeli"}</p><fieldset class="pa-options" lang="en"><legend><span data-paragraph-region="question:${index}:stem">${paragraphTextHtml(entry, "question:" + index + ":stem")}</span></legend>${paragraphTools.optionKeys(question).map(key => `<label data-paragraph-eliminate="${key}" title="${progress.answers[index] === key ? "Seçili şık elenemez" : progress.eliminatedOptions?.[index]?.includes(key) ? "Sağ tık: elemeyi kaldır" : "Sağ tık: şıkkı ele"}" class="pa-option${progress.eliminatedOptions?.[index]?.includes(key) ? " is-eliminated" : ""}${progress.answers[index] === key ? " pa-option-selected" : ""}${analysis?.correct_option === key ? " pa-option-correct" : analysis && progress.answers[index] === key ? " pa-option-wrong" : ""}"><input type="radio" name="paragraph-answer" value="${key}" aria-label="${paragraphTools.optionLabel(key)} seçeneği${progress.eliminatedOptions?.[index]?.includes(key) ? ", elendi" : ""}" data-paragraph-option="${key}"${busy || progress.eliminatedOptions?.[index]?.includes(key) ? " disabled" : ""}${progress.answers[index] === key ? " checked" : ""}><strong>${key}</strong><span><span data-paragraph-region="question:${index}:${key}">${paragraphTextHtml(entry, "question:" + index + ":" + key)}</span>${analysis && (analysis.correct_option === key || progress.answers[index] === key) ? `<small class="pa-option-note">${analysis.correct_option === key ? "Doğru cevap" : "İşaretlediğin cevap"}</small>` : ""}</span></label>`).join("")}</fieldset><div class="pa-actions">${paragraphButton("paPrev", "Önceki", busy || index === 1)}${paragraphButton("paNext", "Sonraki", busy || index === 10)}</div>${!progress.completedAt ? `<p>Yanıtların otomatik kaydedilir.</p>${paragraphButton("paSubmit", "Çalışmayı Tamamla", busy || answered !== 10, true)}` : "<p>Cevaplarını değiştirebilirsin. Değişiklikler otomatik kaydedilir.</p>"}${paragraphQuestionAnalysisHtml(analysis)}</section></div>${importantStructuresPanelHtml(paragraphContext(entry))}`;
+        body = `<header id="paragraphReaderToolbar" class="article-reader-toolbar pa-reader-toolbar" aria-label="Paragraf okuma araçları"><div class="article-toolbar-toprow">${toolButton("paBack", "← <span class=\"ml-1\">Listeye dön</span>", busy ? " disabled" : "")}<div class="article-reader-actions">${toolButton("paCollections", "Kelime ve Yapılar" + (savedCount ? " (" + savedCount + ")" : ""))}${TextSizeControls("paragraph")}<details id="paReaderMenu" class="pa-card-menu pa-reader-menu"><summary class="article-icon-btn flex h-10 w-10 items-center justify-center rounded-xl text-xl font-black" aria-label="Diğer işlemler" title="Diğer işlemler">⋯</summary><div class="pa-menu-panel pa-reader-menu-panel" role="menu">${paragraphButton("paAddStructure", "+ Yapı Ekle")}${paragraphButton("paAddNote", "Not Ekle")}${paragraphButton("paNotes", "Notlar (" + paragraphNotes(entry).length + ")")}${paragraphButton("paRestart", "Yeniden çöz", busy)}${paragraphButton("paNew", "Yeni Metin Ekle", busy)}</div></details>${isUltraFocusAvailable() ? toolButton("paUltra", "Ultra Odak", busy ? " disabled" : "") : ""}${toolButton("paFocus", paragraphFocusMode ? "Odaktan Çık" : "Odak Modu", ' aria-pressed="' + paragraphFocusMode + '"')}</div></div><div class="pa-reader-progress"><span>${answered}/${total} yanıtlandı</span><progress class="pa-progress" value="${answered}" max="${total}" aria-label="${answered}/${total} yanıtlandı"></progress></div></header>${paragraphCompletionHtml(entry, outcome)}<div class="pa-workspace"><section class="pa-card pa-passage-card"><h3 class="pa-passage-title" title="${escapeHtml(content.topic)}">${escapeHtml(content.topic)}</h3>${content.source_exam ? `<p class="pa-card-meta">${escapeHtml(content.source_exam)}</p>` : ""}<div class="pa-passage article-body" data-paragraph-region="passage" data-study-content lang="en" style="--study-content-font-size:${studyContentFontSize}px">${paragraphTextHtml(entry)}</div></section><section class="pa-card"><p>${escapeHtml(paragraphTools.formatLabel(content))}</p><nav class="pa-question-nav" aria-label="Paragraf soruları">${content.questions.map(item => `<button type="button" class="pa-btn${progress.answers[item.number] ? " pa-answered" : ""}${outcome ? outcome.questions.find(answer => answer.number === item.number)?.correct ? " pa-q-correct" : " pa-q-wrong" : ""}" data-paragraph-number="${item.number}" aria-label="Soru ${item.number}${progress.answers[item.number] ? ", yanıtlandı" : ""}"${index === item.number ? ' aria-current="step"' : ""}${busy ? " disabled" : ""}>${item.number}</button>`).join("")}</nav><fieldset class="pa-options" lang="en"><legend><span data-paragraph-region="question:${index}:stem">${paragraphTextHtml(entry, "question:" + index + ":stem")}</span></legend>${paragraphTools.optionKeys(question).map(key => `<label data-paragraph-eliminate="${key}" title="${progress.answers[index] === key ? "Seçili şık elenemez" : progress.eliminatedOptions?.[index]?.includes(key) ? "Sağ tık: elemeyi kaldır" : "Sağ tık: şıkkı ele"}" class="pa-option${progress.eliminatedOptions?.[index]?.includes(key) ? " is-eliminated" : ""}${progress.answers[index] === key ? " pa-option-selected" : ""}${analysis?.correct_option === key ? " pa-option-correct" : analysis && progress.answers[index] === key ? " pa-option-wrong" : ""}"><input type="radio" name="paragraph-answer" value="${key}" aria-label="${paragraphTools.optionLabel(key)} seçeneği${progress.eliminatedOptions?.[index]?.includes(key) ? ", elendi" : ""}" data-paragraph-option="${key}"${busy || progress.eliminatedOptions?.[index]?.includes(key) ? " disabled" : ""}${progress.answers[index] === key ? " checked" : ""}><strong>${key}</strong><span><span data-paragraph-region="question:${index}:${key}">${paragraphTextHtml(entry, "question:" + index + ":" + key)}</span>${analysis && (analysis.correct_option === key || progress.answers[index] === key) ? `<small class="pa-option-note">${analysis.correct_option === key ? "Doğru cevap" : "İşaretlediğin cevap"}</small>` : ""}</span></label>`).join("")}</fieldset><div class="pa-actions">${paragraphButton("paPrev", "Önceki", busy || position === 0)}${paragraphButton("paNext", "Sonraki", busy || position === total - 1)}</div>${!progress.completedAt ? `<p>Yanıtların otomatik kaydedilir.</p>${paragraphButton("paSubmit", "Çalışmayı Tamamla", busy || answered !== total, true)}` : "<p>Cevaplarını değiştirebilirsin. Değişiklikler otomatik kaydedilir.</p>"}${paragraphQuestionAnalysisHtml(analysis)}</section></div>${importantStructuresPanelHtml(paragraphContext(entry))}`;
       } else {
-        body = `<div class="pa-summary" aria-label="Paragraf Analizi özeti"><span class="pa-badge">${state.entries.length} çalışma</span><span class="pa-badge pa-summary-done">● ${state.entries.filter(item => paragraphEntryStatus(item) === "completed").length} tamamlandı</span><span class="pa-badge pa-summary-active">● ${state.entries.filter(item => paragraphEntryStatus(item) === "active").length} devam ediyor</span></div><div class="pa-filters"><input id="paSearch" aria-label="Metin ara" placeholder="Metin ara" value="${escapeHtml(state.query)}"><select id="paStatus" aria-label="Çalışma durumu"><option value="all">Çalışma durumu</option><option value="new">Yeni</option><option value="active">Devam ediyor</option><option value="completed">Tamamlandı</option></select><select id="paSort" aria-label="Sıralama"><option value="recent">Son eklenen</option><option value="az">Başlık A–Z</option><option value="studied">Son çalışılan</option></select></div><div id="paLibraryResults">${paragraphLibraryCardsHtml()}</div>`;
+        body = `<div class="pa-summary" aria-label="Okuma Parçaları özeti"><span class="pa-badge">${state.entries.length} çalışma</span><span class="pa-badge pa-summary-done">● ${state.entries.filter(item => paragraphEntryStatus(item) === "completed").length} tamamlandı</span><span class="pa-badge pa-summary-active">● ${state.entries.filter(item => paragraphEntryStatus(item) === "active").length} devam ediyor</span></div><div class="pa-filters"><input id="paSearch" aria-label="Metin ara" placeholder="Metin ara" value="${escapeHtml(state.query)}"><select id="paStatus" aria-label="Çalışma durumu"><option value="all">Çalışma durumu</option><option value="new">Yeni</option><option value="active">Devam ediyor</option><option value="completed">Tamamlandı</option></select><select id="paSort" aria-label="Sıralama"><option value="recent">Son eklenen</option><option value="az">Başlık A–Z</option><option value="studied">Son çalışılan</option></select></div><div id="paLibraryResults">${paragraphLibraryCardsHtml()}</div>`;
       }
       const messages = entry && !state.adding ? `<div class="${state.error ? "pa-reader-error" : "sr-only"}" aria-live="polite">${state.error ? `<p class="pa-error" role="alert">${escapeHtml(state.error)}</p>` : busy ? "Kaydediliyor…" : escapeHtml(state.notice)}</div>` : intro.slice(intro.indexOf('<div aria-live="polite">'));
       appArea.innerHTML = `<div class="pa-page${entry && !state.adding ? " pa-reader-page" : state.adding ? " pa-import-page" : ""}">${!state.adding && !entry ? `<section class="pa-card pa-library-shell">${intro}${body}</section>` : entry && !state.adding ? body.replace("</header>", "</header>" + messages) : intro + body}</div>`;
@@ -9043,8 +8321,8 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       document.querySelectorAll("[data-paragraph-eliminate]").forEach(label => label.oncontextmenu = event => { event.preventDefault(); void eliminateParagraphOption(label.dataset.paragraphEliminate); });
       document.querySelectorAll("[data-paragraph-option]").forEach(input => input.onchange = () => void chooseParagraphOption(input.value));
       document.querySelectorAll("[data-paragraph-number]").forEach(button => button.onclick = () => void navigateParagraph(Number(button.dataset.paragraphNumber)));
-      document.getElementById("paPrev")?.addEventListener("click", () => void navigateParagraph(entry.progress.currentQuestion - 1));
-      document.getElementById("paNext")?.addEventListener("click", () => void navigateParagraph(entry.progress.currentQuestion + 1));
+      document.getElementById("paPrev")?.addEventListener("click", () => moveParagraphQuestion(entry, -1));
+      document.getElementById("paNext")?.addEventListener("click", () => moveParagraphQuestion(entry, 1));
       document.getElementById("paRestart")?.addEventListener("click", () => void restartParagraphEntry(entry.external_id));
       document.getElementById("paSubmit")?.addEventListener("click", () => void submitParagraphAnswers());
       if (entry && !state.adding) bindParagraphStudyText(entry);
@@ -9052,7 +8330,6 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
 
     function setView(view) {
-      if (activeView === "daily-reading" && view !== activeView) { ++dailyReadingRenderId; disposeDailyReading?.(); }
       if (view !== activeView) closeUltraReader?.();
       if (view !== "home") setDailyWrongFullscreen(false);
       if (activeView === "paragraph-analysis" && view !== "paragraph-analysis") resetParagraphState();
@@ -9084,88 +8361,17 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       if (view === "articles") renderArticlesPage();
       if (view === "read-for-speed") renderReadForSpeedPage();
       if (view === "paragraph-analysis") { renderParagraphAnalysisPage(); closeSidebarOnMobile(); }
-      if (view === "daily-reading") void openDailyReadingPage();
       if (view === "words") renderWordbook();
       if (view === "notes") renderNotebook();
       if (view === "study") renderWordStudy();
       if (view === "settings") renderSettingsPage();
     }
 
-    let disposeDailyReading = null;
-    let dailyReadingRenderId = 0;
-    let dailyReadingTarget = null;
-    let dailyReadingCount = 0;
-    let dailyReadingCountVersion = 0;
-    const dailyReadingSourceId = id => "daily-reading:" + id;
-    async function openDailyReadingPage() {
-      closeSidebarOnMobile();
-      disposeDailyReading?.();
-      const id = ++dailyReadingRenderId;
-      pageTitle.textContent = "Günlük YDS Okuma";
-      renderStats();
-      appArea.innerHTML = '<div id="dailyReadingMain">Günlük çalışmalar açılıyor…</div>';
-      const root = document.getElementById("dailyReadingMain");
-      const initialStudyId = dailyReadingTarget;
-      dailyReadingTarget = null;
-      const refreshItems = () => root.dispatchEvent(new Event("yds-daily-items-changed"));
-      const noteContext = draft => ({ sourceType: "reading", sourceModule: "daily_reading", sourceId: dailyReadingSourceId(draft.studyId),
-        sourceTitle: draft.title, sourceRegion: draft.region, selectedText: draft.text,
-        questionNumber: draft.region.startsWith("question:") ? Number(draft.region.split(":")[1]) : null });
-      try {
-        const database = await openDeployDb();
-        if (id !== dailyReadingRenderId || activeView !== "daily-reading") { database.close(); return; }
-        const unmount = mountDailyReading(root, {
-          store: createDailyReadingStore(database),
-          initialStudyId,
-          selectWord: (word, source) => {
-            const existing = findReadingDictionaryWord(wordbook, word);
-            if (existing) openWordModal(existing.word, null, null, { mode: "view", wordId: existing.id });
-            else openWordModal(word, null, null, { pending: { dailyReadingSource: {
-              contentId: dailyReadingSourceId(source.studyId), contentType: "daily_reading", region: source.region, selectedText: word,
-            } } });
-          },
-          studyItems: id => ({
-            words: wordbook.filter(word => wordSources(word).some(source => source.contentId === dailyReadingSourceId(id))).map(word => word.word),
-            notes: notes.filter(note => note.sourceModule === "daily_reading" && note.sourceId === dailyReadingSourceId(id)),
-          }),
-          openNote: draft => openQuickNoteDrawer({ context: noteContext(draft), onSaved: refreshItems }),
-          editNote: (_id, noteId) => {
-            const note = notes.find(item => item.id === noteId);
-            if (note) openQuickNoteDrawer({ note, onSaved: refreshItems });
-          },
-          saveStructure: draft => {
-            notes = [normalizeNote({ ...noteContext(draft), noteType: "important_structure", content: draft.text + "\n\n" + draft.meaning,
-              highlightedText: draft.text, meaning: draft.meaning, startOffset: draft.start, endOffset: draft.end }), ...notes];
-            saveNotes(); queueSupabaseAutoBackup();
-          },
-          canUltraFocus: isUltraFocusAvailable,
-          openUltra: ({ studyId, ...source }) => openUltraFocus({ ...source, id: dailyReadingSourceId(studyId), lookupWord: createUltraFocusLookup(wordbook, notes) }),
-          isEditing: () => !wordModal.classList.contains("hidden") || Boolean(document.getElementById("noteDrawerOverlay")),
-          readFontSize: () => studyContentFontSize,
-          writeFontSize: size => { setStudyContentFontSize(size); return studyContentFontSize; },
-        });
-        disposeDailyReading = () => { unmount(); database.close(); disposeDailyReading = null; };
-      } catch (error) { if (id === dailyReadingRenderId && root.isConnected) root.textContent = error.message || "Günlük çalışmalar açılamadı."; }
-    }
     async function withDailyReadingStore(action) {
       const database = await openDeployDb();
       try { return await action(createDailyReadingStore(database)); }
       finally { database.close(); }
     }
-
-    async function refreshDailyReadingCount() {
-      const version = ++dailyReadingCountVersion;
-      try {
-        const rows = await withDailyReadingStore(store => store.read());
-        if (version !== dailyReadingCountVersion) return;
-        dailyReadingCount = deriveDailyLibrary(rows).length;
-        const count = categoryMenu.querySelector("[data-daily-reading-count]");
-        if (count) count.textContent = `${dailyReadingCount} içerik`;
-        if (activeView === "daily-reading") bankInfo.textContent = `${dailyReadingCount} içerik`;
-      } catch { /* The current count stays available if local storage is temporarily unavailable. */ }
-    }
-    window.addEventListener(DAILY_READING_LIBRARY_CHANGED, refreshDailyReadingCount);
-    window.addEventListener("focus", refreshDailyReadingCount);
 
     function updateViewButtons() {
       renderMenu();
@@ -9183,8 +8389,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         { id: "yds", title: "Çıkmış Sorular", icon: "▤", count: ydsDocuments.length + " kaynak", items: ydsDocuments },
         { id: "exams", title: "Denemeler", icon: "✎", count: uploadedDocuments.length + " kaynak", items: uploadedDocuments },
         { id: "wrong", title: "Yanlış Sorular", icon: "↻", count: wrongQuestions().length + " soru", items: [] },
-        { id: "daily-reading", title: "Günlük YDS Okuma", icon: "▤", count: dailyReadingCount + " içerik", items: [] },
-        { id: "paragraph-analysis", title: "Paragraf Analizi", icon: "¶", count: paragraphState.entries.length + " içerik", items: [] },
+        { id: "paragraph-analysis", title: "Okuma Parçaları", icon: "¶", count: paragraphState.entries.length + " içerik", items: [] },
         { id: "read-for-speed", title: "Read for Speed", icon: "◴", count: readForSpeedArticles.length + " metin", items: [] },
         { id: "articles", title: "Serbest Okuma", icon: "▰", count: readingCenterArticles().length + " içerik", items: readingCenterArticles() },
         { id: "words", title: "Kelime Defteri", icon: "▣", count: wordbook.length + " kelime", items: [] },
@@ -9196,7 +8401,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         const expanded = openSectionId === module.id;
         const activeDocumentCollection = activeDocument()?.collection;
         const active = activeView === module.id || (module.id === "yds" && activeView === "solve" && solveMode === "document" && (activeDocument()?.builtIn || activeDocumentCollection === "yds")) || (module.id === "exams" && activeView === "solve" && solveMode === "document" && !activeDocument()?.builtIn && activeDocumentCollection !== "yds") || (module.id === "wrong" && activeView === "solve" && solveMode === "wrong") || (module.id === "words" && ["words", "study"].includes(activeView)) || (module.id === "articles" && activeView === "articles");
-        const countMarker = module.id === "paragraph-analysis" ? " data-paragraph-count" : module.id === "daily-reading" ? " data-daily-reading-count" : "";
+        const countMarker = module.id === "paragraph-analysis" ? " data-paragraph-count" : "";
         const countHtml = module.count === "Hazırlanıyor"
           ? '<span class="soon-badge mt-1">Yakında</span>'
           : '<span' + countMarker + ' class="mt-0.5 block text-xs font-bold text-slate-500">' + escapeHtml(module.count) + '</span>';
@@ -9209,7 +8414,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
               countHtml +
             '</button>' +
           '</div>' +
-          (expanded && module.id !== "words" && module.id !== "notes" && module.id !== "articles" && module.id !== "read-for-speed" && module.id !== "paragraph-analysis" && module.id !== "daily-reading" && module.id !== "yds" && module.id !== "exams" && module.id !== "wrong" ? '<div class="mx-2 mb-2 space-y-1 rounded-xl border border-blue-100 bg-blue-50/70 p-2" data-module-items="' + module.id + '"></div>' : "");
+          (expanded && module.id !== "words" && module.id !== "notes" && module.id !== "articles" && module.id !== "read-for-speed" && module.id !== "paragraph-analysis" && module.id !== "yds" && module.id !== "exams" && module.id !== "wrong" ? '<div class="mx-2 mb-2 space-y-1 rounded-xl border border-blue-100 bg-blue-50/70 p-2" data-module-items="' + module.id + '"></div>' : "");
         categoryMenu.appendChild(wrapper);
         const itemsContainer = wrapper.querySelector("[data-module-items]");
         if (itemsContainer) renderModuleItems(itemsContainer, module);
@@ -9866,7 +9071,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       const modal = document.createElement("div");
       modal.id = "dailyReadingPicker"; modal.className = "article-collection-modal";
       modal.innerHTML = '<section class="article-collection-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="dailyReadingPickerTitle" style="max-width:560px;padding:24px;overflow-y:auto;background:var(--bg-surface);color:var(--text-primary);border-color:var(--border-color)"><div class="pa-toolbar"><h2 id="dailyReadingPickerTitle" class="text-xl font-black">Okuma seç</h2><button id="closeDailyReadingPicker" class="pa-btn" type="button" aria-label="Okuma seçimini kapat">×</button></div><p class="mt-2 text-sm" style="color:var(--text-secondary)">Bu bölümlerden birinde okumayı tamamlayarak günlük okuma görevini ilerletebilirsin.</p><div class="mt-4 grid gap-3">' + [
-        ["paragraph-analysis", "Paragraf Analizi", "Metni oku ve 10 soruluk çalışmayı tamamla."],
+        ["paragraph-analysis", "Okuma Parçaları", "Metni oku ve sınav sorularını çöz."],
         ["articles", "Serbest Okuma", "Bir metni oku ve okundu olarak işaretle."],
         ["read-for-speed", "Read for Speed", "Metindeki seçimleri yap ve çalışmayı kontrol et."],
       ].map(([view, title, description]) => '<button type="button" class="pa-card text-left" data-daily-reading-view="' + view + '"><strong>' + title + '</strong><span class="mt-1 block text-sm" style="color:var(--text-secondary)">' + description + '</span></button>').join("") + '</div></section>';
@@ -10287,7 +9492,6 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         words: (normalized.wordbook || []).length,
         notes: (normalized.notes || []).length,
         paragraphs: normalized.paragraphLibrary?.entries.length || 0,
-        dailyReadings: normalized.dailyReading ? deriveDailyLibrary(normalized.dailyReading).length : null,
         updatedAt: normalized.createdAt || null,
       };
     }
@@ -10640,7 +9844,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     function chooseCloudRestoreAction(localSummary, cloudSummary, backupDate) {
       return new Promise(resolve => {
         document.getElementById("cloudRestoreModal")?.remove();
-        const summary = value => `${value.sources} kaynak · ${value.paragraphs || 0} paragraf${value.dailyReadings == null ? "" : ` · ${value.dailyReadings} günlük okuma`} · ${value.answers} cevap · ${value.correct} doğru · ${value.wrongAnswers} son yanlış cevap · ${value.wrong} yanlış soru havuzu · ${value.attempts} deneme · ${value.words} kelime · ${value.notes} not`;
+        const summary = value => `${value.sources} kaynak · ${value.paragraphs || 0} paragraf · ${value.answers} cevap · ${value.correct} doğru · ${value.wrongAnswers} son yanlış cevap · ${value.wrong} yanlış soru havuzu · ${value.attempts} deneme · ${value.words} kelime · ${value.notes} not`;
         const modal = document.createElement("div");
         modal.id = "cloudRestoreModal";
         modal.className = "cloud-restore-modal";
@@ -10767,14 +9971,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       // durably written and count-verified in IndexedDB.
       await saveUploadedBank(uploadedBank);
       uploadedBankHydrated = true;
-      let dailyReadingSummary = "";
-      if (cloud.dailyReading) {
-        const count = await withDailyReadingStore(async store => {
-          await store.restore(cloud.dailyReading, replace);
-          return deriveDailyLibrary(await store.read()).length;
-        });
-        dailyReadingSummary = ` · Günlük YDS Okuma: ${count} çalışma hazır`;
-      }
+      if (cloud.dailyReading) await withDailyReadingStore(store => store.restore(cloud.dailyReading, replace));
       if (cloud.paragraphLibrary) {
         const restored = await paragraphStore.restore(cloud.paragraphLibrary, replace);
         paragraphState.entries = restored.entries; paragraphState.loaded = true;
@@ -10809,7 +10006,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       const rfsText = `Read for Speed: ${mergedRfs.restored + mergedRfs.merged} metin geri yüklendi, ${mergedRfs.preserved} yerel metin korundu`;
       const attemptCount = readForSpeedBackupModule(readForSpeedArticles).attempts.length;
       const progressSummary = backupSummary({ uploadedBank, examProgress, wordbook, notes, wrongQuestionIds, questionAttempts: questionBackupRecords(examProgress) });
-      return { message: `${rfsText} · Serbest Okuma: ${articles.length} metin ve ${articleHighlightCount(articles)} sarı vurgu geri yüklendi · ${progressSummary.answers} soru cevabı (${progressSummary.correct} doğru · ${progressSummary.wrongAnswers} son yanlış) · ${progressSummary.wrong} yanlış soru havuzu ve ${progressSummary.attempts} attempt yerel depoda doğrulandı · Paragraf Analizi: ${paragraphState.entries.length} paragraf hazır${dailyReadingSummary} · Kelime Defteri: ${wordbook.length} kayıt · Not Defteri: ${notes.length} kayıt`, warnings: [...mergedRfs.warnings, ...wordResult.warnings, ...articleResult.warnings, ...noteResult.warnings, ...documentResult.warnings, ...questionResult.warnings] };
+      return { message: `${rfsText} · Serbest Okuma: ${articles.length} metin ve ${articleHighlightCount(articles)} sarı vurgu geri yüklendi · ${progressSummary.answers} soru cevabı (${progressSummary.correct} doğru · ${progressSummary.wrongAnswers} son yanlış) · ${progressSummary.wrong} yanlış soru havuzu ve ${progressSummary.attempts} attempt yerel depoda doğrulandı · Okuma Parçaları: ${paragraphState.entries.length} paragraf hazır · Kelime Defteri: ${wordbook.length} kayıt · Not Defteri: ${notes.length} kayıt`, warnings: [...mergedRfs.warnings, ...wordResult.warnings, ...articleResult.warnings, ...noteResult.warnings, ...documentResult.warnings, ...questionResult.warnings] };
     }
 
     async function restoreBackupPayload(payload) {
@@ -11070,7 +10267,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         const entry = { createdAt: verifyRows[0]?.updated_at || uploadedAt, deviceLabel: navigator.userAgent.slice(0, 80), schemaVersion: payload.schemaVersion, integrity: "verified", ...localSummary };
         saveJson(STORAGE_CLOUD_HISTORY, [entry, ...(Array.isArray(history) ? history : [])].slice(0, 5));
         if (!silent) {
-          supabaseStatus(`Bu cihazın mevcut hâli buluta aynen kaydedildi ve doğrulandı: ${localSummary.sources} kaynak · ${localSummary.paragraphs} paragraf · ${localSummary.dailyReadings} günlük okuma · ${localSummary.answers} cevap · ${localSummary.wrong} yanlış soru · ${localSummary.words} kelime · ${localSummary.notes} not. Artık sayfadan güvenle çıkabilirsin.`, "success");
+          supabaseStatus(`Bu cihazın mevcut hâli buluta aynen kaydedildi ve doğrulandı: ${localSummary.sources} kaynak · ${localSummary.paragraphs} paragraf · ${localSummary.answers} cevap · ${localSummary.wrong} yanlış soru · ${localSummary.words} kelime · ${localSummary.notes} not. Artık sayfadan güvenle çıkabilirsin.`, "success");
         }
         return entry;
       } catch (error) {
@@ -11096,8 +10293,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         const cloudPayload = await cloudBackupCodec.decode(rows[0].payload);
         const cloud = normalizeBackupPayload(cloudPayload);
         const backupDate = new Date(rows[0].updated_at || cloud.createdAt || Date.now()).toLocaleString("tr-TR");
-        const dailyReading = await withDailyReadingStore(store => store.read());
-        const localSummary = backupSummary({ uploadedBank: { documents, questions: questionBank }, examProgress, wordbook, notes, paragraphLibrary: { version: 1, entries: paragraphState.entries }, dailyReading, wrongQuestionIds, questionAttempts: questionBackupRecords(examProgress) });
+        const localSummary = backupSummary({ uploadedBank: { documents, questions: questionBank }, examProgress, wordbook, notes, paragraphLibrary: { version: 1, entries: paragraphState.entries }, wrongQuestionIds, questionAttempts: questionBackupRecords(examProgress) });
         const cloudSummary = backupSummary(cloud);
         const remoteEntry = { createdAt: rows[0].updated_at || cloud.createdAt, integrity: "verified", ...cloudSummary };
         const localCloudHistory = loadJson(STORAGE_CLOUD_HISTORY, []);
@@ -11170,8 +10366,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     function cloudBackupSummaryMarkup(entry) {
       if (!entry) return '<p class="mt-1">Henüz manuel bulut yedeği alınmadı.</p>';
       const createdAt = new Date(entry.createdAt || Date.now()).toLocaleString("tr-TR");
-      const dailyReadings = entry.dailyReadings == null ? "" : ` · ${Number(entry.dailyReadings)} günlük okuma`;
-      return '<p class="mt-1">' + escapeHtml(createdAt) + ' · ' + Number(entry.sources || 0) + ' kaynak · ' + Number(entry.paragraphs || 0) + ' paragraf' + dailyReadings + ' · ' + Number(entry.answers || 0) + ' cevap · ' + Number(entry.wrong || 0) + ' yanlış soru · ' + Number(entry.words || 0) + ' kelime · ' + Number(entry.notes || 0) + ' not</p>';
+      return '<p class="mt-1">' + escapeHtml(createdAt) + ' · ' + Number(entry.sources || 0) + ' kaynak · ' + Number(entry.paragraphs || 0) + ' paragraf' + ' · ' + Number(entry.answers || 0) + ' cevap · ' + Number(entry.wrong || 0) + ' yanlış soru · ' + Number(entry.words || 0) + ' kelime · ' + Number(entry.notes || 0) + ' not</p>';
     }
 
     function refreshCloudBackupSummary(entry) {
@@ -11749,7 +10944,6 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         bankInfo.textContent = "Aktif çalışma oturumu · " + activeSessionWordCount + " kelime";
       }
       else if (activeView === "articles") bankInfo.textContent = articles.length + " içerik";
-      else if (activeView === "daily-reading") bankInfo.textContent = dailyReadingCount + " içerik";
       else if (activeView === "paragraph-analysis") bankInfo.textContent = paragraphState.entries.length + " içerik";
       else if (activeView === "read-for-speed") {
         const summaries = readForSpeedArticles.map(readForSpeedArticleSummary);
@@ -12297,10 +11491,6 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       const query = normalizeLookup(articleSearchQuery);
       return [...readingCenterArticles()].filter(article => {
         if (articleStatusFilter !== "all" && articleReadingStatus(article).key !== articleStatusFilter) return false;
-        if (articleTypeFilter !== "all" && articleKind(article) !== articleTypeFilter) return false;
-        if (articleLanguageFilter === "translated" && articleTranslationStatus(article) !== "complete") return false;
-        if (articleLanguageFilter === "missing" && articleTranslationStatus(article) !== "none") return false;
-        if (articleLanguageFilter === "draft" && articleTranslationStatus(article) !== "draft") return false;
         if (!query) return true;
         return [articleDisplayTitle(article), article.titleTr, articleSourceLabel(article), article.topic, article.level, article.text]
           .some(value => normalizeLookup(value || "").includes(query));
@@ -12889,7 +12079,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       };
       if (selectedIndex >= 0) wordbook[selectedIndex] = record;
       else wordbook.unshift(record);
-      const readingSource = pending?.paragraphSource || pending?.dailyReadingSource;
+      const readingSource = pending?.paragraphSource;
       if (readingSource && !existing) addSourceToWord(record, { ...readingSource, createdWithWord: true, selectedText: word, savedAt: new Date().toISOString() });
       if (pending?.article && pending?.sourceLocator) {
         const article = pending.article;
@@ -12935,7 +12125,6 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       if (activeView === "words") renderWordbook();
       if (activeView === "study") renderWordStudy();
       if (activeView === "paragraph-analysis") renderParagraphAnalysisPage();
-      if (activeView === "daily-reading") document.getElementById("dailyReadingMain")?.dispatchEvent(new Event("yds-daily-items-changed"));
     }
 
     function wordTurkish(item) {
@@ -13230,11 +12419,12 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         const commonAncestor = range?.commonAncestorContainer;
         const selectionAnchor = commonAncestor?.nodeType === Node.ELEMENT_NODE ? commonAncestor : commonAncestor?.parentElement;
         const paragraph = selectionAnchor?.closest?.("[data-structure-paragraph]");
-        if (!range || !paragraph || !text || text.length > 120 || !/[A-Za-z]/.test(text)) return;
+        if (!range || !text) return;
         if (typeof context.onTextSelection === "function" && context.onTextSelection({ text, range, paragraph })) {
           selected.removeAllRanges();
           return;
         }
+        if (!paragraph || text.length > 120 || !/[A-Za-z]/.test(text)) return;
         const before = range.cloneRange(); before.selectNodeContents(paragraph); before.setEnd(range.startContainer, range.startOffset);
         const startOffset = before.toString().length; const endOffset = startOffset + text.length;
         const old = document.querySelector(".important-structure-selection"); old?.remove();
@@ -13296,13 +12486,13 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
 
     function noteSourceLabel(note) {
       if (!note?.sourceTitle) return "";
-      const moduleLabel = ({ paragraph_analysis: "Paragraf Analizi", read_for_speed: "Read for Speed", daily_reading: "Günlük YDS Okuma" })[note.sourceModule] || "Serbest Okuma";
+      const moduleLabel = ({ paragraph_analysis: "Okuma Parçaları", read_for_speed: "Read for Speed", daily_reading: "Günlük YDS Okuma" })[note.sourceModule] || "Serbest Okuma";
       return note.sourceTitle + (note.questionNumber ? " · Soru " + note.questionNumber : note.sourceType === "reading" ? " · " + moduleLabel : "");
     }
 
     function noteSourceExists(note) {
       if (note?.sourceModule === "paragraph_analysis") return paragraphState.entries.some(entry => paragraphSourceId(entry) === note.sourceId);
-      if (note?.sourceModule === "daily_reading") return note.sourceId?.startsWith("daily-reading:");
+      if (note?.sourceModule === "daily_reading") return false;
       if (note?.sourceType === "question") {
         return questionBank.some(question => question.id === note.questionId || question.documentId === note.sourceId);
       }
@@ -13313,11 +12503,6 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     function goToNoteSource(note) {
       if (!noteSourceExists(note)) return;
       if (note.sourceModule === "paragraph_analysis") { void openParagraphNoteSource(note); return; }
-      if (note.sourceModule === "daily_reading") {
-        dailyReadingTarget = note.sourceId.slice("daily-reading:".length);
-        setView("daily-reading");
-        return;
-      }
       if (note.sourceType === "reading" && note.sourceModule === "read_for_speed") {
         readForSpeedActiveArticle = readForSpeedArticles.find(article => article.id === note.sourceId) || null;
         if (!readForSpeedActiveArticle) return;
@@ -14749,11 +13934,9 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
                   '<span class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-bold" style="border-color: color-mix(in srgb, #2563eb 28%, var(--border-color)); color: var(--text-primary); background: color-mix(in srgb, #2563eb 8%, var(--bg-surface))"><i class="h-1.5 w-1.5 rounded-full bg-blue-600"></i>' + readingSummary.inProgressCount + ' okunuyor</span>' +
                 '</div>' +
               '</div>' +
-              '<div class="mt-4 grid gap-2 md:grid-cols-2 xl:grid-cols-5">' +
+              '<div class="mt-4 grid gap-2 md:grid-cols-3">' +
                 '<input id="articleSearchInput" class="rounded-xl border px-3 py-2 text-sm font-semibold outline-none focus:border-blue-500" style="border-color: var(--border-color); background: var(--bg-surface-secondary); color: var(--text-primary)" placeholder="Metin ara" value="' + escapeHtml(articleSearchQuery) + '" />' +
                 '<select id="articleStatusFilter" class="rounded-xl border px-3 py-2 text-sm font-bold outline-none focus:border-blue-500" style="border-color: var(--border-color); background: var(--bg-surface-secondary); color: var(--text-primary)"><option value="all">Okuma durumu</option><option value="new">Yeni</option><option value="reading">Okunuyor</option><option value="completed">Tamamlandı</option></select>' +
-                '<select id="articleTypeFilter" class="rounded-xl border px-3 py-2 text-sm font-bold outline-none focus:border-blue-500" style="border-color: var(--border-color); background: var(--bg-surface-secondary); color: var(--text-primary)"><option value="all">İçerik türü</option><option value="yds">Çıkmış YDS</option><option value="external">Kendi Metinlerim</option></select>' +
-                '<select id="articleLanguageFilter" class="rounded-xl border px-3 py-2 text-sm font-bold outline-none focus:border-blue-500" style="border-color: var(--border-color); background: var(--bg-surface-secondary); color: var(--text-primary)"><option value="all">Dil durumu</option><option value="translated">Çevirisi olanlar</option><option value="missing">Çevirisi olmayanlar</option><option value="draft">Taslak çeviriler</option></select>' +
                 '<select id="articleSortMode" class="rounded-xl border px-3 py-2 text-sm font-bold outline-none focus:border-blue-500" style="border-color: var(--border-color); background: var(--bg-surface-secondary); color: var(--text-primary)"><option value="recent">Son eklenen</option><option value="az">A-Z</option><option value="short">En kısa</option><option value="long">En uzun</option><option value="studied">Son çalışılan</option></select>' +
               '</div>' +
               '<div id="articleResults">' +
@@ -14802,8 +13985,6 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         });
       };
       bindSelect("articleStatusFilter", value => articleStatusFilter = value, articleStatusFilter);
-      bindSelect("articleTypeFilter", value => articleTypeFilter = value, articleTypeFilter);
-      bindSelect("articleLanguageFilter", value => articleLanguageFilter = value, articleLanguageFilter);
       bindSelect("articleSortMode", value => articleSortMode = value, articleSortMode);
       bindArticleResultControls();
     }
@@ -17032,7 +16213,6 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       applyTheme(initialThemePreference());
       renderMenu();
       renderHomePage();
-      void refreshDailyReadingCount();
     }
 
     void bootstrapApp();
