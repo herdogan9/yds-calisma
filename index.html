@@ -2473,11 +2473,7 @@
       font-weight: 600 !important;
     }
 
-    .home-weekly-panel > div:first-child p,
     .home-recent-words-panel > div:first-child p { font-weight: 600 !important; }
-    .home-weekly-panel [aria-label="Bu haftaki çalışma günleri"] span,
-    .home-weekly-panel > div:last-child p:first-child { font-weight: 500 !important; }
-    .home-weekly-panel > div:last-child p:last-child { font-weight: 700 !important; }
     .home-recent-words-heading,
     .home-recent-word-title,
     .home-recent-words-meaning,
@@ -2545,6 +2541,15 @@
     @media (max-width: 639px) {
       .yds-top-dashboard.has-exam-countdown { grid-template-columns: minmax(0, 1fr); }
       .yds-top-dashboard.has-exam-countdown > div:last-child { grid-column: auto; }
+    }
+
+    .yds-top-dashboard > div:last-child:has(> #headerStats.hidden) { display: none; }
+    .yds-top-dashboard.has-exam-countdown:has(#headerStats.hidden) {
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 326px);
+    }
+    .yds-top-dashboard.has-exam-countdown:has(#headerStats.hidden) .exam-countdown { width: 100%; }
+    @media (max-width: 639px) {
+      .yds-top-dashboard.has-exam-countdown:has(#headerStats.hidden) { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 767px) {
@@ -2628,8 +2633,8 @@
     .pa-study-card .pa-card-head { margin-bottom: 12px; }
     .pa-study-card :is(h2,h3) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 56px; margin: 0; font-size: 18px; line-height: 28px; }
     .pa-study-card .pa-preview { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 40px; margin: 8px 0 0; font-size: 14px; line-height: 20px; }
-    .pa-study-card .pa-card-meta { margin: 8px 0 0; font-size: 12px; line-height: 20px; color: #2563eb; }
-    [data-theme="dark"] .pa-study-card .pa-card-meta { color: #60a5fa; }
+    .reading-content-card .pa-card-meta { margin: 8px 0 0; font-size: 12px; line-height: 20px; color: #2563eb; }
+    [data-theme="dark"] .reading-content-card .pa-card-meta { color: #60a5fa; }
     .pa-card-progress { margin-top: 12px; }
     .pa-study-card .pa-card-actions { margin-top: 16px; }
     .pa-study-card .pa-badge { padding: 4px 10px; }
@@ -2697,6 +2702,34 @@
     .pa-mistake { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color); }
     @media (max-width: 1100px) { .pa-workspace { grid-template-columns: 1fr; } .pa-workspace > section:nth-child(2) { position: static; max-height: none; overflow: visible; } }
     @media (max-width: 600px) { .pa-card { padding: 14px; } .pa-option { padding: 10px; } }
+
+    #appArea.word-study-responsive-area { width: 100%; max-width: none; min-width: 0; }
+    #studyArea { width: 100%; min-width: 0; container: word-study / inline-size; }
+    .word-study-responsive-area .word-card-layout { grid-template-columns: minmax(0, 1fr); }
+    .word-study-responsive-area :is(.word-quiz-layout, .word-card-layout) > * { min-width: 0; overflow-wrap: anywhere; }
+    .word-study-edit-icon {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--button-secondary-bg);
+      color: #1d4ed8;
+      font-size: 15px;
+      line-height: 1;
+    }
+    [data-theme="dark"] .word-study-edit-icon { color: #93c5fd; }
+    #editStudyWordBtn:hover .word-study-edit-icon,
+    #editFocusWordBtn:hover .word-study-edit-icon { background: var(--button-secondary-hover); }
+    .word-quiz-layout { display: grid; align-items: start; gap: 16px; }
+    .word-quiz-details { min-width: 0; overflow-wrap: anywhere; }
+    @container word-study (min-width: 960px) {
+      .word-quiz-layout.is-answered { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+      .word-study-responsive-area .word-card-layout { grid-template-columns: minmax(0, .55fr) minmax(0, 1fr); }
+      .word-quiz-details .word-quiz-detail-grid { grid-template-columns: minmax(0, 1fr); }
+      .word-quiz-detail-grid > :last-child { grid-column: 1 / -1; }
+    }
 
     /* Reading layouts respond to the space left after the navigation sidebar. */
     body #appArea.reading-responsive-area {
@@ -3642,6 +3675,8 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
     // question bank has finished loading. Browsers hydrate IndexedDB at
     // different speeds, which previously produced 112 -> 95/96 on refresh.
     let uploadedBankHydrated = false;
+    const QUESTION_SOURCE_MODULES = ["yds", "exams", "question-bank"];
+    const RESOURCE_HUB_VIEWS = [...QUESTION_SOURCE_MODULES, "eyds", "yokdil"];
     let uploadTargetModule = "exams";
     let lastTextImport = null;
     let isSavingTextImport = false;
@@ -4281,19 +4316,17 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
       return summary;
     }
 
-    function overallQuestionSummary() {
+    function questionModuleSummary(moduleId) {
+      const sourceIds = new Set(documents.filter(source => questionSourceModule(source) === moduleId).map(source => source.id));
       const summary = questionBank.reduce((summary, question) => {
-        const selectedKey = examProgress.exams[examKeyForQuestion(question)]?.answers?.[question.id];
-        if (!isAnswerKey(selectedKey) || !question.correctAnswer) return summary;
+        if (!sourceIds.has(question.documentId)) return summary;
+        const selectedKey = sourceAnswerForQuestion(question);
+        if (!isAnswerKey(selectedKey) || !isAnswerKey(question.correctAnswer)) return summary;
         if (selectedKey === question.correctAnswer) summary.correct++;
         else summary.wrong++;
         return summary;
       }, { correct: 0, wrong: 0 });
-      dailyQuestionResults.filter(result => result?.activity === "daily-wrong-review" && typeof result.correct === "boolean").forEach(result => {
-        if (result.correct) summary.correct++;
-        else summary.wrong++;
-      });
-      return summary;
+      return { ...summary, score: getSourceScore({ correct: summary.correct, solved: summary.correct + summary.wrong }) };
     }
 
     // One canonical record per source. Answers are keyed by the full question
@@ -4360,11 +4393,11 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
       const safeScope = escapeHtml(scope || "");
       if (scope === "rfs" || scope === "article" || scope === "paragraph") return '<div class="source-saved-items" aria-label="Kaydedilmiş öğeler">' +
         (words ? '<button class="source-stat-badge source-stat-badge--words" data-saved-items-scope="' + safeScope + '" data-saved-items="collections" data-collection-tab="words" data-id="' + id + '" type="button" title="Bu metindeki kelimeleri göster."><strong>' + words + '</strong><span>Kelime</span></button>' : '') +
-        (structures ? '<button class="source-stat-badge source-stat-badge--structures" data-saved-items-scope="' + safeScope + '" data-saved-items="collections" data-collection-tab="structures" data-id="' + id + '" type="button" title="Bu metindeki önemli yapıları göster."><strong>' + structures + '</strong><span>Önemli Yapı</span></button>' : '') +
+        (structures ? '<button class="source-stat-badge source-stat-badge--structures" data-saved-items-scope="' + safeScope + '" data-saved-items="collections" data-collection-tab="structures" data-id="' + id + '" type="button" title="Bu metindeki notları göster."><strong>' + structures + '</strong><span>Not</span></button>' : '') +
       '</div>';
       return '<div class="source-saved-items" aria-label="Kaydedilmiş öğeler">' +
         (words ? '<button class="source-stat-badge source-stat-badge--words" data-saved-items-scope="' + safeScope + '" data-saved-items="words" data-id="' + id + '" type="button" title="Bu kaynaktan Kelime Defteri’ne eklenen kelimeleri göster."><strong>' + words + '</strong><span>Kelime</span></button>' : '') +
-        (structures ? '<button class="source-stat-badge source-stat-badge--structures" data-saved-items-scope="' + safeScope + '" data-saved-items="structures" data-id="' + id + '" type="button" title="Bu kaynaktan kaydedilen önemli yapıları göster."><strong>' + structures + '</strong><span>Önemli Yapı</span></button>' : '') +
+        (structures ? '<button class="source-stat-badge source-stat-badge--structures" data-saved-items-scope="' + safeScope + '" data-saved-items="structures" data-id="' + id + '" type="button" title="Bu kaynaktan kaydedilen notları göster."><strong>' + structures + '</strong><span>Not</span></button>' : '') +
       '</div>';
     }
 
@@ -4403,16 +4436,16 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
       document.getElementById("sourceCollectionModal")?.remove();
       const isWords = collection === "words";
       const records = isWords ? savedWordsForDocument(documentInfo) : importantStructuresForDocument(documentInfo);
-      const title = isWords ? "Kaydedilen Kelimeler" : "Önemli Yapılar";
+      const title = isWords ? "Kaydedilen Kelimeler" : "Notlar";
       const subtitle = records.length ? "Bu kaynakta eklediğin " + records.length + " kayıt" : "Bu kaynakta henüz kayıt yok";
       const items = records.length
         ? records.map((record, index) => {
           const question = isWords
             ? questionBank.find(item => String(item.id) === String(record.questionId || ""))
             : questionBank.find(item => String(item.id) === String(record.questionId || ""));
-          const text = isWords ? (record.word || "Kelime") : questionStructureLabel(record);
-          const detail = isWords ? (record.turkish || record.meaning || "Türkçe anlam eklenmedi") : questionStructureDetail(record);
-          const location = question ? "Soru " + (question.questionNumber || "-") + " · Çözümde aç" : "Kaynağa bağlı kayıt";
+          const text = isWords ? (record.word || "Kelime") : noteTitle(record);
+          const detail = isWords ? (record.turkish || record.meaning || "Türkçe anlam eklenmedi") : (record.meaning || noteReaderParts(record).meaning || notePreview(record) || "Açıklama eklenmedi");
+          const location = question ? "Soru " + (question.questionNumber || "-") + (isWords ? " · Çözümde aç" : " · Notu görüntüle") : "Kaynağa bağlı kayıt";
           if (isWords) return '<button class="article-collection-modal__item" data-source-collection-index="' + index + '" type="button">' +
             '<span class="article-collection-modal__item-content">' +
               '<span class="article-collection-modal__item-title">' + escapeHtml(text) + '</span>' +
@@ -4427,14 +4460,14 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
                 '<span class="article-collection-modal__item-meta">' + escapeHtml(location) + '</span>' +
               '</span>' +
             '</button>' +
-            '<button class="article-collection-modal__item-menu-toggle" data-source-structure-menu="' + index + '" type="button" aria-label="' + escapeHtml(text) + ' yapı işlemleri" aria-expanded="false">•••</button>' +
+            '<button class="article-collection-modal__item-menu-toggle" data-source-structure-menu="' + index + '" type="button" aria-label="' + escapeHtml(text) + ' not işlemleri" aria-expanded="false">•••</button>' +
             '<div class="article-collection-modal__item-menu" data-source-structure-menu-content="' + index + '" hidden>' +
               '<button data-source-structure-action="edit" data-source-structure-index="' + index + '" type="button">Düzenle</button>' +
               '<button data-source-structure-action="show" data-source-structure-index="' + index + '" type="button">Soruda Göster</button>' +
             '</div>' +
           '</article>';
         }).join("")
-        : '<p class="px-1 py-4 text-sm font-semibold" style="color: var(--text-secondary)">' + (isWords ? "Soru çözerken Kelime Defterine eklediğin kelimeler burada görünecek." : "Soru çözümünde eklediğin önemli yapı notları burada görünecek.") + "</p>";
+        : '<p class="px-1 py-4 text-sm font-semibold" style="color: var(--text-secondary)">' + (isWords ? "Soru çözerken Kelime Defterine eklediğin kelimeler burada görünecek." : "Soru çözümünde eklediğin notlar burada görünecek.") + "</p>";
       const modal = document.createElement("div");
       modal.id = "sourceCollectionModal";
       modal.className = "article-collection-modal";
@@ -4470,11 +4503,8 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
           openWordModal(record.word, { id: record.questionId || null }, null, { mode: "view", wordId: record.id });
           return;
         }
-        const question = questionBank.find(item => String(item.id) === String(record.questionId || ""));
-        if (question) {
-          close();
-          goToNoteSource(record);
-        }
+        close();
+        openQuickNoteDrawer({ note: record, onSaved: () => openSourceCardCollectionPopup(documentInfo, "structures") });
       }));
       document.body.append(modal);
       modal.querySelector("[data-close-source-collection-modal]")?.focus();
@@ -6017,17 +6047,17 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
       modal.className = "article-collection-modal";
       const words = savedWordsForReadForSpeedArticle(article);
       const importantContext = { sourceModule: "read_for_speed", sourceId: article.id, sourceTitle: article.title || "Read for Speed", rerender: () => renderReadForSpeedPage() };
-      const structures = importantStructureNotes(importantContext);
+      const structures = sourceNotes(importantContext);
       const render = tab => {
         const isWords = tab === "words", records = isWords ? words : structures;
         const items = records.length ? records.map((record, index) => {
-          const text = isWords ? (record.word || "Kelime") : (record.highlightedText || record.selectedText || "Önemli yapı");
-          const detail = isWords ? (record.turkish || record.meaning || "Türkçe anlam eklenmedi") : (record.meaning || "Anlam/not eklenmedi");
+          const text = isWords ? (record.word || "Kelime") : noteTitle(record);
+          const detail = isWords ? (record.turkish || record.meaning || "Türkçe anlam eklenmedi") : (record.meaning || noteReaderParts(record).meaning || notePreview(record) || "Açıklama eklenmedi");
           if (isWords) return '<button class="article-collection-modal__item" data-rfs-collection-index="' + index + '" type="button"><span class="article-collection-modal__item-content"><span class="article-collection-modal__item-title">' + escapeHtml(text) + '</span><span class="article-collection-modal__item-detail">' + escapeHtml(detail) + '</span><span class="article-collection-modal__item-meta">Kelime Defterinde görüntüle</span></span><span class="article-collection-modal__item-more" aria-hidden="true">•••</span></button>';
-          return '<article class="article-collection-modal__item"><button class="article-collection-modal__item-main" data-rfs-collection-index="' + index + '" type="button"><span class="article-collection-modal__item-content"><span class="article-collection-modal__item-title">' + escapeHtml(text) + '</span><span class="article-collection-modal__item-detail">' + escapeHtml(detail) + '</span><span class="article-collection-modal__item-meta">Metindeki yerine git</span></span></button><button class="article-collection-modal__item-menu-toggle" data-rfs-structure-menu="' + index + '" type="button" aria-label="' + escapeHtml(text) + ' yapı işlemleri" aria-expanded="false">•••</button><div class="article-collection-modal__item-menu" data-rfs-structure-menu-content="' + index + '" hidden><button data-rfs-structure-action="edit" data-rfs-structure-index="' + index + '" type="button">Düzenle</button><button data-rfs-structure-action="show" data-rfs-structure-index="' + index + '" type="button">Metinde Göster</button></div></article>';
-        }).join("") : '<p class="px-1 py-4 text-sm font-semibold" style="color:var(--text-secondary)">' + (isWords ? "Bu metinden Kelime Defterine eklediğin kelimeler burada görünecek." : "Bu metinden önemli yapı olarak kaydettiğin ifadeler burada görünecek.") + '</p>';
-        const addStructure = isWords ? '' : '<div class="article-collection-modal__add-row"><p>Metinden bir ifadeyi seçebilir veya yapıyı elle girebilirsin.</p><button class="article-collection-modal__add" data-rfs-add-structure type="button">+ Yapı Ekle</button></div>';
-        modal.innerHTML = '<section class="article-collection-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="rfsCollectionModalTitle"><header class="article-collection-modal__header"><div><p class="text-xs font-black uppercase tracking-wide text-blue-500">Read for Speed</p><h3 id="rfsCollectionModalTitle" class="mt-1 text-lg font-black">Kelime ve Yapılar</h3><p class="mt-1 text-sm font-semibold" style="color:var(--text-secondary)">' + (words.length + structures.length) + ' kayıt</p></div><button class="article-icon-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xl font-black" data-close-rfs-collection-modal type="button" aria-label="Pencereyi kapat">×</button></header><div class="article-collection-modal__tabs" role="tablist"><button class="article-collection-modal__tab" data-rfs-tab="words" role="tab" aria-selected="' + isWords + '">Kelimeler (' + words.length + ')</button><button class="article-collection-modal__tab" data-rfs-tab="structures" role="tab" aria-selected="' + !isWords + '">Önemli Yapılar (' + structures.length + ')</button></div>' + addStructure + '<div class="article-collection-modal__list">' + items + '</div></section>';
+          return '<article class="article-collection-modal__item"><button class="article-collection-modal__item-main" data-rfs-collection-index="' + index + '" type="button"><span class="article-collection-modal__item-content"><span class="article-collection-modal__item-title">' + escapeHtml(text) + '</span><span class="article-collection-modal__item-detail">' + escapeHtml(detail) + '</span><span class="article-collection-modal__item-meta">Notu görüntüle</span></span></button><button class="article-collection-modal__item-menu-toggle" data-rfs-structure-menu="' + index + '" type="button" aria-label="' + escapeHtml(text) + ' not işlemleri" aria-expanded="false">•••</button><div class="article-collection-modal__item-menu" data-rfs-structure-menu-content="' + index + '" hidden><button data-rfs-structure-action="edit" data-rfs-structure-index="' + index + '" type="button">Düzenle</button><button data-rfs-structure-action="show" data-rfs-structure-index="' + index + '" type="button">Metinde Göster</button></div></article>';
+        }).join("") : '<p class="px-1 py-4 text-sm font-semibold" style="color:var(--text-secondary)">' + (isWords ? "Bu metinden Kelime Defterine eklediğin kelimeler burada görünecek." : "Bu metne eklediğin notlar burada görünecek.") + '</p>';
+        const addStructure = isWords ? '' : '<div class="article-collection-modal__add-row"><p>Bu metne bağlı bir not ekleyebilirsin.</p><button class="article-collection-modal__add" data-rfs-add-structure type="button">+ Not Ekle</button></div>';
+        modal.innerHTML = '<section class="article-collection-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="rfsCollectionModalTitle"><header class="article-collection-modal__header"><div><p class="text-xs font-black uppercase tracking-wide text-blue-500">Read for Speed</p><h3 id="rfsCollectionModalTitle" class="mt-1 text-lg font-black">Kelime ve Notlar</h3><p class="mt-1 text-sm font-semibold" style="color:var(--text-secondary)">' + (words.length + structures.length) + ' kayıt</p></div><button class="article-icon-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xl font-black" data-close-rfs-collection-modal type="button" aria-label="Pencereyi kapat">×</button></header><div class="article-collection-modal__tabs" role="tablist"><button class="article-collection-modal__tab" data-rfs-tab="words" role="tab" aria-selected="' + isWords + '">Kelimeler (' + words.length + ')</button><button class="article-collection-modal__tab" data-rfs-tab="structures" role="tab" aria-selected="' + !isWords + '">Notlar (' + structures.length + ')</button></div>' + addStructure + '<div class="article-collection-modal__list">' + items + '</div></section>';
         modal.querySelector("[data-close-rfs-collection-modal]")?.addEventListener("click", close);
         modal.querySelectorAll("[data-rfs-tab]").forEach(button => button.addEventListener("click", () => render(button.dataset.rfsTab)));
         modal.querySelector("[data-rfs-add-structure]")?.addEventListener("click", () => { close(); openImportantStructureForm(importantContext); });
@@ -6047,7 +6077,7 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
         modal.querySelectorAll("[data-rfs-collection-index]").forEach(button => button.addEventListener("click", () => {
           const record = records[Number(button.dataset.rfsCollectionIndex)];
           if (isWords && record) { close(); openWordModal(record.word, null, null, { mode: "view", wordId: record.id }); }
-          if (!isWords && record) { close(); readForSpeedActiveArticle = article; readForSpeedMode = "reader"; renderReadForSpeedPage(); window.setTimeout(() => jumpToImportantStructure(record), 80); }
+          if (!isWords && record) { close(); openQuickNoteDrawer({ note: record, onSaved: () => renderReadForSpeedPage() }); }
         }));
       };
       const close = () => modal.remove();
@@ -6226,7 +6256,7 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
         const rawDifficulty = String(article.difficulty || "");
         const difficulty = ({ easy: "Kolay", medium: "Orta", hard: "Zor" })[rawDifficulty.toLowerCase()] || (["Kolay", "Orta", "Zor"].includes(rawDifficulty) ? rawDifficulty : "");
         const savedWordCount = savedWordsForReadForSpeedArticle(article).length;
-        const structureCount = importantStructureNotes({ sourceModule: "read_for_speed", sourceId: article.id }).length;
+        const structureCount = sourceNotes({ sourceModule: "read_for_speed", sourceId: article.id }).length;
         const completedActions = summary.status === "completed" ? `<button class="rfs-open" data-id="${escapeHtml(article.id)}" data-mode="review" aria-label="${escapeHtml(title)} çalışmasını gözden geçir">Gözden Geç</button><button class="rfs-retry-card rounded-xl border px-4 py-2 text-sm font-black" style="border-color:var(--border-color)" data-id="${escapeHtml(article.id)}">Tekrar Çöz</button>` : `<button class="rfs-open" data-id="${escapeHtml(article.id)}" aria-label="${escapeHtml(title)} çalışmasına ${summary.status === "new" ? "başla" : "devam et"}">${action}</button>`;
         return `<article class="read-for-speed-card ${summary.status === "completed" ? "is-completed" : ""}"><div class="flex items-start justify-between gap-3"><div class="flex flex-wrap gap-2"><span class="rfs-card-status rfs-status-new">READ FOR SPEED</span>${difficulty ? `<span class="rfs-card-status rfs-status-new">${difficulty}</span>` : ""}</div><span class="rfs-card-status ${statusClass}">${statusLabel}</span></div><h3 class="read-for-speed-card-title" title="${escapeHtml(article.title)}">${escapeHtml(title)}</h3><p class="rfs-card-detail"${summary.status === "completed" ? ` aria-label="${summary.correctCount} doğru, ${summary.incorrectCount} yanlış, yüzde ${summary.score} başarı"` : ""}>${details}</p>${SourceSavedItemsBadges({ sourceId: article.id, wordCount: savedWordCount, structureCount, scope: "rfs" })}<div class="rfs-card-progress-label"><span>ÇALIŞMA İLERLEMESİ</span><span>%${progressPercent}</span></div><div class="rfs-card-progress"><span class="${summary.status === "completed" ? "is-completed" : ""}" style="width:${progressPercent}%"></span></div><div class="rfs-card-actions">${completedActions}<button class="rfs-reset" data-id="${escapeHtml(article.id)}" aria-label="${escapeHtml(title)} metin işlemleri" aria-expanded="false">⋯</button></div></article>`;
       }).join("");
@@ -6620,10 +6650,10 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
           bindImportantStructures(importantContext, appArea.firstElementChild);
         }
         const collectionsButton = document.createElement("button");
-        const rfsWords = savedWordsForReadForSpeedArticle(article).length, rfsStructures = importantStructureNotes(importantContext).length;
+        const rfsWords = savedWordsForReadForSpeedArticle(article).length, rfsStructures = sourceNotes(importantContext).length;
         collectionsButton.id = "rfsCollections"; collectionsButton.className = "important-structures-button rounded-xl border px-3 py-2 text-sm font-black";
         const rfsCollectionTotal = rfsWords + rfsStructures;
-        collectionsButton.textContent = "Kelime ve Yapılar" + (rfsCollectionTotal ? " (" + rfsCollectionTotal + ")" : "");
+        collectionsButton.textContent = "Kelime ve Notlar" + (rfsCollectionTotal ? " (" + rfsCollectionTotal + ")" : "");
         collectionsButton.onclick = () => openReadForSpeedCardCollectionPopup(article);
         document.getElementById("rfsFontDownBtn")?.closest(".study-text-size-controls")?.before(collectionsButton);
         if (!progress.checked && article.pendingCheckConfirmation && readingBody) {
@@ -7695,6 +7725,17 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         return { total, correct, incorrect: total - correct, score: percentage(correct, total), questions };
       }
       const percentage = (count, total) => total ? Math.round(100 * count / total) : 0;
+      function libraryStats(entries) {
+        let correct = 0;
+        let incorrect = 0;
+        for (const entry of entries) {
+          const outcome = result(entry);
+          if (!outcome) continue;
+          correct += outcome.correct;
+          incorrect += outcome.incorrect;
+        }
+        return { correct, incorrect, score: percentage(correct, correct + incorrect) };
+      }
       function parseTxt(raw) {
         const text = raw.replace(/\r\n?/g, "\n");
         const questionPattern = /^[\t ]*(?:#{1,6}[\t ]*)?(?:\*\*)?(?:(?:Question|Soru)[\t ]+)?(10|[1-9])[\t ]*[.):][\t ]*(?:\*\*)?[\t ]*/gim;
@@ -7939,7 +7980,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         };
       }
       const template = "Başlık: Academic Reading\nSeviye: Advanced YDS\n\nMETİN:\nİngilizce okuma parçasının tamamı\n\nSORULAR:\n" + Array.from({ length: 10 }, (_, i) => i < 5 ? `${i + 1}. Statement about the passage.\nT) True\nF) False` : `${i + 1}. Question text?\nA) Option A\nB) Option B\nC) Option C\nD) Option D\nE) Option E`).join("\n\n");
-      return { parse, parseTxt, empty, validateLibrary, add, answer, toggleElimination, navigate, compareEntries, complete, restart, remove, result, merge, isParagraphWordAddition, optionKeys, optionLabel, formatLabel, percentage, regionText, highlight, createStore, template };
+      return { parse, parseTxt, empty, validateLibrary, add, answer, toggleElimination, navigate, compareEntries, complete, restart, remove, result, libraryStats, merge, isParagraphWordAddition, optionKeys, optionLabel, formatLabel, percentage, regionText, highlight, createStore, template };
     }
     // END SHARED PARAGRAPH LOCAL
 
@@ -8084,12 +8125,9 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     function paragraphContext(entry, region = null) {
       return { sourceModule: "paragraph_analysis", sourceId: paragraphSourceId(entry), sourceTitle: entry.content.topic, sourceRegion: region, questionNumber: region?.startsWith("question:") ? Number(region.split(":")[1]) : null, rerender: () => renderParagraphAnalysisPage() };
     }
-    function paragraphNotes(entry) { return notes.filter(note => note.sourceModule === "paragraph_analysis" && note.sourceId === paragraphSourceId(entry) && note.noteType !== "important_structure"); }
+    function paragraphNotes(entry) { return notes.filter(note => note.sourceModule === "paragraph_analysis" && note.sourceId === paragraphSourceId(entry)); }
     function paragraphSavedBadges(entry) {
-      const words = paragraphWords(entry).length, structures = importantStructureNotes(paragraphContext(entry)).length, count = paragraphNotes(entry).length;
-      const badges = SourceSavedItemsBadges({ sourceId: entry.external_id, wordCount: words, structureCount: structures, scope: "paragraph" });
-      const extra = count ? `<button class="source-stat-badge source-stat-badge--notes" data-paragraph-notes="${escapeHtml(entry.external_id)}" type="button"><strong>${count}</strong><span>Not</span></button>` : "";
-      return badges ? badges.replace(/<\/div>$/, extra + "</div>") : extra ? `<div class="source-saved-items">${extra}</div>` : "";
+      return SourceSavedItemsBadges({ sourceId: entry.external_id, wordCount: paragraphWords(entry).length, structureCount: paragraphNotes(entry).length, scope: "paragraph" });
     }
     function setParagraphFocusMode(enabled) {
       paragraphFocusMode = !!enabled;
@@ -8118,7 +8156,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     async function highlightParagraphSelection(entry, region, container) {
       const selection = window.getSelection();
       if (!selection || selection.isCollapsed || !selection.rangeCount || !container.contains(selection.anchorNode) || !container.contains(selection.focusNode)) return false;
-      const range = selection.getRangeAt(0), rect = range.getBoundingClientRect();
+      const range = selection.getRangeAt(0);
       const tokens = [...container.querySelectorAll(".word-token")].filter(token => range.intersectsNode(token));
       if (!tokens.length) return false;
       const start = Math.min(...tokens.map(token => Number(token.dataset.start))), end = Math.max(...tokens.map(token => Number(token.dataset.end)));
@@ -8128,13 +8166,6 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       paragraphSelectionUntil = Date.now() + 700;
       selection.removeAllRanges();
       await paragraphAct(() => paragraphStore.highlight(entry.external_id, region, start, end));
-      if (activeView === "paragraph-analysis" && paragraphState.activeId === entry.external_id && selected.text.length <= 120 && tokens.every(token => token.closest("[data-structure-paragraph]") === paragraph)) {
-        document.querySelector(".important-structure-selection")?.remove();
-        const bubble = document.createElement("button"); bubble.type = "button"; bubble.className = "important-structure-selection"; bubble.textContent = "Önemli Yapı Olarak Kaydet";
-        bubble.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - 240)) + "px"; bubble.style.top = Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - 50)) + "px";
-        bubble.onclick = () => { bubble.remove(); openImportantStructureForm(paragraphContext(entry, region), null, selected); };
-        document.body.append(bubble); window.setTimeout(() => bubble.remove(), 7000);
-      }
       return true;
     }
     function bindParagraphStudyText(entry) {
@@ -8180,10 +8211,6 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       }));
       document.getElementById("paFocus")?.addEventListener("click", () => { setParagraphFocusMode(!paragraphFocusMode); renderParagraphAnalysisPage(); });
       document.getElementById("paCollections")?.addEventListener("click", () => openParagraphCollection(entry));
-      document.getElementById("paAddStructure")?.addEventListener("click", () => {
-        const selected = paragraphLastSelection?.entryId === entry.external_id && paragraphLastSelection.text.length <= 120 ? paragraphLastSelection : null;
-        openImportantStructureForm(paragraphContext(entry, selected?.region || "passage"), null, selected);
-      });
       document.getElementById("paAddNote")?.addEventListener("click", () => openQuickNoteDrawer({ context: { sourceType: "reading", sourceModule: "paragraph_analysis", sourceId: paragraphSourceId(entry), sourceTitle: entry.content.topic, selectedText: paragraphLastSelection?.entryId === entry.external_id ? paragraphLastSelection.text : null, sourceRegion: paragraphLastSelection?.entryId === entry.external_id ? paragraphLastSelection.region : "passage", questionNumber: paragraphLastSelection?.entryId === entry.external_id && paragraphLastSelection.region.startsWith("question:") ? Number(paragraphLastSelection.region.split(":")[1]) : null }, onSaved: () => renderParagraphAnalysisPage() }));
       document.getElementById("paNotes")?.addEventListener("click", () => openParagraphNotes(entry));
     }
@@ -8373,8 +8400,8 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         const answered = Object.keys(progress.answers).length;
         const outcome = paragraphTools.result(entry), analysis = outcome?.questions.find(item => item.number === index);
         const toolButton = (id, text, extra = "") => `<button type="button" id="${id}" class="article-toolbar-btn flex h-10 items-center justify-center rounded-xl px-3 text-xs font-black"${extra}>${text}</button>`;
-        const savedCount = paragraphWords(entry).length + importantStructureNotes(paragraphContext(entry)).length;
-        body = `<header id="paragraphReaderToolbar" class="article-reader-toolbar pa-reader-toolbar" aria-label="Paragraf okuma araçları"><div class="article-toolbar-toprow">${toolButton("paBack", "← <span class=\"ml-1\">Listeye dön</span>", busy ? " disabled" : "")}<div class="article-reader-actions">${toolButton("paCollections", "Kelime ve Yapılar" + (savedCount ? " (" + savedCount + ")" : ""))}${TextSizeControls("paragraph")}<details id="paReaderMenu" class="pa-card-menu pa-reader-menu"><summary class="article-icon-btn flex h-10 w-10 items-center justify-center rounded-xl text-xl font-black" aria-label="Diğer işlemler" title="Diğer işlemler">⋯</summary><div class="pa-menu-panel pa-reader-menu-panel" role="menu">${paragraphButton("paAddStructure", "+ Yapı Ekle")}${paragraphButton("paAddNote", "Not Ekle")}${paragraphButton("paNotes", "Notlar (" + paragraphNotes(entry).length + ")")}${paragraphButton("paRestart", "Yeniden çöz", busy)}${paragraphButton("paNew", "Yeni Metin Ekle", busy)}</div></details>${isUltraFocusAvailable() ? toolButton("paUltra", "Ultra Odak", busy ? " disabled" : "") : ""}${toolButton("paFocus", paragraphFocusMode ? "Odaktan Çık" : "Odak Modu", ' aria-pressed="' + paragraphFocusMode + '"')}</div></div><div class="pa-reader-progress"><span>${answered}/${total} yanıtlandı</span><progress class="pa-progress" value="${answered}" max="${total}" aria-label="${answered}/${total} yanıtlandı"></progress></div></header>${paragraphCompletionHtml(entry, outcome)}<div class="pa-workspace"><section class="pa-card pa-passage-card"><h3 class="pa-passage-title" title="${escapeHtml(content.topic)}">${escapeHtml(content.topic)}</h3>${content.source_exam ? `<p class="pa-card-meta">${escapeHtml(content.source_exam)}</p>` : ""}<div class="pa-passage article-body" data-paragraph-region="passage" data-study-content lang="en" style="--study-content-font-size:${studyContentFontSize}px">${paragraphTextHtml(entry)}</div></section><section class="pa-card"><p>${escapeHtml(paragraphTools.formatLabel(content))}</p><nav class="pa-question-nav" aria-label="Paragraf soruları">${content.questions.map(item => `<button type="button" class="pa-btn${progress.answers[item.number] ? " pa-answered" : ""}${outcome ? outcome.questions.find(answer => answer.number === item.number)?.correct ? " pa-q-correct" : " pa-q-wrong" : ""}" data-paragraph-number="${item.number}" aria-label="Soru ${item.number}${progress.answers[item.number] ? ", yanıtlandı" : ""}"${index === item.number ? ' aria-current="step"' : ""}${busy ? " disabled" : ""}>${item.number}</button>`).join("")}</nav><fieldset class="pa-options" lang="en"><legend><span data-paragraph-region="question:${index}:stem">${paragraphTextHtml(entry, "question:" + index + ":stem")}</span></legend>${paragraphTools.optionKeys(question).map(key => `<label data-paragraph-eliminate="${key}" title="${progress.answers[index] === key ? "Seçili şık elenemez" : progress.eliminatedOptions?.[index]?.includes(key) ? "Sağ tık: elemeyi kaldır" : "Sağ tık: şıkkı ele"}" class="pa-option${progress.eliminatedOptions?.[index]?.includes(key) ? " is-eliminated" : ""}${progress.answers[index] === key ? " pa-option-selected" : ""}${analysis?.correct_option === key ? " pa-option-correct" : analysis && progress.answers[index] === key ? " pa-option-wrong" : ""}"><input type="radio" name="paragraph-answer" value="${key}" aria-label="${paragraphTools.optionLabel(key)} seçeneği${progress.eliminatedOptions?.[index]?.includes(key) ? ", elendi" : ""}" data-paragraph-option="${key}"${busy || progress.eliminatedOptions?.[index]?.includes(key) ? " disabled" : ""}${progress.answers[index] === key ? " checked" : ""}><strong>${key}</strong><span><span data-paragraph-region="question:${index}:${key}">${paragraphTextHtml(entry, "question:" + index + ":" + key)}</span>${analysis && (analysis.correct_option === key || progress.answers[index] === key) ? `<small class="pa-option-note">${analysis.correct_option === key ? "Doğru cevap" : "İşaretlediğin cevap"}</small>` : ""}</span></label>`).join("")}</fieldset><div class="pa-actions">${paragraphButton("paPrev", "Önceki", busy || position === 0)}${paragraphButton("paNext", "Sonraki", busy || position === total - 1)}</div>${!progress.completedAt ? `<p>Yanıtların otomatik kaydedilir.</p>${paragraphButton("paSubmit", "Çalışmayı Tamamla", busy || answered !== total, true)}` : "<p>Cevaplarını değiştirebilirsin. Değişiklikler otomatik kaydedilir.</p>"}${paragraphQuestionAnalysisHtml(analysis)}</section></div>${importantStructuresPanelHtml(paragraphContext(entry))}`;
+        const savedCount = paragraphWords(entry).length + paragraphNotes(entry).length;
+        body = `<header id="paragraphReaderToolbar" class="article-reader-toolbar pa-reader-toolbar" aria-label="Paragraf okuma araçları"><div class="article-toolbar-toprow">${toolButton("paBack", "← <span class=\"ml-1\">Listeye dön</span>", busy ? " disabled" : "")}<div class="article-reader-actions">${toolButton("paCollections", "Kelime ve Notlar" + (savedCount ? " (" + savedCount + ")" : ""))}${TextSizeControls("paragraph")}<details id="paReaderMenu" class="pa-card-menu pa-reader-menu"><summary class="article-icon-btn flex h-10 w-10 items-center justify-center rounded-xl text-xl font-black" aria-label="Diğer işlemler" title="Diğer işlemler">⋯</summary><div class="pa-menu-panel pa-reader-menu-panel" role="menu">${paragraphButton("paAddNote", "Not Ekle")}${paragraphButton("paNotes", "Notlar (" + paragraphNotes(entry).length + ")")}${paragraphButton("paRestart", "Yeniden çöz", busy)}${paragraphButton("paNew", "Yeni Metin Ekle", busy)}</div></details>${isUltraFocusAvailable() ? toolButton("paUltra", "Ultra Odak", busy ? " disabled" : "") : ""}${toolButton("paFocus", paragraphFocusMode ? "Odaktan Çık" : "Odak Modu", ' aria-pressed="' + paragraphFocusMode + '"')}</div></div><div class="pa-reader-progress"><span>${answered}/${total} yanıtlandı</span><progress class="pa-progress" value="${answered}" max="${total}" aria-label="${answered}/${total} yanıtlandı"></progress></div></header>${paragraphCompletionHtml(entry, outcome)}<div class="pa-workspace"><section class="pa-card pa-passage-card"><h3 class="pa-passage-title" title="${escapeHtml(content.topic)}">${escapeHtml(content.topic)}</h3>${content.source_exam ? `<p class="pa-card-meta">${escapeHtml(content.source_exam)}</p>` : ""}<div class="pa-passage article-body" data-paragraph-region="passage" data-study-content lang="en" style="--study-content-font-size:${studyContentFontSize}px">${paragraphTextHtml(entry)}</div></section><section class="pa-card"><p>${escapeHtml(paragraphTools.formatLabel(content))}</p><nav class="pa-question-nav" aria-label="Paragraf soruları">${content.questions.map(item => `<button type="button" class="pa-btn${progress.answers[item.number] ? " pa-answered" : ""}${outcome ? outcome.questions.find(answer => answer.number === item.number)?.correct ? " pa-q-correct" : " pa-q-wrong" : ""}" data-paragraph-number="${item.number}" aria-label="Soru ${item.number}${progress.answers[item.number] ? ", yanıtlandı" : ""}"${index === item.number ? ' aria-current="step"' : ""}${busy ? " disabled" : ""}>${item.number}</button>`).join("")}</nav><fieldset class="pa-options" lang="en"><legend><span data-paragraph-region="question:${index}:stem">${paragraphTextHtml(entry, "question:" + index + ":stem")}</span></legend>${paragraphTools.optionKeys(question).map(key => `<label data-paragraph-eliminate="${key}" title="${progress.answers[index] === key ? "Seçili şık elenemez" : progress.eliminatedOptions?.[index]?.includes(key) ? "Sağ tık: elemeyi kaldır" : "Sağ tık: şıkkı ele"}" class="pa-option${progress.eliminatedOptions?.[index]?.includes(key) ? " is-eliminated" : ""}${progress.answers[index] === key ? " pa-option-selected" : ""}${analysis?.correct_option === key ? " pa-option-correct" : analysis && progress.answers[index] === key ? " pa-option-wrong" : ""}"><input type="radio" name="paragraph-answer" value="${key}" aria-label="${paragraphTools.optionLabel(key)} seçeneği${progress.eliminatedOptions?.[index]?.includes(key) ? ", elendi" : ""}" data-paragraph-option="${key}"${busy || progress.eliminatedOptions?.[index]?.includes(key) ? " disabled" : ""}${progress.answers[index] === key ? " checked" : ""}><strong>${key}</strong><span><span data-paragraph-region="question:${index}:${key}">${paragraphTextHtml(entry, "question:" + index + ":" + key)}</span>${analysis && (analysis.correct_option === key || progress.answers[index] === key) ? `<small class="pa-option-note">${analysis.correct_option === key ? "Doğru cevap" : "İşaretlediğin cevap"}</small>` : ""}</span></label>`).join("")}</fieldset><div class="pa-actions">${paragraphButton("paPrev", "Önceki", busy || position === 0)}${paragraphButton("paNext", "Sonraki", busy || position === total - 1)}</div>${!progress.completedAt ? `<p>Yanıtların otomatik kaydedilir.</p>${paragraphButton("paSubmit", "Çalışmayı Tamamla", busy || answered !== total, true)}` : "<p>Cevaplarını değiştirebilirsin. Değişiklikler otomatik kaydedilir.</p>"}${paragraphQuestionAnalysisHtml(analysis)}</section></div>${importantStructuresPanelHtml(paragraphContext(entry))}`;
       } else {
         body = `<div class="pa-summary" aria-label="Okuma Parçaları özeti"><span class="pa-badge">${state.entries.length} çalışma</span><span class="pa-badge pa-summary-done">● ${state.entries.filter(item => paragraphEntryStatus(item) === "completed").length} tamamlandı</span><span class="pa-badge pa-summary-active">● ${state.entries.filter(item => paragraphEntryStatus(item) === "active").length} devam ediyor</span></div><div class="pa-filters"><input id="paSearch" aria-label="Metin ara" placeholder="Metin ara" value="${escapeHtml(state.query)}"><select id="paStatus" aria-label="Çalışma durumu"><option value="all">Çalışma durumu</option><option value="new">Yeni</option><option value="active">Devam ediyor</option><option value="completed">Tamamlandı</option></select><select id="paSort" aria-label="Sıralama"><option value="recent">Son eklenen</option><option value="az">Başlık A–Z</option><option value="studied">Son çalışılan</option></select></div><div id="paLibraryResults">${paragraphLibraryCardsHtml()}</div>`;
       }
@@ -8435,16 +8462,13 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         closeSentencePanel();
         closeArticleEditModal();
       }
-      if (view !== "yds" && view !== "exams") closeDocumentEditModal();
+      if (!QUESTION_SOURCE_MODULES.includes(view)) closeDocumentEditModal();
       if (view !== "solve") {
         setQuestionFocusMode(false);
       }
       updateViewButtons();
       if (view === "home") renderHomePage();
-      if (view === "yds") renderResourceHub("yds");
-      if (view === "eyds") renderResourceHub("eyds");
-      if (view === "yokdil") renderResourceHub("yokdil");
-      if (view === "exams") renderResourceHub("exams");
+      if (RESOURCE_HUB_VIEWS.includes(view)) renderResourceHub(view);
       if (view === "wrong") renderWrongQuestionsPage();
       if (view === "search") renderQuestionSearchPage();
       if (view === "solve") renderQuestion();
@@ -8473,12 +8497,14 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       if (documentCount) documentCount.textContent = documents.length;
       if (sidebarWordCount) sidebarWordCount.textContent = wordbook.length;
 
-      const ydsDocuments = documents.filter(item => (item.builtIn || (!item.builtIn && item.collection === "yds")));
-      const uploadedDocuments = documents.filter(item => !item.builtIn && item.collection !== "yds");
+      const sourceModules = QUESTION_SOURCE_MODULES.map(id => {
+        const { title, icon, items } = moduleMeta(id);
+        return { id, title, icon, count: items.length + " kaynak", items };
+      });
+      const solvingSourceModule = activeView === "solve" && solveMode === "document" ? questionSourceModule(activeDocument()) : null;
       const modules = [
         { id: "search", title: "Soru Bul", icon: "⌕", count: "Tüm kaynaklarda ara", items: [] },
-        { id: "yds", title: "Çıkmış Sorular", icon: "▤", count: ydsDocuments.length + " kaynak", items: ydsDocuments },
-        { id: "exams", title: "Denemeler", icon: "✎", count: uploadedDocuments.length + " kaynak", items: uploadedDocuments },
+        ...sourceModules,
         { id: "wrong", title: "Yanlış Sorular", icon: "↻", count: wrongQuestions().length + " soru", items: [] },
         { id: "paragraph-analysis", title: "Okuma Parçaları", icon: "¶", count: paragraphState.entries.length + " içerik", items: [] },
         { id: "read-for-speed", title: "Read for Speed", icon: "◴", count: readForSpeedArticles.length + " metin", items: [] },
@@ -8490,13 +8516,16 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       modules.forEach(module => {
         const wrapper = document.createElement("section");
         const expanded = openSectionId === module.id;
-        const activeDocumentCollection = activeDocument()?.collection;
-        const active = activeView === module.id || (module.id === "yds" && activeView === "solve" && solveMode === "document" && (activeDocument()?.builtIn || activeDocumentCollection === "yds")) || (module.id === "exams" && activeView === "solve" && solveMode === "document" && !activeDocument()?.builtIn && activeDocumentCollection !== "yds") || (module.id === "wrong" && activeView === "solve" && solveMode === "wrong") || (module.id === "words" && ["words", "study"].includes(activeView)) || (module.id === "articles" && activeView === "articles");
+        const isQuestionSourceModule = QUESTION_SOURCE_MODULES.includes(module.id);
+        const active = activeView === module.id || solvingSourceModule === module.id
+          || (activeView === "upload" && module.id === uploadTargetModule)
+          || (module.id === "wrong" && activeView === "solve" && solveMode === "wrong")
+          || (module.id === "words" && activeView === "study");
         const countMarker = module.id === "paragraph-analysis" ? " data-paragraph-count" : "";
         const countHtml = module.count === "Hazırlanıyor"
           ? '<span class="soon-badge mt-1">Yakında</span>'
           : '<span' + countMarker + ' class="mt-0.5 block text-xs font-bold text-slate-500">' + escapeHtml(module.count) + '</span>';
-        wrapper.className = "yds-module-card rounded-xl border transition " + (active ? "yds-module-active border-blue-200 bg-blue-50 shadow-sm" : "border-slate-200 bg-white hover:border-blue-100") + (active && ["yds", "exams"].includes(module.id) ? " yds-exams-active" : "");
+        wrapper.className = "yds-module-card rounded-xl border transition " + (active ? "yds-module-active border-blue-200 bg-blue-50 shadow-sm" : "border-slate-200 bg-white hover:border-blue-100") + (active && isQuestionSourceModule ? " yds-exams-active" : "");
         wrapper.innerHTML =
           '<div class="flex items-center gap-2 px-2 py-1">' +
             '<button class="yds-module-toggle module-open flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-white text-base font-black text-blue-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500" data-module="' + module.id + '" aria-expanded="' + expanded + '" aria-label="' + escapeHtml(module.title) + ' bölümünü aç/kapat">' + module.icon + '</button>' +
@@ -8505,7 +8534,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
               countHtml +
             '</button>' +
           '</div>' +
-          (expanded && module.id !== "words" && module.id !== "notes" && module.id !== "articles" && module.id !== "read-for-speed" && module.id !== "paragraph-analysis" && module.id !== "yds" && module.id !== "exams" && module.id !== "wrong" ? '<div class="mx-2 mb-2 space-y-1 rounded-xl border border-blue-100 bg-blue-50/70 p-2" data-module-items="' + module.id + '"></div>' : "");
+          (expanded && !isQuestionSourceModule && !["words", "notes", "articles", "read-for-speed", "paragraph-analysis", "wrong"].includes(module.id) ? '<div class="mx-2 mb-2 space-y-1 rounded-xl border border-blue-100 bg-blue-50/70 p-2" data-module-items="' + module.id + '"></div>' : "");
         categoryMenu.appendChild(wrapper);
         const itemsContainer = wrapper.querySelector("[data-module-items]");
         if (itemsContainer) renderModuleItems(itemsContainer, module);
@@ -8623,41 +8652,54 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       renderResults();
     }
 
+    function questionSourceModule(source) {
+      if (source?.builtIn || source?.collection === "yds") return "yds";
+      if (source?.collection === "question-bank") return "question-bank";
+      return "exams";
+    }
+
     function moduleMeta(moduleId) {
-      const builtInDocuments = documents.filter(item => item.builtIn);
-      const ydsDocuments = documents.filter(item => (item.builtIn || (!item.builtIn && item.collection === "yds")));
-      const uploadedDocuments = documents.filter(item => !item.builtIn && item.collection !== "yds");
       const map = {
         yds: {
           title: "Çıkmış Sorular",
+          icon: "▤",
+          uploadTitle: "Çıkmış YDS Soruları Ekle",
           description: "Hazır soru kaynaklarından birini seçip sırayla çözmeye başlayabilirsin.",
-          items: ydsDocuments,
           empty: "Henüz hazır YDS kaynağı yok.",
           primaryLabel: "+ Ekle",
         },
         eyds: {
           title: "Çıkmış e-YDS Soruları",
           description: "e-YDS kaynaklarını bu bölümde ayrı tutacağız.",
-          items: [],
           empty: "Henüz e-YDS kaynağı eklenmedi.",
           primaryLabel: "+ Ekle",
         },
         yokdil: {
           title: "Çıkmış YÖKDİL Soruları",
           description: "YÖKDİL kaynaklarını bu bölümde ayrı tutacağız.",
-          items: [],
           empty: "Henüz YÖKDİL kaynağı eklenmedi.",
           primaryLabel: "+ Ekle",
         },
         exams: {
           title: "Denemeler",
+          icon: "✎",
+          uploadTitle: "Deneme Ekle",
           description: "Dışarıdan yüklediğin deneme kaynakları burada listelenir.",
-          items: uploadedDocuments,
           empty: "Henüz deneme kaynağı eklenmedi.",
           primaryLabel: "+ Ekle",
         },
+        "question-bank": {
+          title: "Soru Bankası",
+          icon: "▣",
+          uploadTitle: "Soru Bankasına Kaynak Ekle",
+          sourceNameExample: "Kelime Bilgisi Testi",
+          description: "TXT veya Markdown olarak eklediğin soru kaynakları.",
+          empty: "Henüz soru bankası kaynağı eklenmedi.",
+          primaryLabel: "+ Ekle",
+        },
       };
-      return map[moduleId] || map.yds;
+      const id = RESOURCE_HUB_VIEWS.includes(moduleId) ? moduleId : "yds";
+      return { ...map[id], items: QUESTION_SOURCE_MODULES.includes(id) ? documents.filter(item => questionSourceModule(item) === id) : [] };
     }
 
     function dailyWordDifficulty(item) {
@@ -8734,7 +8776,9 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         '</div>' +
         '<div class="daily-word-carousel-stage">' +
           '<article class="daily-word-card min-w-0 w-full rounded-xl border border-slate-200 bg-slate-50"><div class="daily-word-card-content daily-word-content flex h-full min-w-0 flex-col justify-center">' +
-            '<h5 class="daily-word-title daily-word-term ' + titleSizeClass + ' font-extrabold tracking-tight text-slate-950">' + escapeHtml(item.word) + '</h5><p class="daily-word-meaning font-bold text-blue-700">' + escapeHtml(wordTurkish(item) || "") + '</p>' +
+            '<div class="daily-word-heading flex min-w-0 flex-wrap items-center gap-2"><h5 class="daily-word-title daily-word-term ' + titleSizeClass + ' font-extrabold tracking-tight text-slate-950">' + escapeHtml(item.word) + '</h5>' +
+              '<button id="editFocusWordBtn" data-word-id="' + escapeHtml(item.id) + '" type="button" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500" aria-label="Odak kelimesini düzenle" title="Kelimeyi düzenle"><span class="word-study-edit-icon" aria-hidden="true">✎</span></button></div>' +
+            '<p class="daily-word-meaning font-bold text-blue-700">' + escapeHtml(wordTurkish(item) || "") + '</p>' +
             (example ? '<div class="daily-word-example"><p class="text-[14px] font-bold leading-[1.5] text-slate-700">' + escapeHtml(example) + '</p>' + (item.contextTranslation ? '<p class="mt-1 text-xs font-semibold text-slate-500">' + escapeHtml(item.contextTranslation) + '</p>' : '') + '</div>' : '') +
             (synonymChips.length ? '<div class="daily-word-synonym-row"><span class="daily-word-synonym-label">Yakın anlamlılar</span>' + synonymChips.map(value => '<span class="daily-word-synonym-chip">' + escapeHtml(value) + '</span>').join("") + '</div>' : '') +
           '</div></article>' +
@@ -8744,6 +8788,11 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
 
     function bindDailyWordPanel() {
       document.getElementById("dailyWordGoToWordsBtn")?.addEventListener("click", () => setView("words"));
+      const editButton = document.getElementById("editFocusWordBtn");
+      editButton?.addEventListener("click", () => {
+        const item = wordbook.find(word => word.id === editButton.dataset.wordId);
+        if (item) openWordModal(item.word, null, null, { mode: "edit", wordId: item.id, pending: { focusWordEdit: true } });
+      });
       const change = direction => {
         const pool = dailyWordPool();
         if (!pool.wordIds.length) return;
@@ -9123,39 +9172,6 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       };
     }
 
-    function renderWeeklySummaryPanel() {
-      const summary = weeklySummary();
-      const dayLabels = ["P", "S", "Ç", "P", "C", "C", "P"];
-      const dots = Array.from({ length: 7 }, (_, index) => {
-        const today = new Date(todayKey() + "T12:00:00");
-        const day = today.getDay() || 7;
-        const date = new Date(today);
-        date.setDate(today.getDate() - day + 1 + index);
-        const key = localDateKey(date);
-        const activity = weeklyActivity.filter(item => item.date === key);
-        const words = activity.filter(item => item.category === "word").length;
-        const questions = activity.filter(item => item.category === "question").length;
-        const active = words + questions > 0;
-        const tooltip = formatTurkishDate(key) + (active ? ' · ' + words + ' çalışılan kelime · ' + questions + ' çözülen soru' : ' · çalışma yok');
-        return '<span class="grid justify-items-center gap-2 text-xs font-black text-slate-500" title="' + escapeHtml(tooltip) + '"><i class="h-2.5 w-2.5 rounded-full ring-4 ring-white dark:ring-slate-800 ' + (active ? "bg-blue-500" : "bg-slate-300") + '" aria-hidden="true"></i><b>' + dayLabels[index] + '</b></span>';
-      }).join("");
-      const cards = [
-        ["Çalışılan kelime", summary.words],
-        ["Çözülen soru", summary.questions],
-        ["Okunan metin", summary.readings],
-        ["Aktif gün", summary.activeDays],
-      ];
-      return '<section class="home-weekly-panel rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">' +
-        '<div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">' +
-          '<div><p class="text-xs font-black uppercase tracking-wide text-blue-500">Bu Hafta</p></div>' +
-          '<div class="grid grid-cols-7 gap-2" aria-label="Bu haftaki çalışma günleri">' + dots + '</div>' +
-        '</div>' +
-        '<div class="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-2">' + cards.map(([label, value]) =>
-          '<div class="rounded-xl bg-slate-50 p-3"><p class="text-xs font-bold text-slate-500">' + label + '</p><p class="mt-1 text-xl font-black text-slate-950">' + value + '</p></div>'
-        ).join("") + '</div>' +
-      '</section>';
-    }
-
     function openDailyReadingPicker() {
       document.getElementById("dailyReadingPicker")?.remove();
       const trigger = document.activeElement;
@@ -9294,7 +9310,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
             renderDailyWrongReviewPanel() +
             renderHomeActionPanel() +
           '</div>' +
-          '<div class="home-dashboard-secondary grid gap-3 self-start xl:sticky xl:top-4">' + renderWeeklySummaryPanel() + renderDailyWordPanel() + renderRecentWordsPanel() + '</div>' +
+          '<div class="home-dashboard-secondary grid gap-3 self-start xl:sticky xl:top-4">' + renderDailyWordPanel() + renderRecentWordsPanel() + '</div>' +
         '</div>';
       bindDailyTasksPanel();
       bindDailyWrongReviewPanel();
@@ -9382,7 +9398,10 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         });
       });
       bindDeleteUploadedPdfButtons();
-      document.getElementById("hubAddBtn").addEventListener("click", () => { uploadTargetModule = moduleId === "yds" ? "yds" : "exams"; setView("upload"); });
+      document.getElementById("hubAddBtn").addEventListener("click", () => {
+        uploadTargetModule = QUESTION_SOURCE_MODULES.includes(moduleId) ? moduleId : "exams";
+        setView("upload");
+      });
     }
 
     function renderWrongQuestionsPage() {
@@ -9433,6 +9452,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
 
     function sourceType(source) {
+      if (!source?.builtIn && source?.collection === "question-bank") return "questionBank";
       return source?.builtIn || source?.collection === "yds" ? "exitQuestion" : "mockExam";
     }
 
@@ -10875,7 +10895,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     function deleteUploadedPdf(documentId) {
       const doc = (uploadedBank.documents || []).find(item => item.id === documentId);
       if (!doc) return;
-      const confirmed = window.confirm('"' + doc.title + '" PDF kaydını ve içe aktarılan sorularını silmek istiyor musun?');
+      const confirmed = window.confirm('"' + doc.title + '" kaynağını ve içe aktarılan sorularını silmek istiyor musun?');
       if (!confirmed) return;
       uploadedBank.documents = (uploadedBank.documents || []).filter(item => item.id !== documentId);
       uploadedBank.questions = (uploadedBank.questions || []).filter(question => question.documentId !== documentId);
@@ -10892,7 +10912,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       if (activeView === "solve") renderQuestion();
       if (activeView === "upload") renderUploadPage();
       if (activeView === "articles") renderArticlesPage();
-      if (["yds", "eyds", "yokdil", "exams"].includes(activeView)) renderResourceHub(activeView);
+      if (RESOURCE_HUB_VIEWS.includes(activeView)) renderResourceHub(activeView);
     }
 
     function wordLearningProgress(item) {
@@ -11080,10 +11100,8 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
 
     function renderStats() {
       appArea.classList.toggle("reading-responsive-area", ["paragraph-analysis", "read-for-speed", "articles"].includes(activeView));
+      appArea.classList.toggle("word-study-responsive-area", activeView === "study");
       document.querySelectorAll("[data-paragraph-count]").forEach(label => { label.textContent = paragraphState.entries.length + " içerik"; });
-      const overallStats = overallQuestionSummary();
-      const total = overallStats.correct + overallStats.wrong;
-      const rate = total === 0 ? 0 : Math.round((overallStats.correct / total) * 100);
       if (sidebarWordCount) sidebarWordCount.textContent = wordbook.length;
       if (activeView === "home") bankInfo.textContent = "Bugünkü çalışma planın";
       else if (activeView === "words") bankInfo.textContent = wordbook.length + " kayıtlı kelime";
@@ -11097,22 +11115,25 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         const summaries = readForSpeedArticles.map(readForSpeedArticleSummary);
         const totalChoices = summaries.reduce((sum, item) => sum + item.questionCount, 0);
         const completed = summaries.filter(item => item.completed);
-        const correct = completed.reduce((sum, item) => sum + item.correctCount, 0);
-        const wrong = completed.reduce((sum, item) => sum + item.incorrectCount, 0);
-        const rate = correct + wrong ? Math.round(correct / (correct + wrong) * 100) : 0;
         bankInfo.textContent = `${summaries.length} metin · ${totalChoices} seçim · ${completed.length} tamamlandı`;
-        headerStats.className = "grid grid-cols-3 gap-2 rounded-xl bg-slate-50/70 p-1";
-        headerStats.innerHTML = statCard("Doğru", correct, "green") + statCard("Yanlış", wrong, "red") + statCard("Başarı", "%" + rate, "blue");
       }
       else if (activeView === "notes") bankInfo.textContent = notes.length + " not";
-      else if (["yds", "eyds", "yokdil", "exams"].includes(activeView)) bankInfo.textContent = moduleMeta(activeView).description;
+      else if (RESOURCE_HUB_VIEWS.includes(activeView)) bankInfo.textContent = moduleMeta(activeView).description;
       else bankInfo.textContent = documents.length + " bölüm · " + questionBank.length + " soru · " + wordbook.length + " kelime kartı";
-      if (activeView === "home") {
+      if (activeView === "paragraph-analysis") {
+        const { correct, incorrect, score } = paragraphTools.libraryStats(paragraphState.entries);
         headerStats.className = "grid grid-cols-3 gap-2 rounded-xl bg-slate-50/70 p-1";
         headerStats.innerHTML =
-          statCard("Toplam Doğru", overallStats.correct, "green") +
-          statCard("Toplam Yanlış", overallStats.wrong, "red") +
-          statCard("Başarı", "%" + rate, "blue");
+          statCard("Toplam Doğru", correct, "green") +
+          statCard("Toplam Yanlış", incorrect, "red") +
+          statCard("Başarı", "%" + score, "blue");
+      } else if (QUESTION_SOURCE_MODULES.includes(activeView)) {
+        const summary = questionModuleSummary(activeView);
+        headerStats.className = "grid grid-cols-3 gap-2 rounded-xl bg-slate-50/70 p-1";
+        headerStats.innerHTML =
+          statCard("Toplam Doğru", summary.correct, "green") +
+          statCard("Toplam Yanlış", summary.wrong, "red") +
+          statCard("Başarı", "%" + summary.score.toLocaleString("tr-TR"), "blue");
       } else if (["words", "study"].includes(activeView)) {
         const wordSummary = wordStats();
         headerStats.className = "grid grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm sm:grid-cols-4";
@@ -11125,8 +11146,15 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         headerStats.className = "hidden";
         headerStats.innerHTML = "";
       } else if (activeView === "read-for-speed") {
-        headerStats.className = "hidden";
-        headerStats.innerHTML = "";
+        const completed = readForSpeedArticles.map(readForSpeedArticleSummary).filter(item => item.completed);
+        const correct = completed.reduce((sum, item) => sum + item.correctCount, 0);
+        const wrong = completed.reduce((sum, item) => sum + item.incorrectCount, 0);
+        const score = getSourceScore({ correct, solved: correct + wrong });
+        headerStats.className = "grid grid-cols-3 gap-2 rounded-xl bg-slate-50/70 p-1";
+        headerStats.innerHTML =
+          statCard("Toplam Doğru", correct, "green") +
+          statCard("Toplam Yanlış", wrong, "red") +
+          statCard("Başarı", "%" + score.toLocaleString("tr-TR"), "blue");
       } else {
         headerStats.className = "hidden";
         headerStats.innerHTML = "";
@@ -11978,7 +12006,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
           setView("wrong");
           return;
         }
-        setView(activeDocument()?.builtIn || activeDocument()?.collection === "yds" ? "yds" : "exams");
+        setView(questionSourceModule(activeDocument()));
       });
       document.querySelectorAll(".question-group-note").forEach(button => button.addEventListener("click", () => {
         const item = questionForReaderElement(button, question);
@@ -12170,6 +12198,8 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
 
     function closeWordModal() {
+      const studyEdit = pendingWord?.studyEdit;
+      const focusWordEdit = pendingWord?.focusWordEdit;
       wordModal.classList.add("hidden");
       wordModal.classList.remove("flex");
       pendingWord = null;
@@ -12180,6 +12210,8 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       meaningInput.value = "";
       exampleInput.value = "";
       collocationInput.value = "";
+      if (studyEdit) document.getElementById("editStudyWordBtn")?.focus({ preventScroll: true });
+      if (focusWordEdit) document.getElementById("editFocusWordBtn")?.focus({ preventScroll: true });
     }
 
     function saveWord() {
@@ -12191,6 +12223,11 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       const example = exampleInput.value.trim();
       const collocations = collocationInput.value.trim();
       if (!word) return;
+      if (pending?.studyEdit && !turkish) {
+        showToast("Kelimeyi çalışabilmek için Türkçe karşılığını gir.");
+        turkishInput.focus();
+        return;
+      }
       const selectedIndex = selectedWordId ? wordbook.findIndex(item => item.id === selectedWordId) : -1;
       const duplicate = wordbook.find(item => item.id !== selectedWordId && normalizeLookup(item.word) === normalizeLookup(word));
       if (wordModalMode === "create" && duplicate) {
@@ -12198,8 +12235,12 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         openWordModal(duplicate.word, null, null, { mode: "view", wordId: duplicate.id });
         return;
       }
-      if (wordModalMode === "edit" && duplicate) {
+      if (editing && duplicate) {
         showToast("Bu kelime zaten Kelime Defterinde bulunuyor.");
+        if (pending?.studyEdit) {
+          wordInput.focus();
+          return;
+        }
         openWordModal(duplicate.word, null, null, { mode: "view", wordId: duplicate.id });
         return;
       }
@@ -12268,8 +12309,15 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       renderStats();
       showToast(editing ? "Kelime güncellendi." : "Kelime defterine eklendi.");
       if (activeView === "words") renderWordbook();
-      if (activeView === "study") renderWordStudy();
+      if (activeView === "study") {
+        renderWordStudy();
+        if (pending?.studyEdit) document.getElementById("editStudyWordBtn")?.focus({ preventScroll: true });
+      }
       if (activeView === "paragraph-analysis") renderParagraphAnalysisPage();
+      if (activeView === "home" && pending?.focusWordEdit) {
+        renderHomePage();
+        document.getElementById("editFocusWordBtn")?.focus({ preventScroll: true });
+      }
     }
 
     function wordTurkish(item) {
@@ -12479,6 +12527,10 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     let importantStructureActiveId = null;
     let pendingImportantStructureId = null;
 
+    function sourceNotes(context) {
+      return notes.filter(note => (note.sourceModule === context.sourceModule || (context.sourceModule === "reading_center" && note.sourceType === "reading" && !note.sourceModule)) && String(note.sourceId || "") === String(context.sourceId || "") && (!context.sourceRegion || (note.sourceRegion || "passage") === context.sourceRegion));
+    }
+
     function importantStructureNotes(context) {
       return notes.filter(note => note.noteType === "important_structure" && note.sourceModule === context.sourceModule && String(note.sourceId || "") === String(context.sourceId || "") && (!context.sourceRegion || (note.sourceRegion || "passage") === context.sourceRegion));
     }
@@ -12498,31 +12550,27 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
 
     function importantStructuresPanelHtml(context) {
-      const records = importantStructureNotes(context);
+      const records = sourceNotes(context);
       if (!importantStructuresPanelOpen) return "";
-      const cards = records.length ? records.map(note => '<article class="important-structure-card' + (importantStructureActiveId === note.id ? ' is-active' : '') + '" data-important-card="' + escapeHtml(note.id) + '"><div class="flex items-start justify-between gap-2"><button class="important-structure-jump text-left" data-important-jump="' + escapeHtml(note.id) + '"><div class="important-structure-text">' + escapeHtml(note.highlightedText || "") + '</div><div class="important-structure-meaning">' + escapeHtml(note.meaning || "") + '</div></button><button class="important-structure-menu-toggle text-lg font-black" data-important-menu="' + escapeHtml(note.id) + '" aria-label="İşlemler">…</button></div><div class="important-structure-menu hidden mt-2 border-t pt-2 text-sm" style="border-color:var(--border-color)" data-important-menu-content="' + escapeHtml(note.id) + '"><button data-important-action="edit" data-important-id="' + escapeHtml(note.id) + '">Düzenle</button><button data-important-action="jump" data-important-id="' + escapeHtml(note.id) + '">Metinde Göster</button><button data-important-action="delete" data-important-id="' + escapeHtml(note.id) + '" class="text-red-600">Sil</button></div></article>').join("") : '<div class="py-6 text-sm leading-6" style="color:var(--text-secondary)">Bu makaleye henüz önemli yapı eklenmedi.<br><br>Metinden bir ifade seçerek veya “Yeni Yapı” butonuyla ekleyebilirsin.</div>';
-      return '<aside id="important-structures-drawer" class="important-structures-panel" aria-label="Önemli Yapılar" tabindex="-1"><div class="important-panel-header"><div><p class="text-xs font-black uppercase tracking-wide text-blue-500">Önemli Yapılar</p><p class="mt-1 text-sm font-semibold" style="color:var(--text-secondary)">Bu makalede ' + records.length + ' kayıt</p></div><div class="important-panel-header-actions"><button class="important-structure-new important-structure-add" aria-label="Yeni önemli yapı ekle">+ Ekle</button><button class="important-structures-close text-xl font-black" aria-label="Kapat">×</button></div></div><div class="important-structures-list">' + cards + '</div></aside>';
+      const cards = records.length ? records.map(note => '<article class="important-structure-card' + (importantStructureActiveId === note.id ? ' is-active' : '') + '" data-important-card="' + escapeHtml(note.id) + '"><div class="flex items-start justify-between gap-2"><button class="important-structure-jump text-left" data-important-jump="' + escapeHtml(note.id) + '"><div class="important-structure-text">' + escapeHtml(noteTitle(note)) + '</div><div class="important-structure-meaning">' + escapeHtml(note.meaning || noteReaderParts(note).meaning || notePreview(note)) + '</div></button><button class="important-structure-menu-toggle text-lg font-black" data-important-menu="' + escapeHtml(note.id) + '" aria-label="İşlemler">…</button></div><div class="important-structure-menu hidden mt-2 border-t pt-2 text-sm" style="border-color:var(--border-color)" data-important-menu-content="' + escapeHtml(note.id) + '"><button data-important-action="edit" data-important-id="' + escapeHtml(note.id) + '">Düzenle</button><button data-important-action="jump" data-important-id="' + escapeHtml(note.id) + '">Metinde Göster</button><button data-important-action="delete" data-important-id="' + escapeHtml(note.id) + '" class="text-red-600">Sil</button></div></article>').join("") : '<div class="py-6 text-sm leading-6" style="color:var(--text-secondary)">Bu metne henüz not eklenmedi.<br><br>Not Ekle ile yeni bir not oluşturabilirsin.</div>';
+      return '<aside id="important-structures-drawer" class="important-structures-panel" aria-label="Notlar" tabindex="-1"><div class="important-panel-header"><div><p class="text-xs font-black uppercase tracking-wide text-blue-500">Notlar</p><p class="mt-1 text-sm font-semibold" style="color:var(--text-secondary)">Bu makalede ' + records.length + ' kayıt</p></div><div class="important-panel-header-actions"><button class="important-structure-new important-structure-add" aria-label="Yeni not ekle">+ Ekle</button><button class="important-structures-close text-xl font-black" aria-label="Kapat">×</button></div></div><div class="important-structures-list">' + cards + '</div></aside>';
     }
 
     function openImportantStructureForm(context, note = null, selection = null) {
       document.querySelector(".important-structure-modal")?.remove();
-      const overlay = document.createElement("div");
-      overlay.className = "important-structure-modal";
-      overlay.innerHTML = '<form><div class="flex items-center justify-between gap-3"><h3 class="text-lg font-black">' + (note ? 'Yapıyı Düzenle' : 'Önemli Yapı') + '</h3><button type="button" data-important-cancel class="text-xl font-black">×</button></div><label class="mt-4 block text-sm font-black">Önemli Yapı<input name="text" maxlength="120" required class="mt-1 w-full rounded-xl border px-3 py-2" style="border-color:var(--border-color);background:var(--bg-surface-secondary);color:var(--text-primary)" value="' + escapeHtml(note?.highlightedText || selection?.text || '') + '"></label><label class="mt-3 block text-sm font-black">Türkçe Anlamı<input name="meaning" maxlength="280" required class="mt-1 w-full rounded-xl border px-3 py-2" style="border-color:var(--border-color);background:var(--bg-surface-secondary);color:var(--text-primary)" value="' + escapeHtml(note?.meaning || '') + '"></label><div class="mt-5 flex justify-end gap-2"><button type="button" data-important-cancel class="rounded-xl border px-3 py-2 text-sm font-black" style="border-color:var(--border-color)">İptal</button><button class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-black text-white">Kaydet</button></div></form>';
-      document.body.append(overlay);
-      overlay.querySelectorAll("[data-important-cancel]").forEach(button => button.onclick = () => overlay.remove());
-      overlay.querySelector("form").addEventListener("submit", event => {
-        event.preventDefault();
-        const form = new FormData(event.currentTarget);
-        const highlightedText = String(form.get("text") || "").trim();
-        const meaning = String(form.get("meaning") || "").trim();
-        if (!highlightedText || highlightedText.length > 120 || !meaning || meaning.length > 280) return;
-        const now = new Date().toISOString();
-        const record = normalizeNote({ ...(note || {}), id: note?.id || createNoteId(), noteType: "important_structure", content: highlightedText + "\n" + meaning, highlightedText, meaning, selectedText: highlightedText, sourceType: "reading", sourceModule: context.sourceModule, sourceId: context.sourceId, sourceTitle: context.sourceTitle, sourceRegion: context.sourceRegion || note?.sourceRegion || "passage", questionNumber: context.questionNumber || note?.questionNumber || null, paragraphIndex: selection?.paragraphIndex ?? note?.paragraphIndex, startOffset: selection?.startOffset ?? note?.startOffset, endOffset: selection?.endOffset ?? note?.endOffset, occurrenceIndex: selection?.occurrenceIndex ?? note?.occurrenceIndex, contextText: selection?.contextText ?? note?.contextText, createdAt: note?.createdAt || now, updatedAt: now });
-        notes = note ? notes.map(item => item.id === note.id ? record : item) : [record, ...notes];
-        importantStructureActiveId = record.id; saveNotes(); queueSupabaseAutoBackup(); overlay.remove(); context.rerender();
+      openQuickNoteDrawer({
+        note,
+        mode: "edit",
+        context: {
+          sourceType: "reading", sourceModule: context.sourceModule, sourceId: context.sourceId, sourceTitle: context.sourceTitle,
+          noteType: selection ? "important_structure" : "note",
+          sourceRegion: context.sourceRegion || "passage", questionNumber: context.questionNumber || null,
+          selectedText: selection?.text || null,
+          paragraphIndex: selection?.paragraphIndex, startOffset: selection?.startOffset, endOffset: selection?.endOffset,
+          occurrenceIndex: selection?.occurrenceIndex, contextText: selection?.contextText,
+        },
+        onSaved: record => { importantStructureActiveId = record.id; context.rerender?.(); },
       });
-      overlay.querySelector("input[name=text]")?.focus();
     }
 
     function jumpToImportantStructure(note) {
@@ -12574,7 +12622,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         const before = range.cloneRange(); before.selectNodeContents(paragraph); before.setEnd(range.startContainer, range.startOffset);
         const startOffset = before.toString().length; const endOffset = startOffset + text.length;
         const old = document.querySelector(".important-structure-selection"); old?.remove();
-        const bubble = document.createElement("button"); bubble.className = "important-structure-selection"; bubble.textContent = "Önemli Yapı Olarak Kaydet"; const rect = range.getBoundingClientRect(); bubble.style.left = Math.max(8, rect.left) + "px"; bubble.style.top = Math.max(8, rect.bottom + 8) + "px";
+        const bubble = document.createElement("button"); bubble.className = "important-structure-selection"; bubble.textContent = "Not Ekle"; const rect = range.getBoundingClientRect(); bubble.style.left = Math.max(8, rect.left) + "px"; bubble.style.top = Math.max(8, rect.bottom + 8) + "px";
         bubble.onclick = () => { bubble.remove(); openImportantStructureForm(context, null, { text, paragraphIndex: Number(paragraph.dataset.structureParagraph), startOffset, endOffset, occurrenceIndex: 0, contextText: paragraph.textContent.slice(Math.max(0, startOffset - 45), Math.min(paragraph.textContent.length, endOffset + 45)) }); window.getSelection()?.removeAllRanges(); };
         document.body.append(bubble); setTimeout(() => bubble.isConnected && bubble.remove(), 7000);
       });
@@ -13516,6 +13564,11 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       else if (wordStudyMode === "quiz") renderWordQuiz(words);
       else if (wordStudyIndex >= words.length) renderWordSessionComplete(words);
       else renderWordCards(words);
+
+      const item = words[wordStudyIndex];
+      document.getElementById("editStudyWordBtn")?.addEventListener("click", () => {
+        openWordModal(item.word, null, null, { mode: "edit", wordId: item.id, pending: { studyEdit: true } });
+      });
     }
 
     function renderWordSessionComplete(words) {
@@ -13539,6 +13592,15 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       document.getElementById("backToWordsBtn").addEventListener("click", () => setView("words"));
     }
 
+    function wordStudyHeadingHtml(item) {
+      return '<div class="mt-2 flex flex-wrap items-center gap-2">' +
+        '<h4 class="min-w-0 break-words text-4xl font-black leading-tight text-slate-950">' + escapeHtml(item.word) + '</h4>' +
+        '<button id="editStudyWordBtn" type="button" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500" aria-label="Kelimeyi düzenle" title="Kelimeyi düzenle">' +
+          '<span class="word-study-edit-icon" aria-hidden="true">✎</span>' +
+        '</button>' +
+      '</div>';
+    }
+
     function renderWordCards(words) {
       const item = words[wordStudyIndex];
       const studyArea = document.getElementById("studyArea");
@@ -13547,10 +13609,10 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       const isLast = wordStudyIndex === words.length - 1;
       studyArea.innerHTML =
         '<section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">' +
-          '<div class="grid gap-2 lg:grid-cols-[minmax(240px,.55fr)_1fr] lg:items-start">' +
+          '<div class="word-card-layout grid gap-2 lg:grid-cols-[minmax(240px,.55fr)_1fr] lg:items-start">' +
             '<div>' +
               '<p class="text-xs font-black uppercase tracking-wider text-slate-500">Kelime</p>' +
-              '<h4 class="mt-2 text-4xl font-black leading-tight text-slate-950">' + escapeHtml(item.word) + '</h4>' +
+              wordStudyHeadingHtml(item) +
               '<p class="mt-2 text-sm font-semibold text-slate-500">' + escapeHtml(wordLearningCaption(item)) + '</p>' +
               '<p class="mt-3 text-sm font-semibold text-slate-500">Önce anlamı zihninde hatırla, sonra cevabı aç.</p>' +
               (!wordCardRevealed
@@ -13680,12 +13742,12 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
 
     function wordQuizDetailsHtml(item) {
-      return '<section class="word-quiz-details mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5" aria-label="Kelime detayları">' +
+      return '<section class="word-quiz-details rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5" aria-label="Kelime detayları">' +
         '<div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">' +
           '<div><p class="text-xs font-black uppercase tracking-wide text-blue-600">Cevap sonrası tekrar</p><h5 class="mt-1 text-lg font-black text-slate-950">Kelime Detayları</h5></div>' +
           '<p class="text-sm font-bold text-slate-500">' + escapeHtml(item.word || "") + '</p>' +
         '</div>' +
-        '<div class="mt-4 grid gap-3 md:grid-cols-[minmax(240px,0.45fr)_minmax(0,1fr)]">' +
+        '<div class="word-quiz-detail-grid mt-4 grid gap-3 md:grid-cols-[minmax(240px,0.45fr)_minmax(0,1fr)]">' +
           wordQuizDetailCard("Yakın Anlam", wordMeaningNote(item)) +
           wordQuizDetailCard("Örnek Cümle", wordExample(item)) +
           wordQuizDetailCard("COLLOCATION", wordCollocations(item), true) +
@@ -13708,12 +13770,14 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       const selectedCorrect = wordQuizQuestion.checked && wordQuizQuestion.selectedId === target.id;
       const isLast = wordStudyIndex === words.length - 1;
       studyArea.innerHTML =
+        '<div class="word-quiz-layout' + (wordQuizQuestion.checked ? ' is-answered' : '') + '">' +
         '<article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:p-5">' +
           '<p class="text-sm font-bold text-slate-500">Bu kelimenin Türkçesi hangisidir?</p>' +
-          '<h4 class="mt-2 text-4xl font-black text-slate-950">' + escapeHtml(target.word) + '</h4>' +
+          wordStudyHeadingHtml(target) +
           '<p class="mt-2 text-sm font-semibold text-slate-500">' + escapeHtml(wordLearningCaption(target)) + '</p>' +
           '<div class="mt-5 grid gap-3">' +
             wordQuizQuestion.choices.map((choice, index) => {
+              const label = wordTurkish(wordbook.find(item => item.id === choice.id)) || choice.label;
               const isCorrect = choice.id === target.id;
               const isSelected = choice.id === wordQuizQuestion.selectedId;
               const stateClass = !wordQuizQuestion.checked
@@ -13726,7 +13790,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
               const stateIcon = wordQuizQuestion.checked && isCorrect ? "✓" : wordQuizQuestion.checked && isSelected ? "×" : "";
               return '<button class="quiz-choice rounded-2xl border p-4 text-left text-base font-bold transition ' + stateClass + '" data-id="' + escapeHtml(choice.id) + '">' +
                 '<span class="mr-2 inline-flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-sm font-black text-blue-700">' + String.fromCharCode(65 + index) + '</span>' +
-                '<span>' + escapeHtml(choice.label) + '</span>' +
+                '<span>' + escapeHtml(label) + '</span>' +
                 (stateIcon ? '<span class="ml-3 inline-flex h-7 w-7 items-center justify-center rounded-full ' + (isCorrect ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white') + '">' + stateIcon + '</span>' : '') +
               '</button>';
             }).join("") +
@@ -13735,10 +13799,11 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
             ? '<div class="mt-4 flex items-center justify-between gap-3 rounded-xl border ' + (selectedCorrect ? 'border-emerald-300 bg-emerald-50 text-emerald-950' : 'border-red-300 bg-red-50 text-red-950') + ' px-4 py-3">' +
                 '<p class="text-base font-black">' + (selectedCorrect ? 'Doğru' : 'Yanlış') + '</p>' +
                 '<button id="nextQuizWordBtn" class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-200 hover:bg-blue-500">' + (isLast ? 'Oturumu Tamamla' : 'Sonraki') + '</button>' +
-              '</div>' +
-              wordQuizDetailsHtml(target)
+              '</div>'
             : '') +
-        '</article>';
+        '</article>' +
+        (wordQuizQuestion.checked ? wordQuizDetailsHtml(target) : '') +
+        '</div>';
 
       document.querySelectorAll(".quiz-choice").forEach(button => {
         button.addEventListener("click", () => {
@@ -13927,7 +13992,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
 
     function articleImportantStructures(article) {
-      return importantStructureNotes({ sourceModule: "reading_center", sourceId: article.id });
+      return sourceNotes({ sourceModule: "reading_center", sourceId: article.id });
     }
 
     function articleParagraphNumber(article, offset) {
@@ -13956,19 +14021,19 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         renderArticlesPage();
       };
       const importantContext = { sourceModule: article.sourceModule || "reading_center", sourceId: article.id, sourceTitle: articleDisplayTitle(article), rerender: openArticleInItsCollection };
-      const structures = importantStructureNotes(importantContext);
+      const structures = sourceNotes(importantContext);
       const render = tab => {
         const isWords = tab === "words", records = isWords ? words : structures;
         const items = records.length ? records.map((record, index) => {
-          const text = isWords ? savedEntryLabel(record) : record.highlightedText;
-          const detail = isWords ? (record.item.turkish || record.item.meaning || "Türkçe anlam eklenmedi") : (record.meaning || "Anlam/not eklenmedi");
+          const text = isWords ? savedEntryLabel(record) : noteTitle(record);
+          const detail = isWords ? (record.item.turkish || record.item.meaning || "Türkçe anlam eklenmedi") : (record.meaning || noteReaderParts(record).meaning || notePreview(record) || "Açıklama eklenmedi");
           const paragraph = isWords ? articleParagraphNumber(article, record.start) : (Number.isFinite(Number(record.paragraphIndex)) ? Number(record.paragraphIndex) + 1 : null);
-          const meta = (paragraph ? "Paragraf " + paragraph + " · " : "") + (isWords ? "Kelime Defterinde görüntüle" : "Metindeki yerine git");
+          const meta = (paragraph ? "Paragraf " + paragraph + " · " : "") + (isWords ? "Kelime Defterinde görüntüle" : "Notu görüntüle");
           if (isWords) return '<button class="article-collection-modal__item" data-collection-index="' + index + '" type="button"><span class="article-collection-modal__item-content"><span class="article-collection-modal__item-title">' + escapeHtml(text || "Kayıt") + '</span><span class="article-collection-modal__item-detail">' + escapeHtml(detail) + '</span><span class="article-collection-modal__item-meta">' + meta + '</span></span><span class="article-collection-modal__item-more" aria-hidden="true">•••</span></button>';
-          return '<article class="article-collection-modal__item"><button class="article-collection-modal__item-main" data-collection-index="' + index + '" type="button"><span class="article-collection-modal__item-content"><span class="article-collection-modal__item-title">' + escapeHtml(text || "Kayıt") + '</span><span class="article-collection-modal__item-detail">' + escapeHtml(detail) + '</span><span class="article-collection-modal__item-meta">' + meta + '</span></span></button><button class="article-collection-modal__item-menu-toggle" data-article-structure-menu="' + index + '" type="button" aria-label="' + escapeHtml(text || "Kayıt") + ' yapı işlemleri" aria-expanded="false">•••</button><div class="article-collection-modal__item-menu" data-article-structure-menu-content="' + index + '" hidden><button data-article-structure-action="edit" data-article-structure-index="' + index + '" type="button">Düzenle</button><button data-article-structure-action="show" data-article-structure-index="' + index + '" type="button">Metinde Göster</button></div></article>';
-        }).join("") : '<p class="px-1 py-4 text-sm font-semibold" style="color: var(--text-secondary)">' + (isWords ? "Metinden seçip kelime defterine eklediğin kelimeler burada görünecek." : "Metinden ifade seçip önemli yapı olarak kaydettiğin notlar burada görünecek.") + '</p>';
-        const addStructure = isWords ? '' : '<div class="article-collection-modal__add-row"><p>Metinden bir ifadeyi seçebilir veya yapıyı elle girebilirsin.</p><button class="article-collection-modal__add" data-article-add-structure type="button">+ Yapı Ekle</button></div>';
-        modal.innerHTML = '<section class="article-collection-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="articleCollectionModalTitle"><header class="article-collection-modal__header"><div><p class="text-xs font-black uppercase tracking-wide text-blue-500">Okuma Parçası</p><h3 id="articleCollectionModalTitle" class="mt-1 text-lg font-black">Kelime ve Yapılar</h3><p class="mt-1 text-sm font-semibold" style="color: var(--text-secondary)">' + (words.length + structures.length) + ' kayıt</p></div><button class="article-icon-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xl font-black" data-close-collection-modal type="button" aria-label="Pencereyi kapat">×</button></header><div class="article-collection-modal__tabs" role="tablist"><button class="article-collection-modal__tab" data-collection-tab="words" role="tab" aria-selected="' + isWords + '">Kelimeler (' + words.length + ')</button><button class="article-collection-modal__tab" data-collection-tab="structures" role="tab" aria-selected="' + !isWords + '">Önemli Yapılar (' + structures.length + ')</button></div>' + addStructure + '<div class="article-collection-modal__list">' + items + '</div></section>';
+          return '<article class="article-collection-modal__item"><button class="article-collection-modal__item-main" data-collection-index="' + index + '" type="button"><span class="article-collection-modal__item-content"><span class="article-collection-modal__item-title">' + escapeHtml(text || "Kayıt") + '</span><span class="article-collection-modal__item-detail">' + escapeHtml(detail) + '</span><span class="article-collection-modal__item-meta">' + meta + '</span></span></button><button class="article-collection-modal__item-menu-toggle" data-article-structure-menu="' + index + '" type="button" aria-label="' + escapeHtml(text || "Kayıt") + ' not işlemleri" aria-expanded="false">•••</button><div class="article-collection-modal__item-menu" data-article-structure-menu-content="' + index + '" hidden><button data-article-structure-action="edit" data-article-structure-index="' + index + '" type="button">Düzenle</button><button data-article-structure-action="show" data-article-structure-index="' + index + '" type="button">Metinde Göster</button></div></article>';
+        }).join("") : '<p class="px-1 py-4 text-sm font-semibold" style="color: var(--text-secondary)">' + (isWords ? "Metinden seçip kelime defterine eklediğin kelimeler burada görünecek." : "Bu metne eklediğin notlar burada görünecek.") + '</p>';
+        const addStructure = isWords ? '' : '<div class="article-collection-modal__add-row"><p>Bu metne bağlı bir not ekleyebilirsin.</p><button class="article-collection-modal__add" data-article-add-structure type="button">+ Not Ekle</button></div>';
+        modal.innerHTML = '<section class="article-collection-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="articleCollectionModalTitle"><header class="article-collection-modal__header"><div><p class="text-xs font-black uppercase tracking-wide text-blue-500">Okuma Parçası</p><h3 id="articleCollectionModalTitle" class="mt-1 text-lg font-black">Kelime ve Notlar</h3><p class="mt-1 text-sm font-semibold" style="color: var(--text-secondary)">' + (words.length + structures.length) + ' kayıt</p></div><button class="article-icon-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xl font-black" data-close-collection-modal type="button" aria-label="Pencereyi kapat">×</button></header><div class="article-collection-modal__tabs" role="tablist"><button class="article-collection-modal__tab" data-collection-tab="words" role="tab" aria-selected="' + isWords + '">Kelimeler (' + words.length + ')</button><button class="article-collection-modal__tab" data-collection-tab="structures" role="tab" aria-selected="' + !isWords + '">Notlar (' + structures.length + ')</button></div>' + addStructure + '<div class="article-collection-modal__list">' + items + '</div></section>';
         modal.querySelector("[data-close-collection-modal]")?.addEventListener("click", close);
         modal.querySelectorAll("[data-collection-tab]").forEach(button => button.addEventListener("click", () => render(button.dataset.collectionTab)));
         modal.querySelector("[data-article-add-structure]")?.addEventListener("click", () => { close(); openImportantStructureForm(importantContext); });
@@ -13988,7 +14053,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         modal.querySelectorAll("[data-collection-index]").forEach(button => button.addEventListener("click", () => {
           const record = records[Number(button.dataset.collectionIndex)]; if (!record) return;
           if (isWords) { close(); openWordModal(record.item.word, null, null, { mode: "view", wordId: record.item.id }); }
-          else { close(); openArticleInItsCollection(record); window.setTimeout(() => jumpToImportantStructure(record), 80); }
+          else { close(); openQuickNoteDrawer({ note: record, onSaved: () => importantContext.rerender(record) }); }
         }));
       };
       const close = () => modal.remove();
@@ -14001,6 +14066,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     function renderArticleCard(article) {
       const kind = articleKind(article);
       const status = articleReadingStatus(article);
+      const wordCount = articleWordCount(article.text);
       const added = articleAddedWordCount(article);
       const structureCount = articleImportantStructures(article).length;
       const progress = Math.max(0, Math.min(100, Math.round(Number(article.readingProgress || 0))));
@@ -14022,6 +14088,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         '<p class="mt-2 line-clamp-2 text-sm font-semibold" style="color: var(--text-secondary)">' + escapeHtml(normalizeArticleTextForReading(article.text || "").slice(0, 180)) + (article.text && article.text.length > 180 ? '...' : '') + '</p>' +
         SourceSavedItemsBadges({ sourceId: article.id, wordCount: added, structureCount, scope: "article" }) +
         (metaParts.length > 1 ? '<div class="mt-3 flex flex-wrap gap-2">' + metaParts.slice(1).map(item => '<span class="rounded-full border px-2.5 py-1 text-xs font-bold" style="border-color: var(--border-color); color: var(--text-secondary); background: var(--bg-surface-secondary)">' + escapeHtml(item) + '</span>').join("") + '</div>' : '') +
+        '<p class="pa-card-meta">' + wordCount.toLocaleString("tr-TR") + ' kelime</p>' +
         '<div class="mt-3">' +
           '<div class="mb-1 flex items-center justify-between text-[11px] font-black uppercase tracking-wide" style="color: var(--text-secondary)"><span>Okuma ilerlemesi</span><span>%' + progress + '</span></div>' +
           '<div class="h-1.5 overflow-hidden rounded-full bg-slate-200"><div class="h-full rounded-full bg-blue-600" style="width:' + progress + '%"></div></div>' +
@@ -14073,7 +14140,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
               '<div>' +
                 '<p class="text-sm font-bold uppercase tracking-wide text-blue-500">Serbest Okuma</p>' +
                 '<h2 class="mt-1 text-2xl font-black" style="color: var(--text-primary)">Serbest Okuma</h2>' +
-                '<p class="mt-1 text-sm font-semibold" style="color: var(--text-secondary)">Eklediğin metinleri oku, kelimelerini ve önemli yapılarını kaydet.</p>' +
+                '<p class="mt-1 text-sm font-semibold" style="color: var(--text-secondary)">Eklediğin metinleri oku, kelimelerini ve notlarını kaydet.</p>' +
               '</div>' +
               '<button id="toggleArticleFormBtn" class="shrink-0 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-black text-white shadow-sm transition hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500">Yeni Metin Ekle</button>' +
             '</div>' +
@@ -14676,7 +14743,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       const kind = articleKind(article);
       const savedEntries = savedArticleEntries(article);
       const savedEntryCount = savedEntries.filter(entry => !entry.unresolved).length;
-      const importantStructureCount = importantStructureNotes({ sourceModule: "reading_center", sourceId: article.id }).length;
+      const importantStructureCount = sourceNotes({ sourceModule: "reading_center", sourceId: article.id }).length;
       const hasTranslation = articleHasTranslation(article);
       if (!hasTranslation || !["en", "tr", "bilingual"].includes(articleLanguageView)) articleLanguageView = "en";
       const languageView = articleLanguageView;
@@ -14705,7 +14772,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
             '<div class="article-toolbar-toprow">' +
               '<button id="articleBackBtn" class="article-toolbar-btn flex h-10 shrink-0 items-center justify-center rounded-xl px-3 text-xs font-black" title="Okuma listesine dön" aria-label="Okuma listesine dön">← <span class="article-toolbar-back-copy ml-1">Listeye dön</span></button>' +
               '<div class="article-reader-actions relative">' +
-                '<button id="articleCollectionsBtn" class="article-toolbar-btn flex h-10 items-center justify-center rounded-xl px-3 text-xs font-black" title="Bu metindeki kelimeleri ve önemli yapıları göster">Kelime ve Yapılar' + (savedEntryCount + importantStructureCount ? ' (' + (savedEntryCount + importantStructureCount) + ')' : '') + '</button>' +
+                '<button id="articleCollectionsBtn" class="article-toolbar-btn flex h-10 items-center justify-center rounded-xl px-3 text-xs font-black" title="Bu metindeki kelimeleri ve notları göster">Kelime ve Notlar' + (savedEntryCount + importantStructureCount ? ' (' + (savedEntryCount + importantStructureCount) + ')' : '') + '</button>' +
                 TextSizeControls("article") +
                 '<button id="articleMenuBtn" class="article-icon-btn flex h-10 w-10 items-center justify-center rounded-xl text-xl font-black" title="Diğer işlemler" aria-label="Diğer işlemler">⋯</button>' +
                 '<button id="articleFocusBtn" class="article-toolbar-btn flex h-10 items-center justify-center rounded-xl px-3 text-xs font-black" title="' + (articleFocusMode ? 'Odak modundan çık' : 'Odak modunu aç') + '" aria-label="' + (articleFocusMode ? 'Odak modundan çık' : 'Odak modunu aç') + '">' + (articleFocusMode ? 'Odaktan Çık' : 'Odak Modu') + '</button>' +
@@ -14782,11 +14849,12 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
           openQuickNoteDrawer({
             context: {
               sourceType: "reading",
+              sourceModule: "reading_center",
               sourceId: article.id || null,
               sourceTitle: title || null,
               selectedText: selectedText || null,
             },
-            onSaved: () => showToast("Not kaydedildi."),
+            onSaved: () => { renderArticleReader(article); showToast("Not kaydedildi."); },
           });
         });
       }
@@ -15528,7 +15596,8 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
 
     function renderUploadPage() {
-      const targetTitle = uploadTargetModule === "yds" ? "Çıkmış YDS Soruları Ekle" : "Deneme Ekle";
+      const { uploadTitle: targetTitle, sourceNameExample = "2025 YDS Sonbahar" } = moduleMeta(uploadTargetModule);
+      lastTextImport = null;
       pageTitle.textContent = targetTitle;
       renderMenu();
       renderStats();
@@ -15537,7 +15606,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
           '<h3 class="text-2xl font-bold text-white">' + targetTitle + '</h3>' +
           '<p class="mt-2 text-slate-400">TXT veya Markdown dosyanı seçebilir ya da metni doğrudan yapıştırabilirsin. Kaynak yalnızca ilgili bölüme kaydedilir.</p>' +
           '<div class="mt-6 grid gap-4">' +
-            '<label class="block"><span class="mb-2 block text-sm font-semibold text-slate-300">Kaynak adı</span><input id="textTitle" class="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-blue-500" placeholder="Örn: 2025 YDS Sonbahar" /></label>' +
+            '<label class="block"><span class="mb-2 block text-sm font-semibold text-slate-300">Kaynak adı</span><input id="textTitle" class="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-blue-500" placeholder="Örn: ' + escapeHtml(sourceNameExample) + '" /></label>' +
             '<label class="block"><span class="mb-2 block text-sm font-semibold text-slate-300">TXT veya MD dosyası</span><input id="textFileInput" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" class="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-300 file:mr-4 file:rounded-xl file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:text-white" /></label>' +
             '<label class="block"><span class="mb-2 block text-sm font-semibold text-slate-300">Metin düzenleyicisi</span><textarea id="textImportInput" class="min-h-64 w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 font-mono text-sm text-white outline-none focus:border-blue-500" placeholder="Soru 1&#10;Soru Kökü: ...&#10;A) ...&#10;B) ...&#10;C) ...&#10;D) ...&#10;E) ...&#10;Doğru Cevap: A"></textarea></label>' +
             '<button id="parseTextBtn" class="rounded-2xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-950/40 hover:bg-blue-500">Metni Ayrıştır ve Ön İzle</button>' +
@@ -15545,14 +15614,36 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
             '<div id="textImportPreview"></div>' +
           '</div>' +
         '</div>';
-      document.getElementById("textFileInput").addEventListener("change", async event => {
-        const file = event.target.files?.[0];
+      const fileInput = document.getElementById("textFileInput");
+      const textInput = document.getElementById("textImportInput");
+      const titleInput = document.getElementById("textTitle");
+      const status = document.getElementById("textImportStatus");
+      const preview = document.getElementById("textImportPreview");
+      const clearPreview = () => {
+        lastTextImport = null;
+        preview.replaceChildren();
+      };
+      textInput.addEventListener("input", () => {
+        clearPreview();
+        status.textContent = "Ön izlemek için metni ayrıştırın.";
+      });
+      fileInput.addEventListener("change", async () => {
+        const file = fileInput.files?.[0];
         if (!file) return;
-        if (!/\.(txt|md|markdown)$/i.test(file.name)) { document.getElementById("textImportStatus").textContent = "Yalnızca .txt, .md veya .markdown dosyası seçin."; return; }
-        document.getElementById("textImportInput").value = await file.text();
-        const title = document.getElementById("textTitle");
-        if (!title.value.trim()) title.value = file.name.replace(/\.(txt|md|markdown)$/i, "");
-        document.getElementById("textImportStatus").textContent = file.name + " yüklendi. Ön izlemek için metni ayrıştırın.";
+        if (!/\.(txt|md|markdown)$/i.test(file.name)) {
+          status.textContent = "Yalnızca .txt, .md veya .markdown dosyası seçin.";
+          return;
+        }
+        clearPreview();
+        try {
+          const text = await file.text();
+          if (!fileInput.isConnected || fileInput.files?.[0] !== file) return;
+          textInput.value = text;
+          if (!titleInput.value.trim()) titleInput.value = file.name.replace(/\.(txt|md|markdown)$/i, "");
+          status.textContent = file.name + " yüklendi. Ön izlemek için metni ayrıştırın.";
+        } catch {
+          status.textContent = "Dosya okunamadı. Dosyayı yeniden seçip dene.";
+        }
       });
       document.getElementById("parseTextBtn").addEventListener("click", previewTextSource);
     }
@@ -15584,7 +15675,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       isSavingTextImport = true;
       const title = document.getElementById("textTitle").value.trim() || "Adsız TXT Kaynağı";
       const docId = "text-" + Date.now();
-      const collection = uploadTargetModule === "yds" ? "yds" : "exams";
+      const collection = uploadTargetModule;
       const blocks = lastTextImport.blocks.map(block => ({ ...block, id: docId + "-" + block.id }));
       const blockMap = new Map(lastTextImport.blocks.map((block, index) => [block.id, blocks[index]]));
       const questions = lastTextImport.questions.map(item => {
@@ -16257,7 +16348,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         if (event.key === "ArrowLeft") { event.preventDefault(); clickDailyWordAction("dailyWordPrevBtn"); return; }
         if (event.key === "ArrowRight") { event.preventDefault(); clickDailyWordAction("dailyWordNextBtn"); return; }
       }
-      if (typing || activeView !== "study") return;
+      if (typing || activeView !== "study" || !wordModal.classList.contains("hidden") || event.target?.id === "editStudyWordBtn") return;
       if (event.code === "Space" && wordStudyMode === "cards") {
         event.preventDefault();
         if (!wordCardRevealed) {
