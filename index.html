@@ -2724,6 +2724,15 @@
     #editFocusWordBtn:hover .word-study-edit-icon { background: var(--button-secondary-hover); }
     .word-quiz-layout { display: grid; align-items: start; gap: 16px; }
     .word-quiz-details { min-width: 0; overflow-wrap: anywhere; }
+    .word-performance { margin-top: 8px; font-size: 13px; color: var(--text-secondary); cursor: auto; }
+    .word-performance summary { width: fit-content; max-width: 100%; padding: 3px 0; font-weight: 700; cursor: pointer; }
+    .word-performance summary::marker { color: #3b82f6; }
+    .word-performance summary:hover, .word-performance[open] summary { color: var(--text-primary); }
+    .word-performance-body { margin-top: 5px; padding: 12px; border-radius: 12px; background: var(--bg-surface-secondary); }
+    .word-performance-body dl { display: grid; gap: 7px; font-variant-numeric: tabular-nums; }
+    .word-performance-body dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; }
+    .word-performance-body dd { color: var(--text-primary); font-weight: 700; }
+    .word-performance-body small { display: block; margin-top: 8px; font-size: 12px; line-height: 1.5; }
     @container word-study (min-width: 960px) {
       .word-quiz-layout.is-answered { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
       .word-study-responsive-area .word-card-layout { grid-template-columns: minmax(0, .55fr) minmax(0, 1fr); }
@@ -3119,7 +3128,7 @@ html[data-ipad="true"] .question-group-map .question-palette > .mt-3 {
       </div>
       <div id="wordFormFields">
       <label class="mb-2 block text-sm font-black" for="wordRecordTypeInput">Kayıt türü</label>
-      <select id="wordRecordTypeInput" class="mb-4 w-full rounded-2xl border px-4 py-3 text-base font-semibold" style="border-color:var(--border-color);background:var(--bg-surface-secondary);color:var(--text-primary)"><option value="word">Kelime</option><option value="phrasal_verb">Phrasal Verb</option></select>
+      <select id="wordRecordTypeInput" class="mb-4 w-full rounded-2xl border px-4 py-3 text-base font-semibold" style="border-color:var(--border-color);background:var(--bg-surface-secondary);color:var(--text-primary)"><option value="word">Kelime</option><option value="phrasal_verb">Phrasal Verb</option><option value="expression">Kalıp / İfade</option><option value="conjunction">Bağlaç</option></select>
       <label class="mb-2 block text-sm font-black" for="wordInput">Kelime</label>
       <input id="wordInput" class="mb-4 w-full rounded-2xl border px-4 py-3 text-base font-semibold outline-none focus:border-blue-500" style="border-color:var(--border-color);background:var(--bg-surface-secondary);color:var(--text-primary)" placeholder="Örn: memory" />
       <label class="mb-2 block text-sm font-black" for="turkishInput">Türkçe</label>
@@ -3746,7 +3755,7 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
     let wordModalMode = "create";
     let selectedWordId = null;
     const savedWordStudyProgress = loadJson(STORAGE_WORD_STUDY_PROGRESS, null);
-    let wordListFilter = ["word", "phrasal_verb"].includes(savedWordStudyProgress?.list) ? savedWordStudyProgress.list : "all";
+    let wordListFilter = ["word", "phrasal_verb", "expression", "conjunction"].includes(savedWordStudyProgress?.list) ? savedWordStudyProgress.list : "all";
     const legacyHardWordStudy = savedWordStudyProgress?.pool === "hard";
     let wordStudyMode = savedWordStudyProgress?.mode === "quiz" ? "quiz" : "cards";
     let wordStudyAudience = savedWordStudyProgress?.scope === "focus" ? "focus" : "general";
@@ -3829,6 +3838,13 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
     articles = articles.map(normalizeArticleRecord);
     const categoryMenu = document.getElementById("categoryMenu");
     const appArea = document.getElementById("appArea");
+    // Build the breakdown only for the word being inspected, even in a large notebook.
+    appArea.addEventListener("toggle", event => {
+      const panel = event.target;
+      if (!panel.open || !panel.matches("details.word-performance") || panel.childElementCount > 1) return;
+      const word = wordbook.find(item => String(item.id) === panel.dataset.wordId);
+      if (word) panel.insertAdjacentHTML("beforeend", wordPerformanceDetailsHtml(word));
+    }, true);
     const headerStats = document.getElementById("headerStats");
     const examCountdown = document.getElementById("examCountdown");
     const bankInfo = document.getElementById("bankInfo");
@@ -5224,7 +5240,7 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
         setView("study");
         return;
       }
-      const wordIds = shuffleArray(studyWords()).slice(0, Number(dailyGoals.flashcards || 0)).map(item => item.id);
+      const wordIds = selectWordReviews(studyWords(), Number(dailyGoals.flashcards || 0)).map(item => item.id);
       const now = new Date().toISOString();
       dailyWordCardSession = { id: "daily-word-cards-" + Date.now(), dateKey: todayKey(), wordIds, currentWordId: wordIds[0] || null, currentIndex: 0, completedWordIds: [], reviewedCount: 0, targetCount: wordIds.length, completed: false, startedAt: now, updatedAt: now };
       saveDailyWordCardSession();
@@ -10773,7 +10789,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
 
     function resetAllStatistics() {
-      const confirmed = window.confirm("Çözülen soru ilerlemesi, doğru-yanlış kayıtları, başarı oranları, okuma durumu, kelime kolay-zor bilgisi ve günlük çalışma geçmişi kalıcı olarak silinecek. Kelime kartların, kaynakların ve notların korunacak. Devam edilsin mi?");
+      const confirmed = window.confirm("Çözülen soru ilerlemesi, doğru-yanlış kayıtları, başarı oranları, okuma durumu, kelime istatistikleri, tekrar tarihleri ve günlük çalışma geçmişi kalıcı olarak silinecek. Kelime kartların, kaynakların ve notların korunacak. Devam edilsin mi?");
       if (!confirmed) return;
 
       stats.correct = 0;
@@ -10793,7 +10809,8 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         lastRating: "",
         needsReview: false,
         dueAt: "",
-        learningProgress: { version: 1, started: false, learned: false, successDates: [], consecutiveFailures: 0 },
+        learningProgress: wordLearningProgress({}),
+        studyStats: null,
         updatedAt: new Date().toISOString(),
       }));
       articles = articles.map(article => normalizeArticleRecord({
@@ -10829,6 +10846,9 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       saveJson("yds-word-session-ids-v1", wordSessionIds);
       saveJson("yds-word-quiz-session-results-v1", wordQuizSessionResults);
       saveJson(STORAGE_WORD_STUDY_PROGRESS_BY_SCOPE, {});
+      localStorage.removeItem(STORAGE_WORD_STUDY_PROGRESS);
+      dailyWordCardSession = null;
+      localStorage.removeItem(STORAGE_DAILY_WORD_CARD_SESSION);
       localStorage.removeItem(STORAGE_DAILY_HARD_WORDS);
       wordStudyAudience = "general";
       wordStudyScopeIds = null;
@@ -10920,11 +10940,13 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
 
     function wordLearningProgress(item) {
       const saved = item?.learningProgress;
-      if (saved?.version === 1) {
+      if (saved?.version === 1 || saved?.version === 2) {
         return {
-          version: 1,
-          started: saved.started === true,
+          version: 2,
+          started: saved.started === true || saved.learned === true,
           learned: saved.learned === true,
+          mastered: saved.learned === true && saved.mastered === true,
+          lastFailureDate: /^\d{4}-\d{2}-\d{2}$/.test(saved.lastFailureDate) ? saved.lastFailureDate : "",
           successDates: [...new Set((Array.isArray(saved.successDates) ? saved.successDates : []).filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date)))].sort().slice(-3),
           consecutiveFailures: Math.max(0, Math.min(2, Number(saved.consecutiveFailures) || 0)),
         };
@@ -10934,7 +10956,9 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       const hard = item?.needsReview || ["again", "hard"].includes(item?.lastRating);
       const seen = Number(item?.seen || 0);
       return {
-        version: 1,
+        version: 2,
+        mastered: false,
+        lastFailureDate: "",
         started: seen > 0 || !!item?.lastRating || !!item?.learningStatus || !!item?.needsReview,
         learned: !hard && (item?.lastRating === "easy" || seen >= 2 || item?.learningStatus === "learned"),
         successDates: [],
@@ -10942,29 +10966,65 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       };
     }
 
-    function recordWordRecall(item, successful, dateKey = todayKey()) {
+    function wordLearningStage(progress) {
+      // Intervals are selected from the stage before the answer. A miss
+      // always schedules tomorrow, regardless of the current stage.
+      if (!progress.started) return { label: "Yeni", easy: 3, good: 2 };
+      if (progress.consecutiveFailures || progress.lastFailureDate) {
+        return progress.learned
+          ? { label: "Öğrenildi · Kısa tekrar", easy: 15, good: 7 }
+          : { label: "Zayıf", easy: 3, good: 2 };
+      }
+      if (progress.mastered) return { label: "Kalıcı", easy: 60, good: 30 };
+      if (progress.learned) return { label: "Öğrenildi", easy: 30, good: 15 };
+      if (progress.successDates.length >= 2) return { label: "Pekiştiriliyor", easy: 15, good: 7 };
+      return { label: "Öğreniliyor", easy: 7, good: 3 };
+    }
+
+    function wordReviewDate(days) {
+      const date = new Date();
+      date.setDate(date.getDate() + days);
+      return date.toISOString();
+    }
+
+    // The buttons and both study modes use the same non-mutating forecast.
+    function wordReviewPlan(item, rating, source = "flashcards") {
       const progress = wordLearningProgress(item);
+      const days = rating === "hard" ? 1 : wordLearningStage(progress)[rating];
+      const dateKey = todayKey();
       progress.started = true;
-      if (successful) {
-        progress.consecutiveFailures = 0;
-        progress.successDates = [...new Set([...progress.successDates, dateKey])].sort().slice(-3);
-        if (progress.successDates.length >= 3) progress.learned = true;
-      } else {
+      if (rating === "hard") {
+        progress.mastered = false;
+        progress.lastFailureDate = dateKey;
         progress.consecutiveFailures = Math.min(2, progress.consecutiveFailures + 1);
-        if (progress.learned && progress.consecutiveFailures >= 2) {
+        if (progress.consecutiveFailures >= 2) {
           progress.learned = false;
           progress.successDates = [];
         }
+      } else {
+        const recovering = !!(progress.lastFailureDate || progress.consecutiveFailures);
+        progress.consecutiveFailures = 0;
+        // Extra practice counts in the statistics, but cannot cancel tomorrow's
+        // check, move today's date again or extend a learned word ahead of time.
+        if (progress.lastFailureDate === dateKey || progress.successDates.includes(dateKey) ||
+            (progress.learned && !isWordDueForStudy(item))) {
+          return { progress, dueAt: item.dueAt, days: null };
+        }
+        progress.mastered = progress.learned && !recovering &&
+          (progress.mastered || rating === "easy" || source === "multipleChoice");
+        progress.lastFailureDate = "";
+        progress.successDates = [...progress.successDates, dateKey].sort().slice(-3);
+        if (progress.successDates.length >= 3) progress.learned = true;
       }
-      item.learningProgress = progress;
+      return { progress, days, dueAt: wordReviewDate(days) };
     }
 
     function setWordLearningStatus(item, status) {
-      item.learningProgress = { version: 1, started: status !== "new", learned: status === "learned", successDates: [], consecutiveFailures: 0 };
+      item.learningProgress = { ...wordLearningProgress({}), started: status !== "new", learned: status === "learned" };
       item.seen = status === "new" ? 0 : Math.max(Number(item.seen || 0), 1);
       item.lastRating = status === "learned" ? "easy" : status === "learning" ? "good" : "";
       item.needsReview = false;
-      item.dueAt = status === "new" ? "" : new Date(Date.now() + (status === "learned" ? 10080 * 60000 : 0)).toISOString();
+      item.dueAt = status === "new" ? "" : wordReviewDate(status === "learned" ? wordLearningStage(item.learningProgress).good : 0);
       item.updatedAt = new Date().toISOString();
     }
 
@@ -10977,26 +11037,30 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
 
     function wordLearningCaption(item) {
       const progress = wordLearningProgress(item);
-      if (!progress.started && !progress.learned) return "Henüz çalışılmadı";
-      const label = progress.learned ? "Öğrenildi" : "Öğreniliyor · " + progress.successDates.length + "/3 gün";
-      return label + (isWordDueForStudy(item) ? " · Tekrar zamanı" : "");
+      if (!progress.started) return "Henüz çalışılmadı";
+      const label = wordLearningStage(progress).label;
+      const days = progress.learned ? "" : " · " + progress.successDates.length + "/3 gün";
+      return label + days + (isWordDueForStudy(item) ? " · Tekrar zamanı" : " · Tekrar " + wordDateLabel(item.dueAt));
     }
 
-    // Kelime Defteri etiketi, çalışma ilerlemesinden bağımsız olarak kullanıcının
-    // Kart Çalışması'nda verdiği son Kolay / Orta / Zor kararını gösterir.
+    // Difficulty is separate from the learning stage and the focus star.
     function wordCardStatus(item) {
       if (item?.lastRating === "easy") return { key: "easy", label: "Kolay", className: "border-emerald-200 bg-emerald-50 text-emerald-800" };
       if (item?.lastRating === "good") return { key: "medium", label: "Orta", className: "border-blue-200 bg-blue-50 text-blue-800" };
       if (item?.lastRating === "hard" || item?.lastRating === "again") return { key: "hard", label: "Zor", className: "border-amber-200 bg-amber-50 text-amber-800" };
-      return { key: "new", label: "Yeni", className: "border-slate-200 bg-slate-100 text-slate-700" };
+      return wordStatus(item);
     }
 
     function wordStats() {
-      const learned = wordbook.filter(item => wordStatus(item).key === "learned").length;
-      const learning = wordbook.filter(item => wordStatus(item).key === "learning").length;
-      const fresh = wordbook.filter(item => wordStatus(item).key === "new").length;
-      const review = wordPracticeWords().filter(item => wordStatus(item).key !== "new" && isWordDueForStudy(item)).length;
-      return { learned, learning, fresh, review };
+      const totals = { learned: 0, learning: 0, fresh: 0, review: 0 };
+      for (const item of wordbook) {
+        const progress = wordLearningProgress(item);
+        if (progress.learned) totals.learned++;
+        else if (progress.started) totals.learning++;
+        else totals.fresh++;
+        if (progress.started && item.word && wordTurkish(item) && isWordDueForStudy(item)) totals.review++;
+      }
+      return totals;
     }
 
     function localCalendarDayNumber(date) {
@@ -12174,14 +12238,14 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       const record = existing || {};
       wordModalTitle.textContent = record.word || pendingWord.word || "Yeni kelime";
       wordModalEyebrow.textContent = wordModalMode === "edit" ? "KELİMEYİ DÜZENLE" : wordModalMode === "view" ? "KELİME DEFTERİNDE" : "SÖZLÜĞE EKLE";
-      document.getElementById("wordRecordTypeInput").value = existing ? wordRecordType(existing) : (["words", "study"].includes(activeView) && wordListFilter === "phrasal_verb" ? "phrasal_verb" : "word");
+      document.getElementById("wordRecordTypeInput").value = existing ? wordRecordType(existing) : (["words", "study"].includes(activeView) ? wordRecordType({ recordType: wordListFilter }) : "word");
       wordInput.value = record.word || pendingWord.word;
       turkishInput.value = record.turkish || record.meaning || "";
       meaningInput.value = wordMeaningNote(record);
       exampleInput.value = wordExample(record);
       collocationInput.value = wordCollocations(record);
       const primaryViewRows = [["Türkçe", wordTurkish(record)], ["Yakın Anlam", wordMeaningNote(record)], ["Örnek Cümle", wordExample(record)], ["Collocation", wordCollocations(record)]];
-      const metadataViewRows = [["Kayıt türü", wordRecordType(record) === "phrasal_verb" ? "Phrasal Verb" : "Kelime"], ["Kelime türü", record.wordType], ["Kaynak", record.source || record.sourceArticle]].filter(([, value]) => String(value || "").trim());
+      const metadataViewRows = [["Kayıt türü", wordRecordTypeLabel(record)], ["Kelime türü", record.wordType], ["Kaynak", record.source || record.sourceArticle]].filter(([, value]) => String(value || "").trim());
       const viewRows = primaryViewRows.concat(metadataViewRows);
       wordViewFields.innerHTML = '<p class="mb-4 text-sm font-black text-emerald-600">✓ Kelime Defterinde</p>' + viewRows.map(([label, value]) => '<div class="mb-3 border-b pb-3" style="border-color:var(--border-color)"><p class="text-xs font-black uppercase tracking-wide" style="color:var(--text-secondary)">' + escapeHtml(label) + '</p><p class="mt-1 whitespace-pre-wrap font-semibold' + (String(value || "").trim() ? '' : ' italic') + '">' + escapeHtml(String(value || "").trim() || "Henüz eklenmedi.") + '</p></div>').join("");
       const viewing = wordModalMode === "view";
@@ -12253,7 +12317,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         ...(existing || {}),
         id: existing ? existing.id : "word-" + Date.now(),
         word,
-        recordType: document.getElementById("wordRecordTypeInput").value === "phrasal_verb" ? "phrasal_verb" : "word",
+        recordType: wordRecordType({ recordType: document.getElementById("wordRecordTypeInput").value }),
         turkish,
         meaning: turkish,
         meaningNote,
@@ -12351,7 +12415,11 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
 
     function wordRecordType(item) {
-      return item?.recordType === "phrasal_verb" ? "phrasal_verb" : "word";
+      return ["phrasal_verb", "expression", "conjunction"].includes(item?.recordType) ? item.recordType : "word";
+    }
+
+    function wordRecordTypeLabel(item) {
+      return { word: "Kelime", phrasal_verb: "Phrasal Verb", expression: "Kalıp / İfade", conjunction: "Bağlaç" }[wordRecordType(item)];
     }
 
     function matchesWordList(item, list = wordListFilter) {
@@ -12363,11 +12431,11 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
 
     function wordRecordBadgeHtml(item) {
-      return wordRecordType(item) === "phrasal_verb" ? '<span class="inline-flex rounded-full border border-violet-200 bg-violet-50 px-2.5 py-1 text-xs font-black text-violet-700">Phrasal Verb</span>' : '';
+      return wordRecordType(item) !== "word" ? '<span class="inline-flex rounded-full border border-violet-200 bg-violet-50 px-2.5 py-1 text-xs font-black text-violet-700">' + wordRecordTypeLabel(item) + '</span>' : '';
     }
 
     function wordListControlsHtml() {
-      const lists = [["all", "Tümü"], ["word", "Kelimeler"], ["phrasal_verb", "Phrasal Verbs"]];
+      const lists = [["all", "Tümü"], ["word", "Kelimeler"], ["phrasal_verb", "Phrasal Verbs"], ["expression", "Kalıplar ve İfadeler"], ["conjunction", "Bağlaçlar"]];
       return '<div class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3" role="group" aria-label="Kelime listesi">' + lists.map(([list, label]) =>
         '<button type="button" data-word-list="' + list + '" aria-pressed="' + (wordListFilter === list) + '" class="rounded-xl border px-3 py-2 text-sm font-bold ' + (wordListFilter === list ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50') + '">' + label + ' (' + wordbook.filter(item => matchesWordList(item, list)).length + ')</button>'
       ).join("") + '</div>';
@@ -12474,7 +12542,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       const requestedScope = scope === "focus" ? "focus" : "general";
       wordStudyMode = requestedMode;
       wordStudyAudience = requestedScope;
-      wordListFilter = ["word", "phrasal_verb"].includes(list) ? list : "all";
+      wordListFilter = ["word", "phrasal_verb", "expression", "conjunction"].includes(list) ? list : "all";
       const canResume = !fresh && restoreWordStudyProgress(requestedMode, requestedScope);
       wordCardRevealed = false;
       if (!canResume) {
@@ -12502,15 +12570,22 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
           normalizeLookup(wordCollocations(item)).includes(query)
         );
       }
-      if (wordStatusFilter !== "all") {
+      if (wordStatusFilter === "new") {
+        items = items.filter(item => !wordLearningProgress(item).started);
+      } else if (wordStatusFilter !== "all") {
         items = items.filter(item => wordCardStatus(item).key === wordStatusFilter);
       }
       if (wordDailyOnly) items = items.filter(item => item.showInDailyWords === true);
+      if (wordSortMode === "success") {
+        return items.map(item => ({ item, stats: wordPerformance(item) }))
+          .sort((a, b) => (a.stats.rate ?? 101) - (b.stats.rate ?? 101) || b.stats.attempts - a.stats.attempts)
+          .map(entry => entry.item);
+      }
       items.sort((a, b) => {
         if (wordSortMode === "shuffle") return Math.random() - 0.5;
         if (wordSortMode === "za") return String(b.word || "").localeCompare(String(a.word || ""), "tr");
         if (wordSortMode === "created") return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
-        if (wordSortMode === "review") return new Date(a.updatedAt || 0) - new Date(b.updatedAt || 0);
+        if (wordSortMode === "review") return dueRank(a) - dueRank(b);
         return String(a.word || "").localeCompare(String(b.word || ""), "tr");
       });
       return items;
@@ -13152,6 +13227,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
               '<option value="za"' + (wordSortMode === "za" ? " selected" : "") + '>Z-A</option>' +
               '<option value="created"' + (wordSortMode === "created" ? " selected" : "") + '>Son Eklenen</option>' +
               '<option value="review"' + (wordSortMode === "review" ? " selected" : "") + '>Tekrar Tarihi</option>' +
+              '<option value="success"' + (wordSortMode === "success" ? " selected" : "") + '>En Düşük Başarı</option>' +
             '</select>' +
             '<label class="flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-bold text-slate-700"><input id="wordDailyOnlyFilter" type="checkbox"' + (wordDailyOnly ? " checked" : "") + ' /> Odak Kelimeler</label>' +
             '<button id="shuffleWordsBtn" type="button" class="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 hover:bg-slate-50">Karıştır</button>' +
@@ -13178,6 +13254,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
                   '</div>' +
                 '</div>' +
               '</div>' +
+              wordPerformanceHtml(item) +
               '<button class="show-meaning mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-left text-sm font-bold text-blue-700 hover:bg-blue-50" data-id="' + escapeHtml(item.id) + '">Anlamı Göster</button>' +
               '<div class="meaning mt-3 hidden grid gap-2">' +
                 '<div class="rounded-xl border border-blue-200 bg-blue-50 p-3">' +
@@ -13216,7 +13293,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       });
       document.querySelectorAll(".word-card").forEach(card => {
         card.addEventListener("click", event => {
-          if (event.target.closest("button") || event.target.closest(".word-action-menu")) return;
+          if (event.target.closest("button, .word-action-menu, .word-performance")) return;
           toggleWordMeaning(card);
         });
       });
@@ -13323,7 +13400,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       if (item?.needsReview) return true;
       const dueTime = new Date(item.dueAt).getTime();
       if (!Number.isFinite(dueTime)) return true;
-      return dueTime <= Date.now();
+      return dueTime <= Date.now() || localDateKey(dueTime) === todayKey();
     }
 
     function studyWords() {
@@ -13335,11 +13412,8 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
 
     function dueRank(item) {
-      const status = wordStatus(item).key;
-      if (status !== "new" && isWordDueForStudy(item)) return 0;
-      if (status === "new") return 1;
-      if (status === "learning") return 2;
-      return 3;
+      if (item.needsReview) return 0;
+      return Date.parse(item.dueAt) || (wordLearningProgress(item).started ? 0 : Number.MAX_SAFE_INTEGER);
     }
 
     function activeStudyPool() {
@@ -13352,11 +13426,24 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
 
     function allStudyWords() {
-      return activeStudyPool().sort((a, b) =>
-        dueRank(a) - dueRank(b) ||
-        new Date(a.dueAt || a.updatedAt || a.createdAt || 0) - new Date(b.dueAt || b.updatedAt || b.createdAt || 0) ||
-        String(a.word || "").localeCompare(String(b.word || ""), "tr")
-      );
+      return activeStudyPool();
+    }
+
+    // Select before shuffling. Keep some room for new words even with a
+    // backlog, and use every available slot when either group runs out.
+    function selectWordReviews(pool, limit) {
+      const size = Math.min(pool.length, limit);
+      const reviews = [];
+      const fresh = [];
+      for (const item of pool) {
+        const progress = wordLearningProgress(item);
+        if (!progress.started) fresh.push(item);
+        else reviews.push({ item, weak: !!(progress.consecutiveFailures || progress.lastFailureDate), due: dueRank(item) });
+      }
+      reviews.sort((a, b) => Number(b.weak) - Number(a.weak) || a.due - b.due);
+      const reserve = Math.min(fresh.length, Math.floor(size / 5));
+      const selected = reviews.slice(0, size - reserve).map(entry => entry.item);
+      return shuffleArray([...selected, ...shuffleArray(fresh).slice(0, size - selected.length)]);
     }
 
     function sessionSizeValue() {
@@ -13386,8 +13473,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
     }
 
     function buildWordSession(force = false, mode = wordStudyMode) {
-      const orderedPool = allStudyWords();
-      const pool = force ? shuffleArray(orderedPool) : orderedPool;
+      const pool = allStudyWords();
       const poolIds = new Set(pool.map(item => item.id));
       const size = activeWordSessionSize(pool.length);
       const validIds = wordSessionIds.filter(id => poolIds.has(id));
@@ -13395,7 +13481,10 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       if (!force && validIds.length === targetLength) {
         wordSessionIds = validIds.slice(0, size);
       } else {
-        wordSessionIds = pool.slice(0, size).map(item => item.id);
+        const selected = wordStudyAudience === "general" && !Array.isArray(wordStudyScopeIds)
+          ? selectWordReviews(pool, size)
+          : (force ? shuffleArray(pool) : pool).slice(0, size);
+        wordSessionIds = selected.map(item => item.id);
       }
       if (wordSessionIds.length > size) wordSessionIds = wordSessionIds.slice(0, size);
       saveJson("yds-word-session-ids-v1", wordSessionIds);
@@ -13440,17 +13529,22 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       return selected.length ? selected : allStudyWords().slice(0, activeWordSessionSize());
     }
 
-    function nextReviewText(minutes) {
-      if (minutes < 60) return minutes + " dk sonra";
-      if (minutes < 1440) return Math.round(minutes / 60) + " saat sonra";
-      return Math.round(minutes / 1440) + " gün sonra";
+    function nextReviewText(item, rating) {
+      const plan = wordReviewPlan(item, rating);
+      return plan.days === null ? wordDateLabel(plan.dueAt) : plan.days + " gün sonra";
     }
 
     const srsOptions = [
-      { key: "easy", label: "Kolay", minutes: 10080, className: "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100" },
-      { key: "good", label: "Orta", minutes: 4320, className: "border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100" },
-      { key: "hard", label: "Zor", minutes: 1440, className: "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100" },
+      { key: "easy", label: "Kolay", className: "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100" },
+      { key: "good", label: "Orta", className: "border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100" },
+      { key: "hard", label: "Zor", className: "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100" },
     ];
+    const wordDateFormat = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", year: "numeric" });
+
+    function wordDateLabel(value) {
+      const date = new Date(value);
+      return value && Number.isFinite(date.getTime()) ? wordDateFormat.format(date) : "—";
+    }
 
     function addToDailyWords(item) {
       if (!item || item.showInDailyWords === true) return false;
@@ -13459,18 +13553,72 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       return true;
     }
 
+    function wordStudyCounters(item) {
+      const saved = item?.studyStats;
+      const count = key => Number.isSafeInteger(saved?.[key]) && saved[key] > 0 ? saved[key] : 0;
+      return {
+        easy: count("easy"), good: count("good"), hard: count("hard"),
+        correct: count("correct"), wrong: count("wrong"), streak: count("streak"),
+        lastStudiedAt: saved?.lastStudiedAt || "",
+      };
+    }
+
+    function wordPerformance(item) {
+      const stats = wordStudyCounters(item);
+      const successes = stats.easy + stats.good + stats.correct;
+      const attempts = successes + stats.hard + stats.wrong;
+      const tests = stats.correct + stats.wrong;
+      return {
+        ...stats, successes, attempts, tests,
+        rate: attempts ? Math.round(100 * successes / attempts) : null,
+        testRate: tests ? Math.round(100 * stats.correct / tests) : null,
+      };
+    }
+
+    function wordPerformanceHtml(item) {
+      const stats = wordPerformance(item);
+      const label = stats.attempts ? "Başarı %" + stats.rate + " · " + stats.attempts + " çalışma" : "İstatistikler";
+      return '<details class="word-performance" data-word-id="' + escapeHtml(item.id) + '">' +
+        '<summary>' + label + '</summary></details>';
+    }
+
+    function wordPerformanceDetailsHtml(item) {
+      const stats = wordPerformance(item);
+      const row = (label, value) => '<div><dt>' + label + '</dt><dd>' + escapeHtml(String(value)) + '</dd></div>';
+      const test = stats.tests ? stats.correct + " doğru · " + stats.wrong + " yanlış · %" + stats.testRate : "Henüz test çözülmedi";
+      const cards = stats.attempts > stats.tests ? stats.easy + " kolay · " + stats.good + " orta · " + stats.hard + " zor" : "Henüz kart değerlendirilmedi";
+      return '<div class="word-performance-body">' +
+        (stats.attempts
+          ? '<dl>' + row("Başarılı çalışma", stats.successes + " / " + stats.attempts) +
+              row("Çoktan seçmeli", test) + row("Kart", cards) +
+              row("Üst üste başarı", stats.streak) +
+              row("Son çalışma", wordDateLabel(stats.lastStudiedAt)) +
+              row("Sonraki tekrar", wordDateLabel(item.dueAt)) + '</dl>' +
+            '<small>Kartta Kolay ve Orta seçimleri ile testte doğru cevaplar başarı sayılır.</small>'
+          : wordLearningProgress(item).started
+            ? '<p>Geçmiş çalışmaların ayrıntılı sonuçları kaydedilmemiş. Yeni kart değerlendirmelerin ve test cevapların burada görünecek.</p>'
+            : '<p>İlk kart değerlendirmenden veya test cevabından sonra istatistiklerin burada görünecek.</p>') +
+        '</div>';
+    }
+
     function applySrsRating(id, rating, source = "flashcards") {
-      const option = srsOptions.find(item => item.key === rating) || srsOptions[1];
       const item = wordbook.find(word => word.id === id);
-      if (!item) return;
-      recordWordRecall(item, ["easy", "good"].includes(rating));
-      item.seen = (item.seen || 0) + 1;
-      // A correct test answer advances recall without replacing the card's
-      // last Kolay / Orta / Zor choice. Wrong answers still flag hard words.
+      if (!item || !srsOptions.some(option => option.key === rating)) return;
+      const plan = wordReviewPlan(item, rating, source);
+      const stats = wordStudyCounters(item);
+      const result = source === "multipleChoice" ? (rating === "hard" ? "wrong" : "correct") : rating;
+      stats[result]++;
+      stats.streak = rating === "hard" ? 0 : stats.streak + 1;
+      stats.lastStudiedAt = new Date().toISOString();
+      item.studyStats = stats;
+      item.learningProgress = plan.progress;
+      item.seen = (Number(item.seen) || 0) + 1;
+      // A correct quiz answer lifts a hard label without counting an Orta card.
       if (source === "flashcards" || rating === "hard") item.lastRating = rating;
+      else if (source === "multipleChoice" && (item.lastRating === "hard" || item.lastRating === "again" || item.needsReview)) item.lastRating = "good";
       item.needsReview = false;
-      item.dueAt = new Date(Date.now() + option.minutes * 60000).toISOString();
-      item.updatedAt = new Date().toISOString();
+      item.dueAt = plan.dueAt;
+      item.updatedAt = stats.lastStudiedAt;
       const addedToDailyWords = rating === "hard" && ["flashcards", "multipleChoice"].includes(source) && addToDailyWords(item);
       saveJson(STORAGE_WORDS, wordbook);
       if (addedToDailyWords) queueSupabaseAutoBackup();
@@ -13652,6 +13800,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
               '<p class="text-xs font-black uppercase tracking-wider text-slate-500">Kelime</p>' +
               wordStudyHeadingHtml(item) +
               '<p class="mt-2 text-sm font-semibold text-slate-500">' + escapeHtml(wordLearningCaption(item)) + '</p>' +
+              (wordCardRevealed ? wordPerformanceHtml(item) : '') +
               '<p class="mt-3 text-sm font-semibold text-slate-500">Önce anlamı zihninde hatırla, sonra cevabı aç.</p>' +
               (!wordCardRevealed
                 ? '<button id="showAnswerBtn" class="mt-4 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-200 hover:bg-blue-500">Anlamı Göster</button>'
@@ -13674,7 +13823,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
             (wordCardRevealed
               ? '<div class="grid flex-1 gap-2 sm:grid-cols-3 lg:flex-none">' + srsOptions.map((option, index) =>
                   '<button class="srs-rating rounded-xl border px-3 py-2 text-sm font-black ' + option.className + '" data-rating="' + option.key + '">' +
-                    '<span class="block">' + (index + 1) + '. ' + option.label + '</span><span class="block text-[11px] opacity-80">' + nextReviewText(option.minutes) + '</span>' +
+                    '<span class="block">' + (index + 1) + '. ' + option.label + '</span><span class="block text-[11px] opacity-80">' + nextReviewText(item, option.key) + '</span>' +
                   '</button>'
                 ).join("") + '</div>'
               : '<p class="text-xs font-bold text-slate-500">Değerlendirme için önce anlamı aç.</p>') +
@@ -13814,6 +13963,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
           '<p class="text-sm font-bold text-slate-500">Bu kelimenin Türkçesi hangisidir?</p>' +
           wordStudyHeadingHtml(target) +
           '<p class="mt-2 text-sm font-semibold text-slate-500">' + escapeHtml(wordLearningCaption(target)) + '</p>' +
+          (wordQuizQuestion.checked ? wordPerformanceHtml(target) : '') +
           '<div class="mt-5 grid gap-3">' +
             wordQuizQuestion.choices.map((choice, index) => {
               const label = wordTurkish(wordbook.find(item => item.id === choice.id)) || choice.label;
@@ -16388,6 +16538,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         if (event.key === "ArrowRight") { event.preventDefault(); clickDailyWordAction("dailyWordNextBtn"); return; }
       }
       if (typing || activeView !== "study" || !wordModal.classList.contains("hidden") || event.target?.id === "editStudyWordBtn") return;
+      if (event.target?.closest?.(".word-performance") && (event.key === "Enter" || event.code === "Space")) return;
       if (event.code === "Space" && wordStudyMode === "cards") {
         event.preventDefault();
         if (!wordCardRevealed) {
