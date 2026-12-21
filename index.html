@@ -3055,6 +3055,281 @@ html[data-ipad="true"] .question-group-map .question-palette > .mt-3 {
   grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 12px;
 }
     /* END SHARED IPAD PENCIL CSS */
+    /* Only phone and tablet platforms opt in. Desktop breakpoints stay intact. */
+    html[data-touch-ui] { --touch-blue: #2563eb; --touch-safe: env(safe-area-inset-bottom, 0px); }
+    html[data-touch-ui][data-theme="dark"] { --touch-blue: #93c5fd; }
+    html[data-touch-ui] #mobileMenuBtn { display: flex; width: 44px; height: 44px; margin: 0; font-size: 20px; }
+    html[data-touch-ui] .yds-sidebar .yds-module-toggle { min-width: 40px; min-height: 44px; }
+    html[data-touch-ui] .yds-sidebar .module-title { min-height: 44px; }
+    html[data-touch-ui] #categoryMenu { overscroll-behavior: contain; }
+    html[data-touch-ui] :is(.daily-task-action, .daily-word-nav, .word-tab-btn, #wordPrimaryAddBtn, #newNoteBtn, .word-action-menu button) { min-height: 44px !important; }
+    html[data-touch-ui][data-theme="dark"] .yds-top-dashboard #headerStats > .text-blue-600 { color: #93c5fd !important; }
+    html[data-touch-ui] .yds-main-shell { min-width: 0; width: auto; }
+    html[data-touch-ui] :is(.article-toolbar-btn, .article-icon-btn, .pa-question-nav button, .question-group-tab,
+      .study-text-size-controls button, .article-language-choice, .note-drawer-close, .note-menu-toggle, .word-menu-toggle,
+      #editStudyWordBtn, #editFocusWordBtn, .theme-toggle, .sidebar-utility-item, #rfsBody .rfs-answer, #questionNavArea button) {
+      min-width: 44px; min-height: 44px; touch-action: manipulation;
+    }
+    html[data-touch-ui] .study-text-size-controls { min-height: 44px; }
+    html[data-touch-ui] :is(input:not([type="radio"],[type="checkbox"]),select,textarea,[contenteditable="true"]) { font-size: max(16px, 1em); }
+    @media (min-width: 1024px) {
+      html[data-touch-ui].touch-sidebar-hidden #appSidebar { display: none; }
+      html[data-touch-ui].touch-sidebar-hidden .yds-main-shell { margin-left: 0 !important; }
+      html[data-touch-ui] .yds-main-shell { padding: 12px !important; }
+    }
+    @media (max-width: 1023px) {
+      html[data-touch-ui] .yds-main-shell { padding: 10px; }
+      html[data-touch-ui] .yds-top-dashboard { height: auto; max-height: none; min-height: 0; }
+      html[data-touch-ui] .yds-top-dashboard > div:first-child { gap: 10px; align-items: center; }
+      html[data-touch-ui] .yds-top-dashboard #pageTitle { font-size: 18px; }
+      html[data-touch-ui] .yds-top-dashboard #bankInfo { font-size: 12px; }
+      html[data-touch-ui] .yds-top-dashboard #headerStats > div { min-width: 0; padding: 5px 1px !important; }
+      html[data-touch-ui] .yds-top-dashboard #headerStats > div p:last-child { font-size: 19px !important; }
+      html[data-touch-ui] .yds-top-dashboard #headerStats > div p:first-child { font-size: 10px !important; letter-spacing: 0; }
+      html[data-touch-ui] .yds-top-dashboard:has(+ #appArea.reading-responsive-area, + #appArea.word-study-responsive-area, + #appArea .question-solving-layout, + #appArea #wordSearchInput) :is(#bankInfo, #mobileMenuBtn + div > p:first-child) { display: none; }
+    }
+    html[data-touch-ui] .touch-control,
+    html[data-touch-ui] .touch-eliminate,
+    html[data-touch-ui] .touch-pane-btn,
+    html[data-touch-ui] .touch-speed-jump {
+      display: inline-flex; align-items: center; justify-content: center; border-radius: 11px;
+      border: 1px solid var(--border-color); padding: 6px 12px; min-height: 44px; font-size: 14px;
+      color: var(--touch-blue); background: var(--bg-surface); font-weight: 700; cursor: pointer;
+      touch-action: manipulation;
+    }
+    html[data-touch-ui] .touch-control[aria-expanded=true],
+    html[data-touch-ui] .touch-pane-btn[aria-pressed=true] { color: white; border-color: #2563eb; background: #2563eb; }
+    html[data-touch-ui] :is(.touch-reader-bar, .touch-reader-row) [hidden],
+    html[data-touch-ui] .touch-reader-bar[hidden], html[data-touch-ui] .touch-tools-off,
+    html[data-touch-ui] #appArea .touch-reader-layout .touch-pane-off { display: none !important; }
+
+    /* Phone map and question controls */
+    html[data-touch-ui]:has(.touch-map-sheet[open]) { overflow: hidden; }
+    html[data-touch-ui] .touch-map-sheet {
+      position: fixed; inset: auto 0 0; width: min(100%, 540px); height: auto;
+      max-width: 100%; max-height: 88dvh; margin: 0 auto; padding: 0; border: none;
+      border-radius: 22px 22px 0 0; background: var(--bg-surface); color: var(--text-primary);
+    }
+    .touch-map-sheet::backdrop { background: rgb(15 23 42 / 45%); }
+    html[data-touch-ui] .touch-map-sheet .question-palette {
+      position: static; width: 100%; max-height: min(88dvh, 680px); padding: 0 14px calc(16px + var(--touch-safe));
+      background: var(--bg-surface); border: none; overscroll-behavior: contain; border-radius: 0;
+    }
+    .touch-map-sheet .question-palette > div:first-child { position: sticky; top: 0; z-index: 1; padding: 12px 0; background: var(--bg-surface); }
+    .touch-map-sheet .question-palette-item { min-height: 44px; font-size: 15px; }
+    .touch-map-sheet .question-palette > div:last-child { grid-template-columns: repeat(2, 1fr); }
+    .touch-map-sheet [aria-current] { outline: 2px solid #2563eb; outline-offset: 1px; }
+    html[data-touch-ui] .question-reader-surface > div:first-child { gap: 10px; margin-bottom: 12px; }
+    html[data-touch-ui] .question-reader-surface > div:first-child > div { min-width: 0; overflow-wrap: anywhere; }
+    html[data-touch-ui] .question-reader-surface > div:first-child > div:last-child { gap: 6px; }
+    html[data-touch-ui] .touch-choice-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 6px; align-items: start; }
+    html[data-touch-ui] .touch-choice-row > :first-child { min-width: 0; overflow-wrap: anywhere; }
+    html[data-touch-ui] .touch-choice-row > .pa-option { margin: 0; }
+    html[data-touch-ui] .pa-options > .touch-choice-row { margin-block: 10px; }
+    html[data-touch-ui] .touch-eliminate { width: 44px; height: 44px; padding: 0; color: var(--text-secondary); font-size: 23px; line-height: 1; }
+    html[data-touch-ui] .touch-eliminate[aria-pressed=true] { color: var(--touch-blue); border-color: #60a5fa; }
+    html[data-touch-ui] .touch-eliminate:disabled { opacity: .32; }
+    html[data-touch-ui] .option-btn .option-copy { min-width: 0; overflow-wrap: anywhere !important; }
+    html[data-touch-ui] .question-group-layout :is(.question-group-passage, .question-group-questions, .question-group-card) { padding: 12px; }
+    html[data-touch-ui] .touch-choice-row :is(.option-btn, .pa-option) { padding: 10px; gap: 8px; }
+    @media (max-width: 550px) {
+      html[data-touch-ui] .question-reader-surface > div:first-child > div:last-child { justify-content: flex-start; }
+      html[data-touch-ui] .question-reader-surface > div:first-child { position: relative; }
+      html[data-touch-ui] .question-reader-surface > div:first-child > div:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; min-height: 44px; padding-left: 52px; }
+      html[data-touch-ui] #questionBackBtn { position: absolute; left: 0; top: 0; }
+      html[data-touch-ui] .question-reader-surface .question-group-map > summary { min-height: 44px; display: flex; align-items: center; padding-inline: 9px; }
+      html[data-touch-ui] .question-reader-surface > div:first-child h3 { font-size: 15px; margin: 0; }
+      html[data-touch-ui] .question-group-card { border: 0; padding: 0 !important; }
+      html[data-touch-ui] .question-group-layout :is(.question-group-passage, .question-group-questions) { padding: 8px; }
+      html[data-touch-ui] .question-reader-surface, html[data-touch-ui] .pa-card { padding: 10px; }
+      html[data-touch-ui] .question-reader-surface .option-letter { height: 30px; width: 30px; }
+      html[data-touch-ui] .touch-choice-row :is(.option-btn, .pa-option) { padding: 8px; gap: 6px; }
+      html[data-touch-ui] .pa-option { flex-wrap: wrap; }
+      html[data-touch-ui] .pa-option > span { flex: 1; min-width: 0; }
+      html[data-touch-ui] .pa-options legend { font-size: 17px; }
+    }
+
+    /* A short session header with the existing list, pool and size controls. */
+    html[data-touch-ui] .yds-main-shell:has(.touch-session) .yds-top-dashboard { margin-bottom: 8px; }
+    html[data-touch-ui] .yds-main-shell:has(.touch-session, #wordSearchInput) #headerStats {
+      grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; padding: 0 !important;
+    }
+    html[data-touch-ui] .yds-main-shell:has(.touch-session, #wordSearchInput) #headerStats > div { display: grid; grid-template-rows: 1fr auto; align-items: center; min-width: 0; }
+    html[data-touch-ui] #appArea:has(#wordSearchInput) .word-tab-btn { padding: 5px; min-height: 44px; }
+    html[data-touch-ui] #appArea:has(#wordSearchInput) [data-word-list] { min-height: 44px; padding: 6px 9px; font-size: 13px; }
+    @media (max-width: 1023px) {
+      html[data-touch-ui] #appArea:has(#wordSearchInput) :is(div:has(> .word-tab-btn)) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; }
+      html[data-touch-ui] #appArea:has(#wordSearchInput) .word-tab-btn { font-size: 13px; line-height: 1.25; text-wrap: balance; }
+      html[data-touch-ui] .grid:has(> #wordSearchInput) { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      html[data-touch-ui] .grid:has(> #wordSearchInput) > * { min-width: 0; padding-inline: 8px; }
+      html[data-touch-ui] :is(#wordSearchInput,#startWordStudyBtn) { grid-column: 1 / -1; }
+      html[data-touch-ui] label:has(> #wordDailyOnlyFilter) { font-size: 13px; line-height: 1.1; }
+      html[data-touch-ui] .yds-main-shell:has(#wordSearchInput) #headerStats > div p:first-child { font-size: clamp(8px, 2.36vw, 10px) !important; }
+    }
+    html[data-touch-ui] .touch-word-tabs { margin-bottom: 8px; padding: 4px; }
+    .touch-word-tabs > div:first-child > div { display: grid; width: 100%; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; }
+    .touch-word-tabs .word-tab-btn { min-height: 44px; padding: 5px 3px; line-height: 1.25; text-wrap: balance; }
+    .touch-session { padding: 8px 12px; margin-bottom: 8px; }
+    .touch-session > div:first-child { display: block; position: relative; }
+    .touch-session > div:first-child > div:first-child { min-height: 44px; padding-right: 105px; }
+    .touch-study-context { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); overflow-wrap: anywhere; }
+    .touch-session > div:nth-child(2) { margin-top: 6px; height: 5px; }
+    .touch-study-settings > summary { position: absolute; top: 0; right: 0; list-style: none; }
+    .touch-study-settings > summary::-webkit-details-marker { display: none; }
+    .touch-study-settings > summary::before { content: "⚙"; font-size: 17px; margin-right: 6px; }
+    .touch-study-settings[open] > summary { color: #fff; background: #2563eb; }
+    .touch-study-settings > div { min-width: 0; display: grid; gap: 10px; padding-block: 8px 4px; }
+    .touch-study-settings:not([open]) > div { display: none; }
+    .touch-study-settings [aria-label="Kelime listesi"] { margin: 0; padding-top: 10px; }
+    html[data-touch-ui] :is(.touch-study-settings, #studyArea) :is(button,select,summary) { min-height: 44px; }
+    html[data-touch-ui] #studyArea.has-ratings { padding-bottom: calc(86px + var(--touch-safe)); }
+    html[data-touch-ui] .touch-ratings {
+      display: grid; grid-template-columns: repeat(3,minmax(0, 1fr)); gap: 6px;
+      position: fixed; inset: auto 0 0; z-index: 28; padding: 8px 10px calc(8px + var(--touch-safe));
+      background: var(--bg-surface); border-top: 1px solid var(--border-color); box-shadow: 0 -4px 18px #0f172a0a;
+    }
+    html[data-touch-ui] #studyArea .touch-ratings button { padding: 7px 2px; line-height: 1.35; min-height: 56px; }
+    html[data-touch-ui] .touch-ratings button span + span { margin-top: 2px; }
+    html[data-touch-ui] .word-card-layout { touch-action: pan-y pinch-zoom; }
+    html[data-touch-ui] .word-card-layout:has(> .grid) > div:first-child > p:last-child { display: none; }
+    html[data-touch-ui] #studyArea details summary { align-content: center; }
+    html[data-touch-ui] #showAnswerBtn { width: 100%; }
+    html[data-touch-ui] .word-card-layout > .border-dashed { display: none; }
+    @media (min-width: 1024px) {
+      html[data-touch-ui]:not(.touch-sidebar-hidden) .touch-ratings { left: 232px; }
+    }
+    @media (max-width: 600px) {
+      html[data-touch-ui] .yds-main-shell:has(.touch-session) #headerStats > div p:first-child { font-size: clamp(8px, 2.36vw, 10px) !important; overflow-wrap: anywhere; }
+      html[data-touch-ui] .yds-main-shell:has(.touch-session) #headerStats > div p:last-child { font-size: 17px !important; }
+      html[data-touch-ui] .yds-main-shell:has(.touch-session) .yds-top-dashboard > div:last-child { margin-top: 3px; }
+      html[data-touch-ui] .touch-word-tabs .word-tab-btn { font-size: 13px; }
+      html[data-touch-ui] :is(.word-quiz-layout article, #studyArea > section) { padding: 14px; }
+      html[data-touch-ui] #studyArea h4 { font-size: 28px; overflow-wrap: anywhere; }
+      html[data-touch-ui] .word-quiz-layout article > .grid { margin-top: 12px; gap: 8px; }
+      html[data-touch-ui] .quiz-choice { display: flex; align-items: center; padding: 10px; border-radius: 12px; font-size: 15px; }
+      html[data-touch-ui] .quiz-choice > span:first-child { flex: none; }
+      html[data-touch-ui] .word-card-layout + div > div:first-child { display: grid; width: 100%; grid-template-columns: 1fr 1fr; }
+    }
+    @media (orientation: landscape) and (min-width: 900px) {
+      html[data-touch-ui=tablet] #studyArea .word-card-layout { grid-template-columns: minmax(0,.65fr) minmax(0,1fr); }
+      html[data-touch-ui=tablet] #studyArea .word-quiz-layout.is-answered { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); }
+    }
+    @media (orientation: landscape) and (min-width: 600px) and (max-height: 520px) {
+      html[data-touch-ui] .yds-main-shell:has(.touch-session) .yds-top-dashboard { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      html[data-touch-ui] .yds-main-shell:has(.touch-session) .yds-top-dashboard > div:last-child { flex: 1; margin-top: 0; }
+      html[data-touch-ui] .yds-main-shell:has(.touch-session) #headerStats > div p:first-child { font-size: 9px !important; overflow-wrap: anywhere; }
+      html[data-touch-ui] #appArea:has(.touch-session) { display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 8px; align-items: start; }
+      html[data-touch-ui] #appArea:has(.touch-session) #studyArea { grid-column: 1 / -1; }
+      html[data-touch-ui] .touch-session { padding: 5px 8px; }
+      html[data-touch-ui] .touch-session > div:nth-child(2) { margin-top: 2px; height: 3px; }
+      html[data-touch-ui] .touch-session:has(details[open]), html[data-touch-ui] .touch-word-tabs:has(+ .touch-session details[open]) { grid-column: 1 / -1; }
+      html[data-touch-ui] .word-card-layout { grid-template-columns: minmax(0,.8fr) minmax(0,1fr); }
+      html[data-touch-ui] #studyArea .word-quiz-layout article { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); column-gap: 12px; align-content: start; padding: 12px; }
+      html[data-touch-ui] .word-quiz-layout article > * { grid-column: 1; }
+      html[data-touch-ui] .word-quiz-layout article > .grid { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; gap: 5px; }
+      html[data-touch-ui] .quiz-choice { padding: 6px 8px; font-size: 14px; }
+    }
+
+    /* A sticky toolbar for long reading sessions and independently scrolling
+       question panes on a landscape tablet. */
+    html[data-touch-ui] .touch-reader-bar {
+      position: sticky; top: 0; z-index: 25; min-width: 0; border-radius: 14px; margin-bottom: 8px;
+      padding: 5px; background: var(--bg-surface); border: 1px solid var(--border-color); box-shadow: 0 3px 8px #0f172a09;
+    }
+    .touch-reader-row { display: flex; gap: 5px; align-items: center; min-width: 0; }
+    .touch-reader-row .touch-reader-name { flex: 1; min-width: 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding: 0 5px; font-size: 15px; font-weight: 700; }
+    html[data-touch-ui] .touch-reader-row > button { padding: 6px 9px; font-size: 14px; white-space: nowrap; }
+    html[data-touch-ui] .touch-reader-row > .touch-back { width: 44px; min-width: 44px; height: 44px; padding: 4px; font-size: 20px; border-radius: 11px; }
+    html[data-touch-ui] .touch-reader-row > .touch-pane-btn { flex: 1; }
+    html[data-touch-ui] .touch-reader-bar > header {
+      position: static; display: flex; flex-flow: column nowrap; align-items: stretch; justify-content: flex-start;
+      margin: 6px 0 0; padding: 8px 4px 4px; gap: 6px; border: none; border-radius: 0;
+      border-top: 1px solid var(--border-color); box-shadow: none; background: var(--bg-surface);
+    }
+    html[data-touch-ui] .touch-reader-bar .read-for-speed-toolbar__title { display: none; }
+    html[data-touch-ui] .touch-reader-bar .rfs-language-control { display: contents; }
+    html[data-touch-ui] .touch-reader-bar .article-language-control { max-width: 100%; flex-shrink: 1; }
+    html[data-touch-ui] .touch-reader-bar .article-language-choice { flex: 1 0 auto; white-space: normal; line-height: 1.2; }
+    html[data-touch-ui] .touch-reader-bar .rfs-translation-edit { min-height: 44px; font-size: 13px; }
+    html[data-touch-ui] .touch-reader-bar .rfs-language-control .article-language-choice { flex: 1 1 auto; }
+    html[data-touch-ui] .pa-passage-card .pa-passage-title { white-space: normal; overflow-wrap: anywhere; }
+    html[data-touch-ui] .touch-split .pa-passage-title { display: none; }
+    html[data-touch-ui] .touch-speed-title { margin: 6px 0 12px; overflow-wrap: anywhere; font-size: 16px; font-weight: 700; }
+    html[data-touch-ui] .touch-speed-title:has(+ .touch-split), html[data-touch-ui] .touch-speed-title:has(+ .touch-reader-layout > .touch-passage.touch-pane-off) { display: none; }
+    html[data-touch-ui] .pa-reader-page { gap: 8px; }
+    html[data-touch-ui] .touch-reader-bar :is(.read-for-speed-actions,.article-reader-actions) {
+      display: flex; flex: 0 1 auto; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%;
+    }
+    html[data-touch-ui] .touch-reader-bar .article-toolbar-toprow { display: flex; width: 100%; }
+    html[data-touch-ui] .touch-reader-bar .article-reader-heading { order: 4; }
+    html[data-touch-ui] .touch-reader-bar .article-reader-heading > :not(.article-reader-meta-row) { display: none; }
+    html[data-touch-ui] .touch-reader-bar :is(.article-toolbar-btn, .read-for-speed-actions > button, .article-language-choice) { padding-inline: 9px; font-size: 13px; }
+    html[data-touch-ui] .touch-reader-bar .pa-reader-menu-panel { position: absolute; right: 0; left: auto; top: calc(100% + 4px); }
+    html[data-touch-ui] .touch-reader-bar .pa-reader-menu { position: static; }
+    html[data-touch-ui] .touch-reader-bar :is(.pa-reader-menu-panel, #articleActionMenu) { max-height: 42dvh; overflow-y: auto; }
+    html[data-touch-ui] #appArea .touch-reader-layout { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+    html[data-touch-ui] #appArea .touch-reader-layout > :is(.touch-passage,.touch-questions) {
+      min-width: 0; width: 100%; max-width: none !important; margin: 0 !important; overflow-wrap: anywhere;
+    }
+    html[data-touch-ui] #appArea .touch-reader-layout:not(.touch-split) > .touch-questions { position: static; max-height: none; overflow: visible; }
+    html[data-touch-ui] #appArea .touch-reader-layout.touch-split { grid-template-columns: minmax(0,1.1fr) minmax(320px,1fr); }
+    html[data-touch-ui] #appArea .touch-reader-layout.touch-split > .touch-questions {
+      position: sticky; top: 64px; max-height: calc(100dvh - 78px); overflow-y: auto; overscroll-behavior: contain;
+    }
+    html[data-touch-ui] #appArea .touch-split.question-group-layout > .touch-questions { top: 10px; max-height: calc(100dvh - 20px); }
+    html[data-touch-ui] .rfs-reader-surface:has(.touch-split) { max-width: none !important; }
+    html[data-touch-ui] .touch-split .article-bilingual-grid .article-bilingual-pair { grid-template-columns: minmax(0,1fr); }
+    html[data-touch-ui] .touch-split .article-bilingual-copy + .article-bilingual-copy { padding-left: 0; border-left: 0; }
+    html[data-touch-ui] .touch-speed-panel { display: grid; gap: 10px; }
+    html[data-touch-ui] .touch-speed-panel > div { display: grid; gap: 6px; padding: 10px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px; }
+    html[data-touch-ui] .touch-speed-jump { border: none; justify-self: start; padding-inline: 4px; }
+    html[data-touch-ui] .touch-speed-choice { min-height: 46px; text-align: left; padding: 10px; font-size: 16px; }
+    html[data-touch-ui] .touch-speed-choice:disabled { opacity: 1; }
+    html[data-touch-ui] .touch-speed-choice[aria-pressed=true]:not(:disabled) { border-color: #2563eb; box-shadow: inset 0 0 0 1px #2563eb; }
+    html[data-touch-ui] .touch-reader-layout .rfs-choice-group { min-width: 0; max-width: 100%; margin-inline: 0; }
+    html[data-touch-ui] #rfsBody .rfs-answer { max-width: 100%; overflow-wrap: anywhere; }
+    @media (max-width: 600px) {
+      html[data-touch-ui] #appArea :is(.article-reader-surface, .rfs-focus) { padding: 8px; }
+      html[data-touch-ui] #appArea :is(#articleReadingBody, #rfsBody, .pa-passage) { padding: 12px; overflow-wrap: anywhere; }
+      html[data-touch-ui] .touch-reader-row { gap: 4px; }
+      html[data-touch-ui] .touch-reader-row > button { font-size: 13px; padding-inline: 6px; }
+      html[data-touch-ui] .touch-reader-bar .article-language-choice { flex: 1 1 0; padding-inline: 4px; }
+      html[data-touch-ui] .touch-reader-bar .rfs-language-control .article-language-choice { padding-inline: 8px; }
+    }
+    @media (max-height: 580px) {
+      html[data-touch-ui] .touch-reader-bar > header { max-height: 55dvh; overflow-y: auto; }
+      html[data-touch-ui] .touch-reader-bar :is(.pa-reader-menu-panel, #articleActionMenu) { position: fixed; top: 62px; right: 16px; }
+    }
+
+    /* Reserve a separate scroll region between the form title and save bar. */
+    html[data-touch-ui] :is(#wordModal, .note-drawer-overlay, .article-translation-editor) {
+      top: var(--touch-top, 0px); bottom: auto; height: var(--touch-height, 100dvh);
+    }
+    html[data-touch-ui] #wordModal { padding: 8px; }
+    html[data-touch-ui] #wordModal > div { display: flex; flex-direction: column; padding: 14px; max-height: 100%; overflow: hidden; }
+    html[data-touch-ui] #wordModal > div > div:first-child { flex: none; align-items: center; margin-bottom: 10px; }
+    html[data-touch-ui] #wordModalTitle { font-size: 19px; max-height: 2.5em; line-height: 1.22; overflow: auto; overflow-wrap: anywhere; }
+    html[data-touch-ui] :is(#wordFormFields,#wordViewFields,.note-drawer-form) { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding: 10px; }
+    html[data-touch-ui] #wordModalActions { padding-top: 10px; padding-bottom: var(--touch-safe); flex: none; }
+    html[data-touch-ui] #wordModal :is(button,select) { min-height: 44px; }
+    html[data-touch-ui] .note-drawer-footer { padding-bottom: calc(10px + var(--touch-safe)); }
+    html[data-touch-ui] .note-drawer-shortcut { display: none; }
+    html[data-touch-ui] .note-drawer-actions { flex: 1; }
+    html[data-touch-ui] .note-drawer-actions button { min-height: 44px; }
+    @media (max-width: 640px) {
+      html[data-touch-ui] .note-drawer { inset: 0; width: 100%; max-width: 100%; }
+    }
+    html[data-touch-ui] :is(#wordModal, .note-drawer-overlay) { container-type: size; }
+    @container (max-height: 460px) {
+      html[data-touch-ui] #wordModal > div { padding: 6px 10px; border-radius: 16px; }
+      html[data-touch-ui] #wordModal > div > div:first-child { margin-bottom: 4px; }
+      html[data-touch-ui] #wordModalActions { padding-block: 4px 0; }
+      html[data-touch-ui] :is(#wordModalEyebrow, .note-drawer-icon, .note-drawer-eyebrow, .note-drawer-subtitle) { display: none; }
+      html[data-touch-ui] :is(.note-drawer-header,.note-drawer-footer) { padding: 5px 12px; }
+      html[data-touch-ui] .note-drawer { inset-block: 0; }
+      html[data-touch-ui] .note-drawer-form { padding: 8px 12px; }
+    }
+
   </style>
 </head>
 <body class="light-theme min-h-screen bg-slate-100 text-slate-900">
@@ -4654,6 +4929,7 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
 
     function closeSidebar() {
       appSidebar.classList.remove("sidebar-open");
+      globalThis.ydsTouch?.syncMenu();
       sidebarOverlay.classList.add("hidden");
     }
 
@@ -6322,6 +6598,7 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
         if (action === "blank") {
           const review = readForSpeedAttempts(article).find(attempt => attempt.id === readForSpeedReviewAttemptId);
           const wrong = article.contentNodes.find(node => node.type === "binary_choice" && review?.selectedAnswers?.[node.questionId] && review.selectedAnswers[node.questionId] !== node.correctOption);
+          globalThis.ydsTouch?.showText();
           document.getElementById(`rfs-question-${wrong?.questionId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
         }
         return;
@@ -6354,6 +6631,7 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
       }
       else if (action === "blank") {
         const firstBlank = article.contentNodes.find(node => node.type === "binary_choice" && readForSpeedQuestionStatus(node, progress.selectedAnswers) === "blank");
+        globalThis.ydsTouch?.showText();
         document.getElementById(`rfs-question-${firstBlank?.questionId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
@@ -6697,6 +6975,7 @@ return { ensureDailyReadingStore, createDailyReadingStore, validateDailyReadingB
             readingBody.before(resultPanel);
           }
         }
+        globalThis.ydsTouch?.speed(article, progress, toolbar, readingBody);
         const persist = () => { if (isReview) return; progress.elapsedMs += Date.now() - progress.startedAt; progress.startedAt = Date.now(); progress.updatedAt = new Date().toISOString(); saveReadForSpeedArticles(); };
         document.getElementById("rfsBack").onclick = () => { persist(); readForSpeedReviewAttemptId = null; setReadForSpeedFocusMode(false); readForSpeedMode = "list"; readForSpeedActiveArticle = null; renderReadForSpeedPage(); };
         document.querySelectorAll(".rfs-answer").forEach(button => button.onclick = () => { progress.selectedAnswers[button.dataset.question] = button.dataset.answer; persist(); renderReadForSpeedPage(); });
@@ -8462,11 +8741,25 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       document.getElementById("paNext")?.addEventListener("click", () => moveParagraphQuestion(entry, 1));
       document.getElementById("paRestart")?.addEventListener("click", () => void restartParagraphEntry(entry.external_id));
       document.getElementById("paSubmit")?.addEventListener("click", () => void submitParagraphAnswers());
-      if (entry && !state.adding) bindParagraphStudyText(entry);
+      if (entry && !state.adding) {
+        bindParagraphStudyText(entry);
+        if (globalThis.ydsTouch) {
+          const workspace = appArea.querySelector(".pa-workspace");
+          workspace.querySelectorAll("[data-paragraph-eliminate]").forEach(label => {
+            ydsTouch.elimination(label, () => eliminateParagraphOption(label.dataset.paragraphEliminate), busy);
+          });
+          ydsTouch.bindReader("pa:" + entry.external_id, workspace, workspace.firstElementChild, workspace.lastElementChild,
+            document.getElementById("paragraphReaderToolbar"), entry.content.topic, entry.progress.currentQuestion);
+        }
+      }
       if (!state.loaded && !state.loading && !state.error) void loadParagraphAnalysis();
     }
 
     function setView(view) {
+      if (globalThis.ydsTouch) {
+        closeSidebarOnMobile();
+        if (activeView !== view) ydsTouch.leave();
+      }
       if (view !== activeView) closeUltraReader?.();
       if (view !== "home") setDailyWrongFullscreen(false);
       if (activeView === "paragraph-analysis" && view !== "paragraph-analysis") resetParagraphState();
@@ -9074,6 +9367,9 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         const selectedKey = record.results?.[questionId]?.selectedKey || record.drafts?.[questionId] || null;
         if (!question || selectedKey === button.dataset.dailyWrongOption) return;
         if (toggleDailyWrongEliminatedOption(question, button.dataset.dailyWrongOption, selectedKey)) renderHomePage();
+      });
+      if (globalThis.ydsTouch) document.querySelectorAll("[data-daily-wrong-option]").forEach(button => {
+        ydsTouch.elimination(button, button.oncontextmenu);
       });
       document.getElementById("dailyWrongCheckBtn")?.addEventListener("click", () => {
         const record = ensureDailyWrongReviewRecord();
@@ -11955,6 +12251,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       const fontSize = studyContentFontSize;
       const questionDocDisplay = documentInfo ? friendlyDocumentDisplay(documentInfo, questions.length) : { title: "Soru" };
       const isIPad = document.documentElement?.dataset?.ipad === "true";
+      const touchMap = !!globalThis.ydsTouch;
 
       appArea.innerHTML =
         '<div class="question-solving-layout ' + (focusGroup ? 'is-shared-layout ' : '') + 'grid gap-4 xl:grid-cols-[220px_minmax(0,1fr)]">' +
@@ -11966,7 +12263,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
               '<h3 class="mt-1 text-lg font-semibold" style="color: var(--text-primary)">Soru ' + (currentIndex + 1) + ' / ' + questions.length + '</h3>' +
             '</div>' +
             '<div class="flex flex-wrap items-center justify-end gap-2">' +
-              (focusGroup || isIPad ? '<details class="question-group-map"><summary class="article-toolbar-btn">Soru Haritası</summary>' + questionPaletteHtml(questions) + '</details>' : '') +
+              (focusGroup || isIPad || touchMap ? '<details class="question-group-map"><summary class="article-toolbar-btn">Soru Haritası</summary>' + questionPaletteHtml(questions) + '</details>' : '') +
               TextSizeControls("question") +
               '<button id="questionFocusBtn" class="article-toolbar-btn flex h-10 w-10 items-center justify-center rounded-xl text-lg font-black ' + (questionFocusMode ? 'ring-2 ring-blue-300' : '') + '" title="' + (questionFocusMode ? 'Odaktan çık' : 'Odak moduna geç') + '" aria-label="' + (questionFocusMode ? 'Odaktan çık' : 'Odak moduna geç') + '">' + (questionFocusMode ? '↔' : '◎') + '</button>' +
               '<button id="questionQuickNoteBtn" class="article-toolbar-btn flex h-10 items-center justify-center rounded-xl px-3 text-xs font-black" title="Bu soru için not ekle" aria-label="Not Ekle">Not Ekle</button>' +
@@ -11981,6 +12278,11 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
 
       bindQuestionTextHighlighting(question);
       if (isIPad) iPadPencilTools.bindQuestionMapMenu(document.querySelector(".question-group-map"), window);
+      else if (touchMap) ydsTouch.bindMap(document.querySelector(".question-group-map"));
+      if (touchMap && focusGroup) {
+        const group = document.querySelector(".question-group-layout");
+        ydsTouch.bindReader("exam:" + focusGroup.key, group, group.firstElementChild, group.lastElementChild, null, focusGroup.label, question.id);
+      }
 
       document.querySelectorAll(".question-group-tab").forEach(button => button.addEventListener("click", () => {
         const index = questions.findIndex(item => item.id === button.dataset.questionId);
@@ -11988,9 +12290,9 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       }));
       document.querySelectorAll(".question-palette-item").forEach(button => {
         button.addEventListener("click", () => {
-          const fromIPadMap = isIPad && button.closest(".question-group-map");
+          const fromTouchMap = touchMap && button.closest(".question-group-map");
           moveToQuestion(Number(button.dataset.index || 0));
-          if (fromIPadMap) document.querySelector(".question-group-map > summary")?.focus({ preventScroll: true });
+          if (fromTouchMap) document.querySelector(".question-group-map > summary")?.focus({ preventScroll: true });
         });
       });
 
@@ -12003,6 +12305,10 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
           if (!targetQuestion) return;
           if (focusGroup) currentIndex = questions.findIndex(item => item.id === targetQuestion.id);
           checkAnswer(button, targetQuestion);
+        });
+        globalThis.ydsTouch?.elimination(button, () => {
+          const item = questionForReaderElement(button, question);
+          if (toggleEliminatedOptionForQuestion(item, button.dataset.key)) renderQuestion();
         });
         button.addEventListener("contextmenu", event => {
           const targetQuestion = questionForReaderElement(button, question);
@@ -13750,6 +14056,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       else if (wordStudyMode === "quiz") renderWordQuiz(words);
       else if (wordStudyIndex >= words.length) renderWordSessionComplete(words);
       else renderWordCards(words);
+      globalThis.ydsTouch?.study();
 
       const item = words[wordStudyIndex];
       document.getElementById("editStudyWordBtn")?.addEventListener("click", () => {
@@ -15126,6 +15433,9 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
         renderArticlesPage();
       });
       bindReadingQuestionTextHighlighting(article);
+      globalThis.ydsTouch?.bindReader("article:" + article.id, reader.querySelector(".article-study-layout"),
+        document.getElementById("articleReadingBody"), hasReadingQuestions ? questionsPanel : null,
+        document.getElementById("articleReaderToolbar"), visibleTitle);
       document.querySelectorAll(".reading-question-option").forEach(button => {
         button.addEventListener("click", event => {
           if (Date.now() < readingQuestionHighlightGestureUntil && !event.ipadPencilTap && !event.ipadPencil) return;
@@ -15137,6 +15447,9 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
           article.updatedAt = article.lastStudiedAt;
           saveArticles();
           renderArticleReader(article);
+        });
+        globalThis.ydsTouch?.elimination(button, () => {
+          if (toggleReadingEliminatedOption(article, button.dataset.question, button.dataset.key)) renderArticleReader(article);
         });
         button.addEventListener("contextmenu", event => {
           event.preventDefault();
@@ -16411,7 +16724,7 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       setView("home");
       closeSidebarOnMobile();
     });
-    mobileMenuBtn.addEventListener("click", openSidebar);
+    mobileMenuBtn.addEventListener("click", () => globalThis.ydsTouch ? ydsTouch.toggleMenu() : openSidebar());
     sidebarOverlay.addEventListener("click", closeSidebar);
     window.addEventListener("resize", () => {
       if (window.innerWidth >= 1024) closeSidebar();
@@ -16627,6 +16940,359 @@ return { isUltraFocusAvailable, openUltraFocus, readForSpeedUltraContent, create
       renderMenu();
       renderHomePage();
     }
+
+    // The published app is a single file. Install only on phone and tablet platforms.
+    function createTouchLayout() {
+      const root = document.documentElement;
+      const tablet = /iPad|Tablet/i.test(navigator.userAgent) ||
+        (/Mac/i.test(navigator.platform) && navigator.maxTouchPoints > 1) ||
+        (/Android/i.test(navigator.userAgent) && !/Mobile/i.test(navigator.userAgent));
+      root.dataset.touchUi = tablet ? "tablet" : "phone";
+      const button = (label, className, action) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = className;
+        el.textContent = label;
+        el.addEventListener("click", action);
+        return el;
+      };
+
+      // The existing sidebar is a drawer below 1024px. Above it the same control
+      // can reclaim the space used by the fixed sidebar, without opening an overlay.
+      const wide = matchMedia("(min-width: 1024px)");
+      const syncMenu = () => {
+        const visible = wide.matches ? !root.classList.contains("touch-sidebar-hidden") : appSidebar.classList.contains("sidebar-open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(visible));
+        mobileMenuBtn.setAttribute("aria-label", visible ? "Menüyü gizle" : "Menüyü aç");
+        mobileMenuBtn.setAttribute("aria-controls", "appSidebar");
+        appSidebar.inert = !visible;
+      };
+      const toggleMenu = () => {
+        if (wide.matches) root.classList.toggle("touch-sidebar-hidden");
+        else if (appSidebar.classList.contains("sidebar-open")) closeSidebar();
+        else openSidebar();
+        syncMenu();
+      };
+      wide.addEventListener("change", syncMenu);
+      syncMenu();
+
+      // Use a native modal sheet for phones. The original map buttons retain
+      // their indices, progress colors and navigation handlers.
+      function bindMap(menu) {
+        const trigger = menu.querySelector("summary");
+        const panel = menu.querySelector(".question-palette");
+        const sheet = document.createElement("dialog");
+        sheet.className = "touch-map-sheet";
+        sheet.setAttribute("aria-label", "Soru Haritası");
+        trigger.setAttribute("aria-haspopup", "dialog");
+        const close = button("Kapat", "touch-control", () => sheet.close());
+        panel.firstElementChild.append(close);
+        sheet.append(panel);
+        menu.append(sheet);
+        menu.addEventListener("toggle", () => {
+          if (!menu.open || !menu.isConnected || sheet.open) return;
+          sheet.showModal();
+          const active = panel.querySelector("[aria-current]");
+          if (active) panel.scrollTop = Math.max(0, active.offsetTop - panel.clientHeight / 2);
+        });
+        sheet.addEventListener("click", event => {
+          if (event.target === sheet) sheet.close();
+        });
+        sheet.addEventListener("close", () => {
+          menu.open = false;
+          if (menu.isConnected) trigger.focus({ preventScroll: true });
+        });
+        sheet.addEventListener("keydown", event => event.stopPropagation());
+      }
+
+      // Keep the eliminate action outside the answer button/label. A tap here
+      // must never select a radio, save an answer or begin a Pencil stroke.
+      function elimination(option, toggle, disabled = false) {
+        const key = option.dataset.key || option.dataset.paragraphEliminate || option.dataset.dailyWrongOption;
+        const eliminated = option.classList.contains("is-eliminated");
+        const selected = option.getAttribute("aria-pressed") === "true" || option.classList.contains("pa-option-selected");
+        const row = document.createElement("div");
+        row.className = "touch-choice-row";
+        const action = button(eliminated ? "↶" : "×", "touch-eliminate", toggle);
+        action.disabled = disabled || selected || option.getAttribute("aria-disabled") === "true";
+        action.setAttribute("aria-pressed", String(eliminated));
+        action.setAttribute("aria-label", key + (selected ? " seçili, elenemez" : eliminated ? " seçeneğini geri al" : " seçeneğini ele"));
+        action.lang = "tr";
+        option.before(row);
+        row.append(option, action);
+      }
+
+      function study() {
+        const area = document.getElementById("studyArea");
+        const session = area.previousElementSibling;
+        const tabs = session.previousElementSibling;
+        tabs.classList.add("touch-word-tabs");
+        session.classList.add("touch-session");
+        const controls = session.firstElementChild;
+        const status = controls.firstElementChild;
+        const settings = document.createElement("details");
+        settings.className = "touch-study-settings";
+        settings.innerHTML = '<summary class="touch-control">Ayarlar</summary><div></div>';
+        const fields = settings.lastElementChild;
+        const lists = tabs.querySelector('[aria-label="Kelime listesi"]');
+        const selected = lists?.querySelector('[aria-pressed="true"]');
+        const context = document.createElement("span");
+        context.className = "touch-study-context";
+        context.textContent = wordStudyScopeLabel || [selected?.textContent?.replace(/ \(\d+\)$/, ""), wordStudyAudience === "focus" ? "Odak" : "Genel"].filter(Boolean).join(" · ");
+        if (lists) fields.append(lists);
+        fields.append(controls.lastElementChild);
+        const info = document.createElement("div");
+        while (status.children.length > 1) info.append(status.children[1]);
+        fields.append(info);
+        status.append(context);
+        controls.append(settings);
+        if (wordSessionSize === "custom" && reopenCustom) settings.open = true;
+        reopenCustom = false;
+        document.getElementById("wordSessionSizeSelect").addEventListener("change", event => {
+          reopenCustom = event.target.value === "custom";
+        }, true);
+        const card = area.querySelector(".word-card-layout");
+        if (card) {
+          const ratings = area.querySelector(".srs-rating")?.parentElement;
+          if (ratings) {
+            ratings.classList.add("touch-ratings");
+            area.classList.add("has-ratings");
+          }
+          bindSwipe(card);
+        }
+        const key = [wordStudySessionId, wordStudyMode, wordListFilter, wordStudyAudience, wordStudyIndex].join("|");
+        if (key !== lastStudyKey) window.scrollTo(0, 0);
+        lastStudyKey = key;
+      }
+      let reopenCustom = false, lastStudyKey = "";
+      function bindSwipe(card) {
+        let start;
+        card.addEventListener("touchstart", event => {
+          const t = event.touches[0];
+          start = event.touches.length === 1 && t.touchType !== "stylus" && !event.target.closest("a, button, input, summary, details") ?
+            { x: t.clientX, y: t.clientY, time: Date.now() } : null;
+        }, { passive: true });
+        card.addEventListener("touchcancel", () => { start = null; });
+        card.addEventListener("touchend", event => {
+          const from = start;
+          start = null;
+          if (!from || event.touches.length || Date.now() - from.time > 1100 || window.getSelection()?.toString()) return;
+          const end = event.changedTouches[0];
+          const dx = end.clientX - from.x, dy = end.clientY - from.y;
+          if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+          const target = document.getElementById(dx < 0 ? "nextStudyWordBtn" : "prevStudyWordBtn");
+          if (!target?.disabled) target?.click();
+          else if (dx < 0) showToast("Önce anlamı göster.");
+        }, { passive: true });
+      }
+
+      // Maintain the reading position independently for each pane. A fraction
+      // of the passage survives line wrapping when the screen rotates.
+      let reader = null;
+      const isSplit = () => tablet && window.innerWidth >= 900 && window.innerWidth > window.innerHeight;
+      function remember(r) {
+        if (!r?.bar.isConnected || r.width !== innerWidth) return;
+        const pane = r.panes[r.split ? 0 : r.selected];
+        const rect = pane.getBoundingClientRect();
+        const offset = r.bar.offsetHeight + 8 - rect.top;
+        r.positions[r.split ? 0 : r.selected] = { fraction: Math.max(0, offset) / Math.max(1, rect.height), top: Math.max(0, -offset) };
+        if (r.split) r.questionScroll = r.panes[1].scrollTop;
+      }
+      function restore(r, changingTab = false) {
+        if (!r.bar.isConnected) return;
+        const which = r.split ? 0 : r.selected;
+        const pos = r.positions[which];
+        const rect = r.panes[which].getBoundingClientRect();
+        if (pos || changingTab) {
+          const delta = rect.top - r.bar.offsetHeight - 8 + (pos?.fraction || 0) * rect.height - (changingTab ? 0 : pos?.top || 0);
+          window.scrollBy(0, delta);
+        }
+        if (r.split) r.panes[1].scrollTop = r.questionScroll;
+      }
+      function applyPanes(r) {
+        r.width = innerWidth;
+        r.split = r.panes.length === 2 && isSplit();
+        r.layout.classList.toggle("touch-split", r.split);
+        r.tabs.forEach((tab, i) => {
+          tab.hidden = r.split;
+          tab.setAttribute("aria-pressed", String(i === r.selected));
+          r.panes[i].classList.toggle("touch-pane-off", !r.split && i !== r.selected);
+        });
+        r.title.hidden = r.tabs.length > 0 && !r.split;
+        r.bar.hidden = !r.toolbar && r.split;
+      }
+      function showPane(r, index) {
+        if (!r || r.split || !r.panes[index]) return;
+        remember(r);
+        r.selected = index;
+        applyPanes(r);
+        restore(r, true);
+        remember(r);
+      }
+      function setTools(r, open) {
+        if (!r.toolbar) return;
+        r.open = open;
+        r.toolbar.classList.toggle("touch-tools-off", !open);
+        r.tools.setAttribute("aria-expanded", String(open));
+        r.tools.textContent = open ? "Gizle" : "Araçlar";
+        r.openAt = window.scrollY;
+      }
+      function bindReader(key, layout, passage, questions, toolbar, name, questionId) {
+        if (!passage || !layout) return;
+        const previous = reader?.key === key ? reader : null;
+        const bar = document.createElement("div");
+        bar.className = "touch-reader-bar";
+        const row = document.createElement("div");
+        row.className = "touch-reader-row";
+        const title = document.createElement("span");
+        title.textContent = name;
+        title.className = "touch-reader-name";
+        row.append(title);
+        bar.append(row);
+        const r = {
+          key, layout, bar, title, toolbar, questionId, tabs: [], panes: [passage, questions].filter(Boolean),
+          selected: questions ? previous?.selected || 0 : 0,
+          positions: previous?.positions || [], questionScroll: previous?.questionScroll || 0
+        };
+        if (previous && previous.questionId !== questionId) {
+          r.questionScroll = 0;
+          r.positions[1] = null;
+        }
+        reader = r;
+        layout.classList.add("touch-reader-layout");
+        passage.classList.add("touch-passage");
+        if (questions) {
+          questions.classList.add("touch-questions");
+          ["Metin", "Sorular"].forEach((label, i) => {
+            const tab = button(label, "touch-pane-btn", () => showPane(r, i));
+            r.tabs.push(tab);
+            row.append(tab);
+          });
+          questions.addEventListener("scroll", () => {
+            if (r.split) r.questionScroll = questions.scrollTop;
+          }, { passive: true });
+        }
+        if (toolbar) {
+          const back = toolbar.querySelector("#articleBackBtn, #paBack, #rfsBack");
+          if (back) {
+            back.textContent = "←";
+            back.setAttribute("aria-label", "Listeye dön");
+            back.classList.add("touch-back");
+            row.prepend(back);
+          }
+          r.tools = button("Araçlar", "touch-control", () => setTools(r, !r.open));
+          row.append(r.tools);
+          toolbar.before(bar);
+          bar.append(toolbar);
+          setTools(r, previous?.open ?? (innerWidth >= 600 && innerHeight > 590));
+        } else layout.before(bar);
+        applyPanes(r);
+        requestAnimationFrame(() => {
+          if (reader !== r || !bar.isConnected) return;
+          if (previous && r.split) questions.scrollTop = r.questionScroll;
+          if (previous && r.selected && !r.split && previous.questionId !== questionId) restore(r, true);
+          remember(r);
+        });
+      }
+      let frame = 0;
+      window.addEventListener("scroll", () => {
+        if (!reader?.bar.isConnected || frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          const r = reader;
+          if (!r?.bar.isConnected || r.width !== innerWidth) return;
+          if (r.open && scrollY > r.openAt + 100 && scrollY > r.toolbar.offsetHeight && r.bar.getBoundingClientRect().top <= 8 &&
+              !r.toolbar.querySelector("details[open], .is-open")) {
+            const before = r.layout.getBoundingClientRect().top;
+            setTools(r, false);
+            window.scrollBy(0, r.layout.getBoundingClientRect().top - before);
+          }
+          remember(r);
+        });
+      }, { passive: true });
+      window.addEventListener("resize", () => {
+        const r = reader;
+        if (!r?.bar.isConnected || r.width === innerWidth) return;
+        const previousSplit = r.split;
+        if (previousSplit && r.selected) r.positions[1] = { fraction: r.questionScroll / Math.max(1, r.panes[1].scrollHeight), top: 0 };
+        if (!previousSplit && r.selected && isSplit()) {
+          r.questionScroll = (r.positions[1]?.fraction || 0) * r.panes[1].scrollHeight;
+        }
+        applyPanes(r);
+        restore(r);
+        remember(r);
+      });
+
+      // Read for Speed keeps its inline answer buttons as the single source of
+      // truth, including review colors and disabled states. No extra attempts.
+      function speed(article, progress, toolbar, body) {
+        if (!body) return;
+        const groups = [...body.querySelectorAll('span[id^="rfs-question-"]')];
+        const layout = document.createElement("div");
+        body.before(layout);
+        layout.append(body);
+        const panel = groups.length ? document.createElement("section") : null;
+        if (panel) {
+          const title = document.createElement("h3");
+          title.className = "touch-speed-title";
+          title.textContent = article.title;
+          layout.before(title);
+          panel.className = "touch-speed-panel";
+          panel.setAttribute("aria-label", "Read for Speed soruları");
+          layout.append(panel);
+          groups.forEach(group => {
+            const item = document.createElement("div");
+            const number = group.querySelector("b").textContent;
+            const jump = button(number + " · Metinde gör", "touch-speed-jump", () => {
+              if (!reader.split) showPane(reader, 0);
+              group.scrollIntoView({ block: "center" });
+            });
+            item.append(jump);
+            group.querySelectorAll(".rfs-answer").forEach(source => {
+              const copy = button(source.textContent, source.className.replace("rfs-answer", "touch-speed-choice"), () => source.click());
+              copy.disabled = source.disabled;
+              copy.setAttribute("aria-label", source.getAttribute("aria-label"));
+              copy.setAttribute("aria-pressed", String(progress.selectedAnswers[source.dataset.question] === source.dataset.answer));
+              item.append(copy);
+            });
+            panel.append(item);
+          });
+          const check = document.getElementById("rfsCheck");
+          if (check && !check.disabled) panel.append(button("Kontrol Et", "touch-control", () => check.click()));
+        }
+        bindReader("rfs:" + article.id, layout, body, panel, toolbar, article.title);
+        const confirm = document.querySelector(".rfs-check-confirm");
+        if (confirm) {
+          setTools(reader, false);
+          requestAnimationFrame(() => confirm.scrollIntoView({ block: "center" }));
+        }
+      }
+
+      // visualViewport tracks the visible rectangle when the software keyboard
+      // pans or resizes Safari. Keep form controls and the save bar inside it.
+      const viewport = window.visualViewport;
+      function fitViewport() {
+        root.style.setProperty("--touch-height", (viewport?.height || innerHeight) + "px");
+        root.style.setProperty("--touch-top", (viewport?.offsetTop || 0) + "px");
+        const field = document.activeElement;
+        if (!field?.matches("#wordFormFields :is(input,select,textarea), .note-drawer-form :is(input,textarea,[contenteditable])")) return;
+        const container = field.closest("#wordFormFields,.note-drawer-form");
+        const box = container.getBoundingClientRect();
+        const rect = field.getBoundingClientRect();
+        if (rect.top < box.top || rect.bottom > box.bottom) container.scrollTop += rect.top - box.top - 8;
+      }
+      viewport?.addEventListener("resize", fitViewport);
+      viewport?.addEventListener("scroll", fitViewport);
+      window.addEventListener("resize", fitViewport);
+      document.addEventListener("focusin", () => requestAnimationFrame(fitViewport));
+      fitViewport();
+      return { toggleMenu, syncMenu, bindMap, elimination, study, bindReader, speed,
+        showText: () => { if (reader?.selected) showPane(reader, 0); },
+        leave: () => { reader = null; lastStudyKey = ""; }
+      };
+    }
+
+    if (isUltraFocusAvailable()) globalThis.ydsTouch = createTouchLayout();
 
     void bootstrapApp();
     // BEGIN SHARED IPAD PENCIL
